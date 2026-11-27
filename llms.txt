@@ -148,7 +148,7 @@ There are 23 updated browser demos among the 26 student projects. GrayOwl and He
 <!-- PUBLICATION-PAGES:START -->
 ## Publication project pages
 
-19 publication pages use the Nerfies layout, with original figures, verified summaries, direct resources and citations. Directory: https://twerdster.github.io/research/
+19 publication pages use the Nerfies layout, with original figures, verified summaries, direct resources and citations. Project-page links appear beside paper and poster resources on https://twerdster.github.io/#publications
 
 - Democratizing Data-Efficient Robot Learning with Robot-Free Demonstrations: https://twerdster.github.io/research/publications/robot-free-demonstrations/
 - CoBe: Coded Beacons for Localization, Object Tracking, and SLAM Augmentation: https://twerdster.github.io/research/publications/cobe/

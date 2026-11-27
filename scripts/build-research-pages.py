@@ -4,10 +4,11 @@ from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import argparse
+import hashlib
 import json
 import re
 import unicodedata
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {"publications": ("publications", "Publications", "publications.json")}
@@ -45,6 +46,11 @@ def site_url(value):
     if urlparse(value).scheme or value.startswith(("//", "#")):
         return value
     return "/" + value.lstrip("/")
+
+
+def asset_url(path):
+    revision = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+    return '/' + path + '?v=' + revision
 
 
 class Cards(HTMLParser):
@@ -117,16 +123,16 @@ def head(title, description, canonical, image=None):
 <meta property="og:description" content="{escape(description[:300], quote=True)}">{image_tag}
 <link rel="stylesheet" href="/assets/research/vendor/bulma.min.css">
 <link rel="stylesheet" href="/assets/research/vendor/nerfies.css">
-<link rel="stylesheet" href="/assets/research/project.css">
-<script src="/assets/research/project.js" defer></script>
+<link rel="stylesheet" href="{asset_url('assets/research/project.css')}">
+<script src="{asset_url('assets/research/project.js')}" defer></script>
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="project-nav"><a href="/">Aaron Wetzler</a><nav aria-label="Project navigation"><a href="/research/">Publications</a><button class="project-theme" type="button" hidden>Dark theme</button></nav></header>
+<header class="project-nav"><a href="/">Aaron Wetzler</a><nav aria-label="Project navigation"><a href="/#publications">Publications</a><button class="project-theme" type="button" hidden>Dark theme</button></nav></header>
 '''
 
 
 def footer():
-    return '''<footer class="footer"><div class="container is-max-desktop"><p><a href="/research/">All publications</a> <span aria-hidden="true">·</span> <a href="/">Academic homepage</a></p>
+    return '''<footer class="footer"><div class="container is-max-desktop"><p><a href="/#publications">Back to publications</a> <span aria-hidden="true">·</span> <a href="/">Academic homepage</a></p>
 <p class="template-credit">Adapted from the <a href="https://github.com/ripl/nerfies-template/tree/website">RIPL Nerfies template</a> and <a href="https://nerfies.github.io/">Nerfies</a>. Adapted page layout: <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Papers, code, data and figures retain their respective terms. <a href="/assets/research/ATTRIBUTION.txt">Attribution</a>.</p></div></footer></body></html>'''
 
 
@@ -159,6 +165,36 @@ def figure(images, caption):
         for x in images) + '</div><figcaption>' + escape(caption) + '</figcaption></figure></div></section>'
 
 
+def media_sections(media):
+    markup = ''
+    if media.get('videos'):
+        markup += '<section class="section video-section" id="videos"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Video</h2>'
+        for video in media['videos']:
+            if video.get('available') is False:
+                markup += '<article class="video-unavailable"><h3>' + escape(video['title']) + '</h3><p>' + escape(video['caption']) + '</p><a href="' + escape(video['url'], quote=True) + '">Original video link</a></article>'
+                continue
+            url = video.get('embed_url') or video['url']
+            parsed = urlparse(url)
+            if parsed.scheme != 'https':
+                raise ValueError('Video URLs must use HTTPS')
+            video_id = ''
+            if parsed.hostname in {'youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'}:
+                video_id = parsed.path.strip('/') if parsed.hostname == 'youtu.be' else parse_qs(parsed.query).get('v', [''])[0]
+                if not re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id):
+                    raise ValueError('Invalid YouTube video ID')
+            elif not parsed.path.lower().endswith(('.mp4', '.webm')):
+                raise ValueError('Expected a YouTube URL or direct video file')
+            title = video['title']
+            markup += '<figure class="inline-video"><div class="video-player" data-video-id="' + escape(video_id, quote=True) + '" data-video-url="' + escape(url, quote=True) + '" data-video-title="' + escape(title, quote=True) + '"><button class="load-video" type="button" hidden><span class="play-symbol" aria-hidden="true">▶</span><span>Play video</span></button><p class="video-name">' + escape(title) + '</p></div><figcaption>' + escape(video.get('caption', '')) + ' <a href="' + escape(video['url'], quote=True) + '">Watch video' + (' on YouTube' if video_id else '') + '</a>.</figcaption></figure>'
+        markup += '</div></section>'
+    if media.get('code'):
+        markup += '<section class="section code-section" id="code"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Code</h2>'
+        for code in media['code']:
+            markup += '<article class="code-resource"><h3><a href="' + escape(code['url'], quote=True) + '">' + escape(code['label']) + '</a></h3><p>' + escape(code['description']) + '</p><a class="source-link" href="' + escape(code['url'], quote=True) + '">Open repository <span aria-hidden="true">↗</span></a></article>'
+        markup += '</div></section>'
+    return markup
+
+
 def render(record):
     source, extra, card = record["source"], record["extra"], record["card"]
     title, group, path = record["title"], record["group"], record["path"]
@@ -172,8 +208,12 @@ def render(record):
     if year and str(year) not in venue:
         venue = f'{venue} · {year}' if venue else str(year)
     resources = record["resources"]
-    main_links = resources[:6]
-    if len(resources) > 6:
+    media = record.get('media', {})
+    inline_links = ([{'label': 'Video', 'url': '#videos'}] if media.get('videos') else []) + ([{'label': 'Code', 'url': '#code'}] if media.get('code') else [])
+    inline_targets = {v['url'] for v in media.get('videos', [])} | {c['url'] for c in media.get('code', [])}
+    hero_resources = [r for r in resources if r['url'] not in inline_targets]
+    main_links = hero_resources[:1] + inline_links + hero_resources[1:6-len(inline_links)]
+    if len(hero_resources) + len(inline_links) > 6:
         main_links += [{"label": "All resources", "url": "#resources"}]
     markup = head(title, overview[0], path, images[0]["src"] if images else None)
     scholarly = [('citation_title', title), ('citation_publication_date', str(year))] if year else [('citation_title', title)]
@@ -183,7 +223,7 @@ def render(record):
         scholarly.append(('citation_pdf_url', site_url(paper) if urlparse(paper).scheme else 'https://twerdster.github.io' + site_url(paper)))
     markup = markup.replace('</head>', ''.join(f'<meta name="{name}" content="{escape(value, quote=True)}">' for name, value in scholarly) + '</head>')
     markup += f'''<main id="main"><section class="hero publication-header"><div class="hero-body"><div class="container is-max-desktop has-text-centered">
-<p class="project-kind"><a href="/research/#{record['category']}">{escape(record['label'])}</a></p>
+<p class="project-kind"><a href="/#publications">{escape(record['label'])}</a></p>
 <h1 class="title is-1 publication-title">{escape(title)}</h1>{author_line}
 <p class="publication-venue">{escape(venue)}</p>{resource_links(main_links, 'publication-links')}
 </div></div></section>'''
@@ -199,6 +239,7 @@ def render(record):
         markup += '<section class="section detail-section"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">' + escape(detail["heading"]) + '</h2>'
         markup += ''.join('<p>' + escape(p) + '</p>' for p in detail["paragraphs"])
         markup += '</div></section>'
+    markup += media_sections(media)
     if resources:
         markup += '<section class="section resources-section" id="resources"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Resources</h2><ul class="resource-list">'
         markup += ''.join(f'<li><a href="{escape(site_url(x["url"]), quote=True)}">{escape(x["label"])}</a></li>' for x in resources)
@@ -216,6 +257,11 @@ def render(record):
 
 def collect(source, cards):
     records = []
+    media_path = ROOT / 'data/research-pages/publication-media.json'
+    media_records = json.loads(media_path.read_text()) if media_path.exists() else []
+    media = {x['source_ref']: x for x in media_records}
+    if len(media) != len(media_records) or not set(media) <= {x['title'] for x in source['publications']}:
+        raise ValueError('Publication media records have duplicate or unknown titles')
     for group, (category, label, filename) in GROUPS.items():
         content_path = ROOT / 'data/research-pages' / filename
         content = json.loads(content_path.read_text())
@@ -240,48 +286,57 @@ def collect(source, cards):
                 if isinstance(item.get(field), str):
                     resources.append({'label': name, 'url': item[field]})
             resources += item.get('resources', []) + extra.get('evidence', [])
+            current_media = media.get(title, {})
+            resources += [{'label': v['title'], 'url': v['url']} for v in current_media.get('videos', [])]
+            resources += [{'label': c['label'], 'url': c['url']} for c in current_media.get('code', [])]
+            private_urls = {v['url'] for v in current_media.get('videos', []) if v.get('available') is False}
+            resources = [{'label': 'video (private)' if r['url'] in private_urls else ('original project' if r['label'] == 'project page' else r['label']), 'url': r['url']} for r in resources]
             resources = [r for r in unique_links(resources) if r['label'] != title and site_url(r['url']) != site_url(path)]
             item['academic_page'] = path
-            records.append({'group': group, 'category': category, 'label': label, 'source': item, 'title': title, 'path': path, 'card': card, 'extra': extra, 'resources': resources, 'images': images})
+            records.append({'group': group, 'category': category, 'label': label, 'source': item, 'title': title, 'path': path, 'card': card, 'extra': extra, 'resources': resources, 'images': images, 'media': current_media})
     paths = [r['path'] for r in records]
     if len(paths) != len(set(paths)):
         raise ValueError('Duplicate generated page path')
     return records
 
 
-def catalog(records):
-    markup = head('Publication project pages', 'Papers by Aaron Wetzler and collaborators, with figures, summaries, resources and citations.', 'research/')
-    markup += '<main id="main"><section class="hero"><div class="hero-body"><div class="container is-max-desktop has-text-centered"><p class="project-kind">Aaron Wetzler · Research</p><h1 class="title is-1 publication-title">Publications</h1><p class="catalog-intro">Papers, figures, code and supporting materials.</p><nav class="catalog-sections" aria-label="Publication categories">'
-    for group, (category, label, _) in GROUPS.items():
-        count = sum(r['group'] == group for r in records)
-        markup += f'<a href="#{category}">{escape(label)} <span>{count}</span></a>'
-    markup += '</nav><div class="catalog-search" hidden><label for="research-search">Find a project</label><input id="research-search" type="search" placeholder="Search titles, authors or topics" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p></div></div></div></section>'
-    for group, (category, label, _) in GROUPS.items():
-        markup += f'<section class="section catalog-section" id="{category}"><div class="container is-max-desktop"><h2 class="title is-3">{escape(label)}</h2><div class="research-grid">'
-        for r in [x for x in records if x['group'] == group]:
-            description = r['extra']['overview'][0]
-            people = ', '.join(r['extra'].get('authors') or r['source'].get('authors') or [])
-            search = ' '.join([r['title'], people, description])
-            image = f'<img src="{escape(site_url(r["images"][0]["src"]), quote=True)}" alt="" loading="lazy" decoding="async">' if r['images'] else ''
-            year = r['source'].get('year', '')
-            markup += f'<article class="research-card" data-search="{escape(search.casefold(), quote=True)}"><a href="/{r["path"]}">{image}<div><p class="card-meta">{escape(str(year))}</p><h3>{escape(r["title"])}</h3><p class="card-people">{escape(people)}</p><p class="card-description">{escape(description)}</p><span class="card-link">Project page <span aria-hidden="true">↗</span></span></div></a></article>'
-        markup += '</div></div></section>'
-    return markup + '</main>' + footer()
-
-
 def update_homepage(source_html, records):
-    for r in records:
-        title = r['title']
-        pattern = re.compile(r'(<h3\b[^>]*>)(.*?)(</h3>)', re.S)
-        candidates = list(pattern.finditer(source_html))
-        match = next((m for m in candidates if unescape(re.sub('<[^>]+>', '', m[2])).strip() == title), None)
-        if match:
-            label = re.sub('<[^>]+>', '', match[2])
-            source_html = source_html[:match.start()] + match[1] + f'<a class="academic-page-link" href="/{r["path"]}">{label}</a>' + match[3] + source_html[match.end():]
-    if 'href="/research/"' not in source_html:
-        marker = '<div class="publication-filters"'
-        source_html = source_html.replace(marker, '<p class="academic-directory-link"><a href="/research/">Browse publication project pages</a></p>\n            ' + marker, 1)
+    source_html = re.sub(r'\s*<p class="academic-directory-link">.*?</p>', '', source_html)
+    for record in records:
+        title = record['title']
+        headings = list(re.finditer(r'(<h3\b[^>]*>)(.*?)(</h3>)', source_html, re.S))
+        heading = next((m for m in headings if unescape(re.sub('<[^>]+>', '', m[2])).strip() == title), None)
+        if heading is None:
+            raise ValueError('Homepage publication heading missing: ' + title)
+        start = source_html.rfind('<li class="publication"', 0, heading.start())
+        end = source_html.index('</li>', heading.end()) + len('</li>')
+        block = source_html[start:end]
+        block = re.sub(r'(<h3\b[^>]*>)<a class="academic-page-link"[^>]*>(.*?)</a>(</h3>)', r'\1\2\3', block, flags=re.S)
+        row = re.search(r'(<p class="item-links">)(.*?)(</p>)', block, re.S)
+        if row is None:
+            raise ValueError('Publication resource row missing: ' + title)
+        links = []
+        for match in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', row[2], re.S):
+            url = unescape(match[1])
+            label = unescape(re.sub('<[^>]+>', '', match[2]))
+            if site_url(url) == site_url(record['path']):
+                continue
+            if label == 'project page':
+                label = 'original project'
+            if any(v.get('available') is False and v['url'] == url for v in record.get('media', {}).get('videos', [])):
+                label = 'video (private)'
+            links.append({'url': url, 'label': label})
+        links.insert(1, {'url': '/' + record['path'], 'label': 'project page', 'project': True})
+        rendered = '<span>|</span>'.join('<a' + (' class="academic-page-link"' if x.get('project') else '') + ' href="' + escape(x['url'], quote=True) + '">' + escape(x['label']) + '</a>' for x in links)
+        block = block[:row.start()] + row[1] + rendered + row[3] + block[row.end():]
+        source_html = source_html[:start] + block + source_html[end:]
     return source_html
+
+
+def directory_redirect():
+    return '''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="canonical" href="https://twerdster.github.io/"><meta http-equiv="refresh" content="0; url=/#publications"><title>Publications | Aaron Wetzler</title></head><body><p><a href="/#publications">View publications on the academic homepage</a>.</p></body></html>
+'''
 
 
 def build(check=False):
@@ -290,12 +345,12 @@ def build(check=False):
     home = (ROOT / 'index.html').read_text()
     records = collect(source, Cards(home).cards)
     outputs = {ROOT / r['path'] / 'index.html': render(r) for r in records}
-    outputs[ROOT / 'research/index.html'] = catalog(records)
+    outputs[ROOT / 'research/index.html'] = directory_redirect()
     outputs[ROOT / 'index.html'] = update_homepage(home, records)
     outputs[content_path] = json.dumps(source, ensure_ascii=False, separators=(',', ':')) + '\n'
     outputs[ROOT / 'data/research-pages/manifest.json'] = json.dumps([{'title': r['title'], 'category': r['category'], 'path': r['path']} for r in records], ensure_ascii=False, indent=2) + '\n'
     start, end = '<!-- PUBLICATION-PAGES:START -->', '<!-- PUBLICATION-PAGES:END -->'
-    page_index = start + f'\n## Publication project pages\n\n{len(records)} publication pages use the Nerfies layout, with original figures, verified summaries, direct resources and citations. Directory: https://twerdster.github.io/research/\n\n' + ''.join('- ' + r['title'] + ': https://twerdster.github.io/' + r['path'] + '\n' for r in records) + end
+    page_index = start + f'\n## Publication project pages\n\n{len(records)} publication pages use the Nerfies layout, with original figures, verified summaries, direct resources and citations. Project-page links appear beside paper and poster resources on https://twerdster.github.io/#publications\n\n' + ''.join('- ' + r['title'] + ': https://twerdster.github.io/' + r['path'] + '\n' for r in records) + end
     llms = (ROOT / 'llms.txt').read_text()
     if start in llms and end in llms:
         llms = llms[:llms.index(start)] + page_index + llms[llms.index(end) + len(end):]
@@ -309,18 +364,18 @@ def build(check=False):
     existing = (ROOT / 'sitemap.xml').read_text()
     blocks = re.findall(r'<url>.*?</url>', existing, re.S)
     blocks = [b for b in blocks if '<loc>https://twerdster.github.io/research/' not in b]
-    urls = ['https://twerdster.github.io/research/'] + ['https://twerdster.github.io/' + r['path'] for r in records]
+    urls = ['https://twerdster.github.io/' + r['path'] for r in records]
     outputs[ROOT / 'sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  ' + b + '\n' for b in blocks) + ''.join('  <url><loc>' + escape(u) + '</loc></url>\n' for u in urls) + '</urlset>\n'
     changed = [str(p.relative_to(ROOT)) for p, text in outputs.items() if not p.exists() or p.read_text() != text]
     if check:
         if changed:
             raise SystemExit('Generated files are stale: ' + ', '.join(changed))
-        print(f'{len(records)} project pages and research directory are current.')
+        print(f'{len(records)} publication project pages and homepage resource links are current.')
         return
     for path, text in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
-    print(f'Built {len(records)} project pages and research directory; updated {len(changed)} files.')
+    print(f'Built {len(records)} publication project pages and homepage resource links; updated {len(changed)} files.')
 
 
 if __name__ == '__main__':

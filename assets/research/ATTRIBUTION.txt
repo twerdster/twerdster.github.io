@@ -10,7 +10,7 @@ https://creativecommons.org/licenses/by-sa/4.0/
 
 Changes by Aaron Wetzler, 2026: publication content, static Python generation,
 local fonts, responsive layout, accessible navigation, optional citation copy,
-search and theme controls. Adapted layout and project styles retain CC BY-SA4.0.
+theme and click-to-load inline video controls. Adapted layout and project styles retain CC BY-SA4.0.
 Papers, images, datasets, citations and linked software retain their own terms;
 this is not a blanket license for academic content or historical repositories.
 

@@ -1,0 +1,124 @@
+[
+  {
+    "source_ref": "CoBe: Coded Beacons for Localization, Object Tracking, and SLAM Augmentation",
+    "videos": [
+      {
+        "url": "https://github.com/twerdster/winqi/blob/main/media/winqi-demo.mp4",
+        "title": "Updated Winqi beacon-decoding demonstration",
+        "caption": "New explanatory animation following Dani Epstein’s 2016 Winqi presentation. Binary observations and tracks are synthetic; displayed IDs are computed by the updated decoder. This does not reproduce the CoBe paper’s camera, pose or SLAM experiments.",
+        "available": true,
+        "embed_url": "https://raw.githubusercontent.com/twerdster/winqi/4b5d5e18d63c5f22438db0c5dc1485b7066456ca/media/winqi-demo.mp4"
+      }
+    ],
+    "code": [
+      {
+        "url": "https://github.com/twerdster/winqi",
+        "label": "Winqi research and updated decoder",
+        "description": "Historical MATLAB code-generation experiments and a separate Python decoder for binary observations. Camera detection, track association, pose and SLAM are outside the updated decoder."
+      },
+      {
+        "url": "https://github.com/baklawe/CoBe",
+        "label": "Original CoBe application",
+        "description": "The original CoBe implementation linked by the Winqi project. It is separate from the updated binary-decoder component."
+      }
+    ]
+  },
+  {
+    "source_ref": "Real-Time Depth Refinement for Specular Objects",
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=hoIKMitKom0",
+        "title": "Real-Time Depth Refinement for Specular Objects",
+        "caption": "Original accompanying video by Roy Or-El, linked from the publication record. It presents the historical research demonstration, not a new execution by this page.",
+        "available": true
+      }
+    ],
+    "code": []
+  },
+  {
+    "source_ref": "Rule of Thumb: Deep Derotation for Improved Fingertip Detection",
+    "videos": [],
+    "code": [
+      {
+        "url": "https://github.com/twerdster/HandNet",
+        "label": "HandNet MATLAB scripts",
+        "description": "Historical dataset visualization, geometric rotation, preprocessing and result-inspection scripts for the BMVC 2015 work. This is not a complete network-training pipeline."
+      },
+      {
+        "url": "https://github.com/twerdster/tea",
+        "label": "Tea and HandNet conversion tools",
+        "description": "Related CUDA randomized-decision-tree trainer with tools that convert HandNet into feature columns. Its maintained experiments are separate from reproduction of the original paper’s detector and metric."
+      }
+    ]
+  },
+  {
+    "source_ref": "Freehand Laser Scanning Using a Mobile Phone",
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=_Nr1Jh4NsFs",
+        "title": "Freehand laser scanner using a mobile device",
+        "caption": "Original phone-and-line-laser demonstration by Ron Slossberg, linked from the paper record and source repository. It is distinct from the repository’s later generated-scene replay.",
+        "available": true
+      }
+    ],
+    "code": [
+      {
+        "url": "https://github.com/twerdster/freehand-laser-scanning",
+        "label": "Freehand Laser source and updated replay",
+        "description": "Recovered MATLAB/iOS research source plus separately documented reconstruction adapters and synthetic replay. The historical capture application remains dependency-blocked; later replay does not establish live-scanner accuracy."
+      }
+    ]
+  },
+  {
+    "source_ref": "RGBD-Fusion: Real-Time High Precision Depth Recovery",
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=5nLnOTyrd-s",
+        "title": "RGBD-Fusion: Real-Time High Precision Depth Recovery",
+        "caption": "Original accompanying video by Roy Or-El, linked from the CVPR publication record. The footage documents the historical method rather than a live reconstruction on this website.",
+        "available": true
+      }
+    ],
+    "code": []
+  },
+  {
+    "source_ref": "What Can You Do with a Beam and a Reflecting Prism?",
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=wI5I1x-XrMY",
+        "title": "Historical Beam and prism video",
+        "caption": "The historical YouTube video is currently private. The original demonstration poster remains available.",
+        "available": false
+      }
+    ],
+    "code": [
+      {
+        "url": "https://github.com/twerdster/android-3d-scanner",
+        "label": "Related Galaxy Beam student scanner",
+        "description": "Related Galaxy Beam/prism student scanner by Arkadi Godlin and Alex Kligman. Its archive cites the poster as related lab context, with a distinct author list; it does not establish this code as the poster’s implementation. The original APK remains dependency-blocked; later replay uses synthetic captures and supplied calibration."
+      }
+    ]
+  },
+  {
+    "source_ref": "Patch-Space Beltrami Denoising of 3D Point Clouds",
+    "videos": [],
+    "code": [
+      {
+        "url": "https://github.com/twerdster/beltrami-denoising",
+        "label": "Maintained point-cloud Beltrami implementation",
+        "description": "A related local-surface update for 3D point arrays, with the IEEEI 2012 paper explicitly cited. Complete noise and parameter provenance for the historical 3D figures was not recovered, so those figures are not claimed as exactly reproduced."
+      }
+    ]
+  },
+  {
+    "source_ref": "Efficient Beltrami Flow Denoising in Patch-Space",
+    "videos": [],
+    "code": [
+      {
+        "url": "https://github.com/twerdster/beltrami-denoising",
+        "label": "Beltrami Denoising implementation",
+        "description": "Maintained Python implementation of classical patch-space Beltrami flow, paper-reproduction commands and a separate iOS port. The repository distinguishes procedural examples, fixed-parameter comparisons and clean-reference parameter selection."
+      }
+    ]
+  }
+]

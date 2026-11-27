@@ -94,9 +94,10 @@ publish the site; its separate workflow is in
 
 ## Publication project pages
 
-Each of the 19 publications has a [project page](research/index.html) using the
-Nerfies layout, with existing figures, verified descriptions, resource links and
-citations. Regenerate them with `python3 scripts/build-research-pages.py` and
+Each of the 19 publications has a project-page link beside its paper/poster
+resources in the [homepage publication list](index.html#publications). The pages
+use the Nerfies layout with existing figures, verified descriptions, resource
+links, citations and available video/code sections. Regenerate them with `python3 scripts/build-research-pages.py` and
 check the output with the same command plus `--check`. Python 3's standard
 library is sufficient. See the [publication page guide](docs/PUBLICATION_PAGES.md)
 for content sources, review steps and template attribution.

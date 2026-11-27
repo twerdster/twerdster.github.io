@@ -1,55 +1,60 @@
 # Maintain the academic website
 
-## Publication project pages — 2026-11-27
+## Publication project pages — current scope, 2026-11-27
 
-Aaron requested the RIPL Nerfies template for publication pages and explicitly
-limited the scope to publications. All 19 publication records now have a static
-page under research/publications/ and an academic_page resource path. The
-research/ directory links the pages, with optional local search. Homepage
-publication titles link to the new pages; direct paper/code/data/video/citation
-resources remain. Theses, Code & Data, student projects, HandNet and withdrawn
-browser demos are outside this change and remain unchanged.
+Aaron requested individual Nerfies-template pages for the 19 publications.
+Each homepage publication now has an explicit project page link beside its
+paper/poster resources; titles remain plain text and direct resource URLs are
+preserved. The separate directory was removed. Its old research/ URL is a
+minimal noindex redirect to /#publications; project-page navigation and footers
+return directly to that main-page section. No catalog or search UI remains.
 
-The page content is based on existing metadata, local papers and primary-source
-records. Full author lists, short research overviews, factual figure captions,
-resource links and existing citations are included. The NeurIPS robot-free page
-uses the verified workshop record and approved full figure; no unavailable
-abstract or evaluation was invented. Original figures and paper bytes remain
-unchanged, including the paired Deep Stereo panels. Corrected two pre-existing
-citation errors against the papers: Near Field author order places Bruckstein
-before Kimmel; the perspective-stereo BibTeX title spells Differential correctly.
-The matching Near Field homepage credit line is corrected.
+The verified media registry is data/research-pages/publication-media.json.
+Public videos use inline click-to-load players; YouTube embeds use the
+privacy-enhanced domain and direct MP4 media has an explicit MIME type. No
+external media request occurs before the visitor selects Play video. Direct
+watch links work without JavaScript. The old Beam/prism video is private and
+has an availability note and historical link, with no play control. Private
+Drive video links were not restored. Source-code sections identify verified
+repositories and distinguish recovered research from maintained implementations.
 
-Python 3 scripts/build-research-pages.py generates the 19 pages, directory,
-manifest, publication title links/academic_page paths, the marked llms.txt block
-and sitemap entries. --check verifies deterministic output without writing and
-flags unlisted page files for review. data/research-pages/publications.json is
-the verified prose source. Long workflow/source/attribution details are in
-docs/PUBLICATION_PAGES.md. Rendering needs no build or backend; regeneration is
-a maintainer command using only Python's standard library.
+The 19 static pages remain under research/publications/, with their existing
+figures, short verified overviews, resource links and citations. All 20 original
+figure files and paper files remain unchanged. The initial source review and
+two factual BibTeX corrections are retained. Theses, Code & Data, supervised
+student projects, HandNet and withdrawn student demos are outside this work.
 
-Chrome website checks passed in 76 publication-page contexts (19 pages at
-390/1440-pixel widths, JavaScript enabled/disabled), four directory contexts
-and four homepage contexts. Thirty-two citation copy/download checks passed.
-Search, themes, homepage filters/collapsibles and citations remain usable.
-All images decoded; no overflow, page errors, failed local requests or external
-requests were observed. The paired stereo panels align at both widths.
-Static review resolved 346 local destinations and verified all 20 original
-figure files unchanged. Nonpublication content/metadata remain unchanged.
-Generation/checks and Markdown rendering pass. These are website checks only.
+Use python3 scripts/build-research-pages.py and --check. The standard-library
+generator maintains the page HTML, resource-row links, academic_page fields,
+manifest, marked llms block and sitemap. The former directory has no sitemap
+entry. Overview text is in data/research-pages/publications.json; the media
+registry records verified video/code associations and availability. Read
+docs/PUBLICATION_PAGES.md for workflow, source limits and attribution. Keep these
+context files synchronized before every commit; retain publication-only scope.
 
-The pinned template website revision is c5399bf2fb40135fbe80d7d0a337aa0eff264e3a.
-Bulma 0.9.1 and the unchanged Nerfies stylesheet are local; template attribution,
-CC BY-SA 4.0 layout terms, Bulma MIT and existing font notices are preserved.
-No template demo media, analytics, iframe, CDN or remote font runtime is added.
-Research-code execution, model accuracy and physical-device testing are not
-implied by these website pages.
+Verified registry scope: eight publication records, four public videos, one
+private historical video and eight code cards across seven repositories. Code
+sections appear on six publication pages; the Beam scanner card is explicitly
+related student work with separate credits, not the poster implementation.
 
-Keep future project-page work scoped to publications unless Aaron expands it.
-Do not regenerate pages for theses, software or supervised projects, or restore
-withdrawn student demos. Read the source records and guide before edits; rebuild
-and check generated files, then verify the public URLs after Pages succeeds.
+Focused Chrome checks passed at 390/1440 pixels: four homepage contexts with
+JavaScript enabled/disabled, 16 changed media/code page contexts, and static
+navigation/resource checks for all 19 pages. Exactly 19 project-page links are
+second in their resource rows; titles are plain and all existing resource URLs
+remain. Nonpublication homepage bytes and all site-content metadata are
+unchanged. Public YouTube buttons create the correct privacy-enhanced iframe
+only after activation. The pinned Winqi MP4 loaded 1600x900/12-second metadata
+and played from a single click at both widths; its HTTP Content-Type is
+octet-stream and its declared media type is video/mp4. The private Beam record
+has no player. Themes and citation controls passed focused checks. There was
+no initial external request, overflow, page error or missing local asset.
+Static checks resolved 327 local destinations and preserved all 20 figure files.
+These checks do not establish physical-device or scientific-software behavior.
 
+Template website pin c5399bf2fb40135fbe80d7d0a337aa0eff264e3a, local Bulma 0.9.1,
+Nerfies CSS and font notices remain. CC BY-SA layout, MIT/OFL dependencies and
+original academic-material terms stay separate. Website/player checks do not
+establish scientific reproduction, model accuracy or physical-device coverage.
 
 ## Hand tracking original-materials scope — 2026-11-20
 

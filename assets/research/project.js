@@ -32,15 +32,34 @@
       } catch (_) { status.textContent = 'Copy unavailable. Select the citation or download the BibTeX file.'; }
     });
   }
-  const input = document.getElementById('research-search');
-  if (input) {
-    document.querySelector('.catalog-search').hidden = false;
-    const cards = [...document.querySelectorAll('.research-card')];
-    input.addEventListener('input', () => {
-      const query = input.value.trim().toLocaleLowerCase();
-      let count = 0;
-      cards.forEach(card => { card.hidden = !card.dataset.search.includes(query); if (!card.hidden) count++; });
-      document.getElementById('search-status').textContent = `${count} publication${count === 1 ? '' : 's'} found.`;
+  document.querySelectorAll('.video-player').forEach(player => {
+    const button = player.querySelector('.load-video');
+    if (!button) return;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      let media;
+      if (player.dataset.videoId) {
+        media = document.createElement('iframe');
+        media.src = `https://www.youtube-nocookie.com/embed/${player.dataset.videoId}?autoplay=1&rel=0`;
+        media.title = player.dataset.videoTitle;
+        media.allow = 'autoplay; encrypted-media; picture-in-picture';
+        media.allowFullscreen = true;
+        media.referrerPolicy = 'strict-origin-when-cross-origin';
+      } else {
+        media = document.createElement('video');
+        media.controls = true;
+        media.autoplay = true;
+        media.playsInline = true;
+        media.setAttribute('aria-label', player.dataset.videoTitle);
+        const source = document.createElement('source');
+        source.src = player.dataset.videoUrl;
+        source.type = player.dataset.videoUrl.split('?')[0].endsWith('.webm') ? 'video/webm' : 'video/mp4';
+        media.append(source);
+      }
+      player.replaceChildren(media);
+      player.classList.add('video-loaded');
+      media.tabIndex = 0;
+      media.focus();
     });
-  }
+  });
 })();
