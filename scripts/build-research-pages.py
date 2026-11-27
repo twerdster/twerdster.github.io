@@ -190,8 +190,58 @@ def media_sections(media):
     if media.get('code'):
         markup += '<section class="section code-section" id="code"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Code</h2>'
         for code in media['code']:
-            markup += '<article class="code-resource"><h3><a href="' + escape(code['url'], quote=True) + '">' + escape(code['label']) + '</a></h3><p>' + escape(code['description']) + '</p><a class="source-link" href="' + escape(code['url'], quote=True) + '">Open repository <span aria-hidden="true">↗</span></a></article>'
+            markup += '<article class="code-resource"><h3><a href="' + escape(code['url'], quote=True) + '">' + escape(code['label']) + '</a></h3><p>' + escape(code['description']) + '</p><a class="source-link" href="' + escape(code['url'], quote=True) + '">' + escape(code.get('link_label', 'Open repository')) + ' <span aria-hidden="true">↗</span></a></article>'
         markup += '</div></section>'
+    return markup
+
+
+def content_table(table, collapsed=False):
+    heading = escape(table['heading'])
+    markup = '<div class="original-table">'
+    markup += '<details><summary>' + heading + '</summary>' if collapsed else '<h3>' + heading + '</h3>'
+    markup += '<div class="table-container" role="region" aria-label="' + escape(table['heading'], quote=True) + '" tabindex="0"><table class="table is-fullwidth"><thead><tr>'
+    markup += ''.join('<th scope="col">' + escape(cell) + '</th>' for cell in table['headers'])
+    markup += '</tr></thead><tbody>'
+    for row in table['rows']:
+        markup += '<tr>' + ''.join('<td>' + escape(str(cell)) + '</td>' for cell in row) + '</tr>'
+    markup += '</tbody></table></div>'
+    return markup + ('</details>' if collapsed else '') + '</div>'
+
+
+def original_content(original):
+    markup = ''
+    if original.get('abstract'):
+        markup += '<section class="section"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Abstract</h2><p class="source-note">Original publication abstract.</p>'
+        markup += ''.join('<p>' + escape(p) + '</p>' for p in original['abstract'])
+        if original.get('scope_note'):
+            markup += '<p class="source-note">' + escape(original['scope_note']) + '</p>'
+        markup += '</div></section>'
+    for section in original.get('sections', []):
+        # Code and publication resources use the existing template components.
+        if section['heading'] in {'Code', 'Publications', 'Original authors and affiliations'}:
+            continue
+        heading = section['heading']
+        advanced = heading in {'Coordinates and sensor measurements', 'Ground-truth orientation normalization', 'Provenance and historical frame counts'}
+        section_id = ' id="dataset-examples"' if heading == 'Interactive dataset examples' else (' id="dataset-downloads"' if heading == 'Downloads and previews' else '')
+        markup += '<section class="section original-section"' + section_id + '><div class="container is-max-desktop content reading-column">'
+        markup += '<details class="original-details"><summary>' + escape(heading) + '</summary>' if advanced else '<h2 class="title is-3">' + escape(heading) + '</h2>'
+        markup += ''.join('<p>' + escape(p) + '</p>' for p in section.get('paragraphs', []))
+        links = section.get('links', [])
+        if links:
+            markup += '<ul class="original-links">' + ''.join('<li><a href="' + escape(site_url(x['url']), quote=True) + '">' + escape(x['label']) + '</a></li>' for x in links) + '</ul>'
+        if heading == 'HandNet dataset':
+            for fig in original.get('figures', []):
+                markup += '<figure class="original-inline-figure"><img src="' + escape(site_url(fig['src']), quote=True) + '" alt="' + escape(fig['alt'], quote=True) + '" loading="lazy"><figcaption>' + escape(fig['caption']) + '</figcaption></figure>'
+            for table in original.get('tables', []):
+                if table['heading'] in {'Dataset acquisition and annotation', 'Standard release splits'}:
+                    markup += content_table(table)
+        if heading == 'Interactive dataset examples' and original.get('viewer'):
+            viewer = original['viewer']
+            markup += '<div class="original-viewer"><iframe class="handnet-explorer-frame" id="handnet-explorer" src="/HandNet/explorer/index.html?embed=1" title="' + escape(viewer['title'], quote=True) + '" loading="lazy" height="1250" allow="clipboard-write"></iframe></div><noscript><style>.original-viewer{display:none}</style><p>Interactive examples require JavaScript. The <a href="/HandNet/HandNetData.gif">original depth-image animation</a> and all download links remain available.</p></noscript>'
+        for table in original.get('tables', []):
+            if (heading == 'Coordinates and sensor measurements' and table['heading'] == 'Original camera calibration') or (heading == 'Downloads and previews' and table['heading'] == 'Original distribution archives'):
+                markup += content_table(table, collapsed=table['heading'] == 'Original distribution archives')
+        markup += ('</details>' if advanced else '') + '</div></section>'
     return markup
 
 
@@ -203,6 +253,15 @@ def render(record):
     author_names = extra.get("authors") or source.get("authors")
     authors = ', '.join(author_names) if author_names else card.get("authors", "")
     author_line = f'<div class="is-size-5 publication-authors">{escape(authors)}</div>' if authors else ""
+    original = record.get('original', {})
+    if original.get('historical_affiliations'):
+        credits = ' '.join(p for s in original.get('sections', []) if s['heading'] == 'Original authors and affiliations' for p in s.get('paragraphs', []))
+        author_blocks = []
+        for name in original['authors']:
+            marker = re.search(re.escape(name) + r' \((\d+)\)', credits)
+            author_blocks.append('<span class="author-block">' + escape(name) + ('<sup>' + marker[1] + '</sup>' if marker else '') + '</span>')
+        author_line = '<div class="is-size-5 publication-authors">' + ', '.join(author_blocks) + '</div>'
+        author_line += '<p class="original-affiliations">' + ' · '.join('<span><sup>' + escape(a['marker']) + '</sup> ' + escape(a['name']) + '</span>' for a in original['historical_affiliations']) + '</p><p class="source-note">' + escape(original.get('lab', '')) + '</p>'
     venue = source.get("venue") or source.get("institution") or card.get("venue", "")
     year = source.get("year")
     if year and str(year) not in venue:
@@ -210,12 +269,29 @@ def render(record):
     resources = record["resources"]
     media = record.get('media', {})
     inline_links = ([{'label': 'Video', 'url': '#videos'}] if media.get('videos') else []) + ([{'label': 'Code', 'url': '#code'}] if media.get('code') else [])
+    if original.get('viewer'):
+        inline_links += [{'label': 'Interactive examples', 'url': '#dataset-examples'}, {'label': 'Dataset downloads', 'url': '#dataset-downloads'}]
     inline_targets = {v['url'] for v in media.get('videos', [])} | {c['url'] for c in media.get('code', [])}
     hero_resources = [r for r in resources if r['url'] not in inline_targets]
+    if original:
+        seen_labels = set()
+        selected = []
+        for resource in hero_resources:
+            label = resource['label'].casefold().split(' (')[0]
+            if resource['url'] == original['original_url'] or site_url(resource['url']) == urlparse(original['original_url']).path or label in seen_labels or (original.get('viewer') and label == 'examples'):
+                continue
+            seen_labels.add(label)
+            selected.append(resource)
+        hero_resources = selected
     main_links = hero_resources[:1] + inline_links + hero_resources[1:6-len(inline_links)]
     if len(hero_resources) + len(inline_links) > 6:
         main_links += [{"label": "All resources", "url": "#resources"}]
     markup = head(title, overview[0], path, images[0]["src"] if images else None)
+    if original:
+        extras = '<link rel="stylesheet" href="' + asset_url('assets/research/original-content.css') + '">'
+        if original.get('viewer'):
+            extras += '<script src="' + asset_url('HandNet/handnet-page.js') + '" defer></script>'
+        markup = markup.replace('</head>', extras + '</head>')
     scholarly = [('citation_title', title), ('citation_publication_date', str(year))] if year else [('citation_title', title)]
     scholarly += [('citation_author', name) for name in (author_names or [])]
     paper = source.get('paper', '')
@@ -223,28 +299,30 @@ def render(record):
         scholarly.append(('citation_pdf_url', site_url(paper) if urlparse(paper).scheme else 'https://twerdster.github.io' + site_url(paper)))
     markup = markup.replace('</head>', ''.join(f'<meta name="{name}" content="{escape(value, quote=True)}">' for name, value in scholarly) + '</head>')
     markup += f'''<main id="main"><section class="hero publication-header"><div class="hero-body"><div class="container is-max-desktop has-text-centered">
-<p class="project-kind"><a href="/#publications">{escape(record['label'])}</a></p>
+<p class="project-kind"><a href="/#publications">{escape(record['label'])}</a></p>{('\n<p class="source-note original-project-link"><a href="' + escape(original['original_url'], quote=True) + '">original project page here</a></p>') if original else ''}
 <h1 class="title is-1 publication-title">{escape(title)}</h1>{author_line}
 <p class="publication-venue">{escape(venue)}</p>{resource_links(main_links, 'publication-links')}
 </div></div></section>'''
     markup += figure(images, extra.get("image_caption") or (images[0].get("caption") if images else "") or source.get("image_note") or source.get("image_figure") or 'Project figure from the existing academic archive.')
-    markup += '<section class="section overview"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Overview</h2>'
-    markup += ''.join('<p>' + escape(p) + '</p>' for p in overview)
-    if extra.get("title_note"):
-        markup += '<p class="source-note">' + escape(extra["title_note"]) + '</p>'
-    markup += '</div></section>'
-    for detail in extra.get("details", []):
+    if not original.get('abstract'):
+        markup += '<section class="section overview"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Overview</h2>'
+        markup += ''.join('<p>' + escape(p) + '</p>' for p in overview)
+        if extra.get("title_note"):
+            markup += '<p class="source-note">' + escape(extra["title_note"]) + '</p>'
+        markup += '</div></section>'
+    for detail in ([] if original.get('abstract') else extra.get("details", [])):
         if not detail.get("paragraphs"):
             continue
         markup += '<section class="section detail-section"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">' + escape(detail["heading"]) + '</h2>'
         markup += ''.join('<p>' + escape(p) + '</p>' for p in detail["paragraphs"])
         markup += '</div></section>'
+    markup += original_content(original)
     markup += media_sections(media)
     if resources:
         markup += '<section class="section resources-section" id="resources"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Resources</h2><ul class="resource-list">'
         markup += ''.join(f'<li><a href="{escape(site_url(x["url"]), quote=True)}">{escape(x["label"])}</a></li>' for x in resources)
         markup += '</ul></div></section>'
-    bib = source.get("bibtex")
+    bib = original.get('citation_file') or source.get("bibtex")
     if bib and not urlparse(bib).scheme and (ROOT / bib).is_file():
         citation = (ROOT / bib).read_text().strip()
         escaped_citation = escape(citation).replace(' \n', '&#32;\n').replace('\t\n', '&#9;\n')
@@ -257,6 +335,16 @@ def render(record):
 
 def collect(source, cards):
     records = []
+    originals = {}
+    for filename in ['original-depth-pages.json', 'original-handnet-page.json']:
+        content = ROOT / 'data/research-pages' / filename
+        if content.exists():
+            for original in json.loads(content.read_text()):
+                if original['source_ref'] in originals:
+                    raise ValueError('Duplicate original project-page record')
+                originals[original['source_ref']] = original
+    if not set(originals) <= {x['title'] for x in source['publications']}:
+        raise ValueError('Unknown publication in original project-page records')
     media_path = ROOT / 'data/research-pages/publication-media.json'
     media_records = json.loads(media_path.read_text()) if media_path.exists() else []
     media = {x['source_ref']: x for x in media_records}
@@ -276,16 +364,22 @@ def collect(source, cards):
             segment = PUBLICATION_SLUGS.get(title, slug(title))
             path = f'research/{category}/{segment}/'
             extra = extras[ref]
+            original = originals.get(title, {})
             images = card.get('images', [])
             if not images and item.get('image'):
                 images = [{'src': item['image'], 'alt': item.get('image_note') or item.get('image_figure') or title}]
             if extra.get('image'):
                 images = [extra['image']]
+            if original.get('abstract') and original.get('figures'):
+                images = original['figures']
             resources = list(card.get('resources', []))
             for field, name in [('paper', 'Paper'), ('file', 'Thesis PDF'), ('repository', 'Repository'), ('code', 'Code'), ('arxiv', 'arXiv'), ('doi', 'DOI'), ('openreview', 'OpenReview'), ('video', 'Video'), ('poster', 'Poster'), ('slides', 'Slides'), ('bibtex', 'BibTeX'), ('related_paper', 'Related paper'), ('blender_scene', 'Blender scene')]:
                 if isinstance(item.get(field), str):
                     resources.append({'label': name, 'url': item[field]})
             resources += item.get('resources', []) + extra.get('evidence', [])
+            resources += original.get('resources', [])
+            if original:
+                resources = [{'label': r['label'], 'url': original['original_url'] if r['label'] in {'original project', 'project page'} and site_url(r['url']) != site_url(path) else r['url']} for r in resources]
             current_media = media.get(title, {})
             resources += [{'label': v['title'], 'url': v['url']} for v in current_media.get('videos', [])]
             resources += [{'label': c['label'], 'url': c['url']} for c in current_media.get('code', [])]
@@ -293,7 +387,10 @@ def collect(source, cards):
             resources = [{'label': 'video (private)' if r['url'] in private_urls else ('original project' if r['label'] == 'project page' else r['label']), 'url': r['url']} for r in resources]
             resources = [r for r in unique_links(resources) if r['label'] != title and site_url(r['url']) != site_url(path)]
             item['academic_page'] = path
-            records.append({'group': group, 'category': category, 'label': label, 'source': item, 'title': title, 'path': path, 'card': card, 'extra': extra, 'resources': resources, 'images': images, 'media': current_media})
+            record_extra = dict(extra)
+            if original.get('abstract') and images:
+                record_extra['image_caption'] = images[0]['caption']
+            records.append({'group': group, 'category': category, 'label': label, 'source': item, 'title': title, 'path': path, 'card': card, 'extra': record_extra, 'resources': resources, 'images': images, 'media': current_media, 'original': original})
     paths = [r['path'] for r in records]
     if len(paths) != len(set(paths)):
         raise ValueError('Duplicate generated page path')
@@ -323,6 +420,8 @@ def update_homepage(source_html, records):
                 continue
             if label == 'project page':
                 label = 'original project'
+            if label == 'original project' and record.get('original'):
+                url = record['original']['original_url']
             if any(v.get('available') is False and v['url'] == url for v in record.get('media', {}).get('videos', [])):
                 label = 'video (private)'
             links.append({'url': url, 'label': label})

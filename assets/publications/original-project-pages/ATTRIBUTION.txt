@@ -1,0 +1,24 @@
+Original project-page figure and citation copies
+
+Copied at coauthor Aaron Wetzler's request into the existing publication-page
+layout,27November2026. Source pages:
+RGBD-Fusion:Real-Time High Precision Depth Recovery (CVPR2015)
+https://royorel.github.io/rgbd_fusion.html
+Real-Time Depth Refinement for Specular Objects (CVPR2016)
+https://royorel.github.io/specular_depth_refinement.html
+
+rgbd-fusion-original.jpg is an unchanged copy of
+https://royorel.github.io/projectpage/image001.jpg
+specular-refinement-original.jpg is an unchanged copy of
+https://royorel.github.io/projectpage/spec_refinement_image.jpg
+The two corresponding .bib files preserve the source citation text in UTF-8:
+https://royorel.github.io/rgbd_fusion_bib.bib
+https://royorel.github.io/specular_depth_refinement_bib.bib
+Original authors, historical affiliations and source links are shown on the
+publication pages. Papers, figures and source downloads retain their respective
+rights and terms; the site's template license does not relicense them.
+
+Existing HandNet images, viewer and data are referenced in place, not modified.
+HandNet data are CC BY4.0; the browser viewer has MIT terms; historical MATLAB
+code retains its separate notice. See the HandNet project page for attribution:
+https://twerdster.github.io/HandNet/

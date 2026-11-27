@@ -52,6 +52,41 @@ inferred BibTeX entry. Existing BibTeX is embedded and downloadable where presen
 
 ## Local review
 
+### Copies of existing project pages
+
+RGBD-Fusion (CVPR 2015), Specular Depth Refinement (CVPR 2016), and Rule of Thumb
+(BMVC 2015 / HandNet) reproduce the substantive contents of their existing
+project pages in this site's layout. Each begins with the exact link text
+`original project page here`. Their source URLs and structured content are in
+[`original-depth-pages.json`](../data/research-pages/original-depth-pages.json)
+and [`original-handnet-page.json`](../data/research-pages/original-handnet-page.json).
+These are reviewed snapshots; regeneration does not fetch or rewrite sources.
+
+The two depth pages retain their original abstracts, author/institution credits,
+source figures, videos, publications and citations. Timing/accuracy claims in
+the original abstracts describe the published research. RGBD-Fusion also links
+its original extended abstract and author-provided MATLAB evaluation demo. The
+demo remains a source download; no current execution is implied. Original figure
+and citation copies have their source URLs recorded; original homepage figures
+and paper files remain unchanged.
+
+The Rule of Thumb page includes HandNet's dataset description, animation,
+interactive examples, archive/preview links, split counts, calibration,
+provenance and license distinctions. It embeds the unchanged local viewer at
+`/HandNet/explorer/index.html?embed=1`. The existing `HandNet/handnet-page.js`
+accepts height messages only from that exact same-origin frame, with finite
+bounds. It does not change viewer assets, sensor data or normalization math.
+Advanced coordinate/provenance notes and checksums use native disclosures.
+Without JavaScript, static text, figures and download links remain available.
+Never download the complete archives merely to test these page links.
+
+Retain CC BY 4.0 data attribution, MIT viewer terms and the historical MATLAB
+code's separate terms. The template license does not relicense paper content,
+source figures, MATLAB code or datasets. See the original-page
+[asset attribution](../assets/publications/original-project-pages/ATTRIBUTION.txt).
+
+### Page checks
+
 Serve the repository root using the command in the main README. Check the
 homepage publication rows and each project page at phone and desktop widths, with and
 without JavaScript. Figures must load without cropping approved source panels;

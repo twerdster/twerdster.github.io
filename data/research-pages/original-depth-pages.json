@@ -1,0 +1,167 @@
+[
+  {
+    "source_ref": "RGBD-Fusion: Real-Time High Precision Depth Recovery",
+    "original_url": "https://royorel.github.io/rgbd_fusion.html",
+    "title": "RGBD-Fusion: Real-Time High Precision Depth Recovery",
+    "venue": "CVPR 2015",
+    "lab": "Geometric Image Processing Lab",
+    "authors": [
+      "Roy Or-El",
+      "Guy Rosman",
+      "Aaron Wetzler",
+      "Ron Kimmel",
+      "Alfred M. Bruckstein"
+    ],
+    "historical_affiliations": [
+      {
+        "marker": "1",
+        "name": "Technion – Israel Institute of Technology"
+      },
+      {
+        "marker": "2",
+        "name": "Computer Science and Artificial Intelligence Lab, MIT"
+      }
+    ],
+    "scope_note": "Original research content reproduced from the CVPR 2015 project page. Comparative accuracy and timing statements belong to the historical publication; this page copy does not add a new validation run.",
+    "abstract": [
+      "The popularity of low-cost RGB-D scanners is increasing on a daily basis. Nevertheless, existing scanners often cannot capture subtle details in the environment. We present a novel method to enhance the depth map by fusing the intensity and depth information to create more detailed range profiles. The lighting model we use can handle natural scene illumination. It is integrated in a shape from shading like technique to improve the visual fidelity of the reconstructed object. Unlike previous efforts in this domain, the detailed geometry is calculated directly, without the need to explicitly find and integrate surface normals. In addition, the proposed method operates four orders of magnitude faster than the state of the art. Qualitative and quantitative visual and statistical evidence support the improvement in the depth obtained by the suggested method."
+    ],
+    "sections": [
+      {
+        "heading": "Original authors and affiliations",
+        "paragraphs": [
+          "Geometric Image Processing Lab.",
+          "Roy Or-El (1), Guy Rosman (2), Aaron Wetzler (1), Ron Kimmel (1), Alfred M. Bruckstein (1).",
+          "(1) Technion – Israel Institute of Technology.",
+          "(2) Computer Science and Artificial Intelligence Lab, MIT."
+        ]
+      },
+      {
+        "heading": "Publications",
+        "paragraphs": [
+          "RGBD-Fusion: Real-Time High Precision Depth Recovery. Roy Or-El, Guy Rosman, Aaron Wetzler, Ron Kimmel, Alfred M. Bruckstein. In proceedings of IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2015."
+        ]
+      },
+      {
+        "heading": "Code",
+        "paragraphs": [
+          "A Matlab demo of our method for evaluation and comparisons can be downloaded here:"
+        ]
+      }
+    ],
+    "resources": [
+      {
+        "label": "Paper",
+        "url": "https://royorel.github.io/projectpage/rgbd_fusion.pdf"
+      },
+      {
+        "label": "Extended abstract",
+        "url": "https://royorel.github.io/projectpage/rgbd_fusion_ext.pdf"
+      },
+      {
+        "label": "BibTeX",
+        "url": "https://royorel.github.io/rgbd_fusion_bib.bib"
+      },
+      {
+        "label": "MATLAB demo (ZIP)",
+        "url": "https://royorel.github.io/projectpage/rgbd_fusion.zip"
+      },
+      {
+        "label": "Video",
+        "url": "https://www.youtube.com/watch?v=5nLnOTyrd-s"
+      }
+    ],
+    "figures": [
+      {
+        "src": "assets/publications/original-project-pages/rgbd-fusion-original.jpg",
+        "alt": "Original figure for RGBD-Fusion: Real-Time High Precision Depth Recovery",
+        "caption": "Figure from the original RGBD-Fusion project page.",
+        "source_url": "https://royorel.github.io/projectpage/image001.jpg"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=5nLnOTyrd-s",
+        "source_embed_url": "https://www.youtube.com/embed/5nLnOTyrd-s?rel=0"
+      }
+    ],
+    "citation": "@inproceedings{Or-el2015,\n  author    = {R. Or-el and\n               G. Rosman and\n               A. Wetzler and\n               R. Kimmel and\n               A.M. Bruckstein},\n  title     = {RGBD-Fusion: Real-Time High Precision Depth Recovery},\n  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year      = {2015},\n}\n",
+    "citation_file": "assets/publications/original-project-pages/rgbd-fusion-original.bib"
+  },
+  {
+    "source_ref": "Real-Time Depth Refinement for Specular Objects",
+    "original_url": "https://royorel.github.io/specular_depth_refinement.html",
+    "title": "Real-Time Depth Refinement for Specular Objects",
+    "venue": "CVPR 2016",
+    "lab": "Geometric Image Processing Lab",
+    "authors": [
+      "Roy Or-El",
+      "Rom Hershkovitz",
+      "Aaron Wetzler",
+      "Guy Rosman",
+      "Alfred M. Bruckstein",
+      "Ron Kimmel"
+    ],
+    "historical_affiliations": [
+      {
+        "marker": "1",
+        "name": "Technion – Israel Institute of Technology"
+      },
+      {
+        "marker": "2",
+        "name": "Computer Science and Artificial Intelligence Lab, MIT"
+      }
+    ],
+    "scope_note": "Original research content reproduced from the CVPR 2016 project page. Comparative accuracy and timing statements belong to the historical publication; this page copy does not add a new validation run.",
+    "abstract": [
+      "The introduction of consumer RGB-D scanners set off a major boost in 3D computer vision research. Yet, the precision of existing depth scanners is not accurate enough to recover fine details of a scanned object. While modern shading based depth refinement methods have been proven to work well with Lambertian objects, they break down in the presence of specularities. We present a novel shape from shading framework that addresses this issue and enhances both diffuse and specular objects’ depth profiles. We take advantage of the built-in monochromatic IR projector and IR images of the RGB-D scanners and present a lighting model that accounts for the specular regions in the input image. Using this model, we reconstruct the depth map in real-time. Both quantitative tests and visual evaluations prove that the proposed method produces state of the art depth reconstruction results."
+    ],
+    "sections": [
+      {
+        "heading": "Original authors and affiliations",
+        "paragraphs": [
+          "Geometric Image Processing Lab.",
+          "Roy Or-El (1), Rom Hershkovitz (1), Aaron Wetzler (1), Guy Rosman (2), Alfred M. Bruckstein (1), Ron Kimmel (1).",
+          "(1) Technion – Israel Institute of Technology.",
+          "(2) Computer Science and Artificial Intelligence Lab, MIT."
+        ]
+      },
+      {
+        "heading": "Publications",
+        "paragraphs": [
+          "Real-Time Depth Refinement for Specular Objects. Roy Or-El, Rom Hershkovitz, Aaron Wetzler, Guy Rosman, Alfred M. Bruckstein, Ron Kimmel. In proceedings of IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016."
+        ]
+      }
+    ],
+    "resources": [
+      {
+        "label": "Paper",
+        "url": "https://royorel.github.io/projectpage/specular_depth_refinement.pdf"
+      },
+      {
+        "label": "BibTeX",
+        "url": "https://royorel.github.io/specular_depth_refinement_bib.bib"
+      },
+      {
+        "label": "Video",
+        "url": "https://www.youtube.com/watch?v=hoIKMitKom0"
+      }
+    ],
+    "figures": [
+      {
+        "src": "assets/publications/original-project-pages/specular-refinement-original.jpg",
+        "alt": "Original figure for Real-Time Depth Refinement for Specular Objects",
+        "caption": "Figure from the original specular depth-refinement project page.",
+        "source_url": "https://royorel.github.io/projectpage/spec_refinement_image.jpg"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=hoIKMitKom0",
+        "source_embed_url": "https://www.youtube.com/embed/hoIKMitKom0?rel=0"
+      }
+    ],
+    "citation": "@inproceedings{Or-el2016,\n  author    = {R. Or - El and\n\t\t\t   R. Hershkovitz and\n               A. Wetzler and\n               G. Rosman and\n               A.M. Bruckstein and\n               R. Kimmel},\n  title     = {Real-Time Depth Refinement for Specular Objects},\n  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year      = {2016},\n}\n",
+    "citation_file": "assets/publications/original-project-pages/specular-refinement-original.bib"
+  }
+]

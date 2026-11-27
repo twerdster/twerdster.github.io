@@ -101,6 +101,8 @@ links, citations and available video/code sections. Regenerate them with `python
 check the output with the same command plus `--check`. Python 3's standard
 library is sufficient. See the [publication page guide](docs/PUBLICATION_PAGES.md)
 for content sources, review steps and template attribution.
+Three pages also reproduce their existing project-page content, with a link to
+the original at the top: RGBD-Fusion, Specular Depth Refinement and Rule of Thumb.
 
 ## Publication and licensing
 

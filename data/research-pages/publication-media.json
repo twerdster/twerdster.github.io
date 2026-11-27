@@ -79,7 +79,14 @@
         "available": true
       }
     ],
-    "code": []
+    "code": [
+      {
+        "url": "https://royorel.github.io/projectpage/rgbd_fusion.zip",
+        "label": "Original MATLAB evaluation demo",
+        "description": "A Matlab demo of our method for evaluation and comparisons can be downloaded here:",
+        "link_label": "Download MATLAB demo (ZIP)"
+      }
+    ]
   },
   {
     "source_ref": "What Can You Do with a Beam and a Reflecting Prism?",

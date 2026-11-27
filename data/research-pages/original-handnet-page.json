@@ -1,0 +1,435 @@
+[
+  {
+    "source_ref": "Rule of Thumb: Deep Derotation for Improved Fingertip Detection",
+    "original_url": "https://twerdster.github.io/HandNet/",
+    "sections": [
+      {
+        "heading": "HandNet dataset",
+        "paragraphs": [
+          "HandNet accompanies Rule of Thumb: Deep Derotation for Improved Fingertip Detection. It contains depth images, annotated heatmaps, and discrete fingertip and palm labels, captured using a RealSense F200 synchronized with TrakSTAR electromagnetic trackers.",
+          "The dataset was recorded with 10 participants, with approximately 45 minutes of recording per participant. The released standard archives contain 214,971 MAT frames: 202,198 training, 10,000 test, and 2,773 validation frames."
+        ]
+      },
+      {
+        "heading": "Interactive dataset examples",
+        "paragraphs": [
+          "Inspect 20 precomputed examples from the released archives, including eight matched original/transformed pairs. The viewer presents calibrated depth surfaces, infrared and label images, source heatmaps, and the measured positions and orientations of five fingertip sensors and one palm sensor.",
+          "All example assets and rendering code are stored with this website. Viewing them requires no dataset download, account, backend, or connection to Hugging Face.",
+          "The point clouds are downsampled, calibrated reconstructions; the displayed depth images are contrast-rendered previews. Six tracked sensor locations are not a full anatomical joint skeleton. Ground-truth normalization is a geometric demonstration, not a prediction from the paper’s trained model."
+        ],
+        "links": [
+          {
+            "label": "Open the standalone viewer",
+            "url": "/HandNet/explorer/"
+          },
+          {
+            "label": "Original depth-image animation",
+            "url": "/HandNet/HandNetData.gif"
+          }
+        ]
+      },
+      {
+        "heading": "Coordinates and sensor measurements",
+        "paragraphs": [
+          "The native camera coordinate system is +X right, +Y down, +Z away, with positions in millimetres and zero-based image coordinates. Depth reconstruction uses the original camera calibration: X = (u - cx) Z / fx and Y = (v - cy) Z / fy.",
+          "XYZ values are recorded magnetic sensor centers. The u and v values are zero-based source annotation heatmap peaks, before any interactive rotation. Heatmap peaks can differ from projected sensor centers, particularly in transformed archives.",
+          "The 3D display flips Y and Z together to preserve handedness. Numeric measurements retain the source coordinate system. Sensor orientation axes use the columns of each recorded 3 × 3 orientation matrix.",
+          "The surface is reconstructed from calibrated depth and displayed at a two-pixel stride within the source foreground mask. Spheres mark measured sensor centers; 2D markers use source heatmap peaks. Color and contrast normalization are for display."
+        ]
+      },
+      {
+        "heading": "Ground-truth orientation normalization",
+        "paragraphs": [
+          "The paper estimates a global hand orientation and uses it to choose an in-plane rotation before fingertip detection. Removing rotational variability is intended to reduce the appearance space that the detector must learn.",
+          "The method first measures or estimates orientation, then normalizes the image to a canonical in-plane view with the thumb base on a consistent side. Fingertip detections in the normalized view are transformed back to the original camera frame.",
+          "The viewer controls use the recorded palm orientation as ground truth. They demonstrate the geometric normalization convention from the original code. No orientation network or fingertip detector is executed.",
+          "Interactive rotation is applied around the calibrated optical center in 2D and the camera Z axis in 3D. This changes the displayed geometry; it is not a new recorded capture. Numeric sensor tables remain the recorded source measurements."
+        ],
+        "links": [
+          {
+            "label": "Method in the paper",
+            "url": "https://arxiv.org/abs/1507.05726"
+          },
+          {
+            "label": "Original derotate.m",
+            "url": "https://github.com/twerdster/HandNet/blob/master/derotate.m"
+          },
+          {
+            "label": "Original rotateData.m",
+            "url": "https://github.com/twerdster/HandNet/blob/master/rotateData.m"
+          }
+        ]
+      },
+      {
+        "heading": "Downloads and previews",
+        "paragraphs": [
+          "The complete HandNet release on Hugging Face contains all seven original distribution archives (23.73 GiB; 25,475,576,842 bytes): standard training, test and validation data, ground-truth-derotated training and validation data, and rotation-perturbed test and validation data. The data is openly available under CC BY 4.0.",
+          "The 96-row Parquet preview (3.3 MB) contains display-ready images and sensor annotations. Native depth and annotation arrays remain in the original archives. The research explorer on Hugging Face provides the larger interactive preview.",
+          "The local 20-example viewer, the 96-row Hugging Face preview and the complete original archives are distinct resources. Transformed variants do not add independent recordings to the standard archive frame count."
+        ],
+        "links": [
+          {
+            "label": "Complete HandNet release",
+            "url": "https://huggingface.co/datasets/twerdster/HandNet"
+          },
+          {
+            "label": "96-row Parquet preview",
+            "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/preview/samples.parquet"
+          },
+          {
+            "label": "Larger research explorer",
+            "url": "https://huggingface.co/spaces/twerdster/HandNet-Explorer"
+          },
+          {
+            "label": "TrainData.rar",
+            "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/TrainData.rar"
+          },
+          {
+            "label": "TestData.zip",
+            "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/TestData.zip"
+          },
+          {
+            "label": "ValidationData.zip",
+            "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/ValidationData.zip"
+          },
+          {
+            "label": "TrainData_DerotGT.zip",
+            "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/TrainData_DerotGT.zip"
+          },
+          {
+            "label": "ValidationData_DerotGT.zip",
+            "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/ValidationData_DerotGT.zip"
+          },
+          {
+            "label": "TestData_Perturbed.zip",
+            "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/TestData_Perturbed.zip"
+          },
+          {
+            "label": "ValidationData_Perturbed.zip",
+            "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/ValidationData_Perturbed.zip"
+          }
+        ]
+      },
+      {
+        "heading": "Provenance and historical frame counts",
+        "paragraphs": [
+          "Stored examples include their source archive member, session and frame indices, and MAT SHA-256. The local sample manifest records calibration, units, sampling and display preprocessing. The archive manifest records original byte sizes and checksums.",
+          "The paper reports 212,928 unique hand poses. The released standard archives contain 214,971 MAT frames. The viewer reports the distributed archive counts and does not claim to reconcile the discrepancy."
+        ],
+        "links": [
+          {
+            "label": "Local sample manifest",
+            "url": "/HandNet/explorer/data/samples.json"
+          },
+          {
+            "label": "Archive manifest with byte sizes and SHA-256",
+            "url": "/HandNet/explorer/data/archive-manifest.json"
+          }
+        ]
+      },
+      {
+        "heading": "Usage and attribution",
+        "paragraphs": [
+          "HandNet data, including the precomputed examples on this page, is available under Creative Commons Attribution 4.0 International (CC BY 4.0), including academic and commercial use. You may share and adapt the data provided you credit Aaron Wetzler, Ron Slossberg, and Ron Kimmel, link the license, and indicate changes. Please cite the BMVC 2015 paper when using HandNet.",
+          "These terms match the open dataset release on Hugging Face. The new browser viewer is MIT licensed; the original MATLAB repository retains its historical code terms."
+        ],
+        "links": [
+          {
+            "label": "Dataset license: CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "label": "Open dataset release",
+            "url": "https://huggingface.co/datasets/twerdster/HandNet"
+          },
+          {
+            "label": "Viewer MIT license",
+            "url": "/HandNet/explorer/LICENSE"
+          },
+          {
+            "label": "Historical MATLAB source",
+            "url": "https://github.com/twerdster/HandNet"
+          }
+        ]
+      },
+      {
+        "heading": "Citation and supporting material",
+        "paragraphs": [
+          "Aaron Wetzler, Ron Slossberg, and Ron Kimmel. Rule of Thumb: Deep Derotation for Improved Fingertip Detection. British Machine Vision Conference, 2015.",
+          "The paper, BMVC 2015 research poster, accompanying presentation slides and supplementary material remain available in their original file formats."
+        ],
+        "links": [
+          {
+            "label": "Paper (PDF)",
+            "url": "/WetzlerSlossbergKimmel-BMVC15.pdf"
+          },
+          {
+            "label": "BMVC 2015 poster (PDF)",
+            "url": "/WetzlerSlossbergKimmelBMVC15_poster.pdf"
+          },
+          {
+            "label": "Presentation slides (PPTX)",
+            "url": "/RuleOfThumb.pptx"
+          },
+          {
+            "label": "Supplementary material (ZIP)",
+            "url": "/Supplementary-ID-72.zip"
+          },
+          {
+            "label": "BibTeX",
+            "url": "/WetzlerSlossbergKimmelBMVC15.bib"
+          }
+        ]
+      }
+    ],
+    "resources": [
+      {
+        "label": "Paper (PDF)",
+        "url": "/WetzlerSlossbergKimmel-BMVC15.pdf"
+      },
+      {
+        "label": "Poster (PDF)",
+        "url": "/WetzlerSlossbergKimmelBMVC15_poster.pdf"
+      },
+      {
+        "label": "Slides (PPTX)",
+        "url": "/RuleOfThumb.pptx"
+      },
+      {
+        "label": "Supplementary material (ZIP)",
+        "url": "/Supplementary-ID-72.zip"
+      },
+      {
+        "label": "BibTeX",
+        "url": "/WetzlerSlossbergKimmelBMVC15.bib"
+      },
+      {
+        "label": "HandNet dataset and archives",
+        "url": "https://huggingface.co/datasets/twerdster/HandNet"
+      },
+      {
+        "label": "Local interactive viewer",
+        "url": "/HandNet/explorer/"
+      },
+      {
+        "label": "96-row preview",
+        "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/preview/samples.parquet"
+      },
+      {
+        "label": "Hugging Face research explorer",
+        "url": "https://huggingface.co/spaces/twerdster/HandNet-Explorer"
+      },
+      {
+        "label": "Archive manifest and checksums",
+        "url": "/HandNet/explorer/data/archive-manifest.json"
+      },
+      {
+        "label": "Sample provenance manifest",
+        "url": "/HandNet/explorer/data/samples.json"
+      },
+      {
+        "label": "CC BY 4.0 data license",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "label": "MIT viewer license",
+        "url": "/HandNet/explorer/LICENSE"
+      },
+      {
+        "label": "Historical MATLAB code",
+        "url": "https://github.com/twerdster/HandNet"
+      },
+      {
+        "label": "TrainData.rar",
+        "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/TrainData.rar"
+      },
+      {
+        "label": "TestData.zip",
+        "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/TestData.zip"
+      },
+      {
+        "label": "ValidationData.zip",
+        "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/ValidationData.zip"
+      },
+      {
+        "label": "TrainData_DerotGT.zip",
+        "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/TrainData_DerotGT.zip"
+      },
+      {
+        "label": "ValidationData_DerotGT.zip",
+        "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/ValidationData_DerotGT.zip"
+      },
+      {
+        "label": "TestData_Perturbed.zip",
+        "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/TestData_Perturbed.zip"
+      },
+      {
+        "label": "ValidationData_Perturbed.zip",
+        "url": "https://huggingface.co/datasets/twerdster/HandNet/resolve/main/archives/ValidationData_Perturbed.zip"
+      }
+    ],
+    "figures": [
+      {
+        "src": "HandNet/HandNetData.gif",
+        "alt": "Animated depth images and annotations from the HandNet dataset.",
+        "caption": "Depth images and annotations from HandNet."
+      },
+      {
+        "src": "HandNet/HandPic_clear.png",
+        "alt": "HandNet fingertip and palm annotations.",
+        "caption": "Original HandNet fingertip and palm annotation illustration accompanying the paper citation."
+      }
+    ],
+    "tables": [
+      {
+        "heading": "Dataset acquisition and annotation",
+        "headers": [
+          "Property",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Depth camera",
+            "Intel RealSense F200"
+          ],
+          [
+            "Tracking",
+            "TrakSTAR electromagnetic trackers"
+          ],
+          [
+            "Participants",
+            "10"
+          ],
+          [
+            "Recording duration",
+            "Approximately 45 minutes per participant"
+          ],
+          [
+            "Depth resolution",
+            "320 × 240"
+          ],
+          [
+            "Tracked locations",
+            "Five fingertips and one palm"
+          ],
+          [
+            "Coordinates",
+            "Camera XYZ in millimetres; zero-based image coordinates"
+          ]
+        ]
+      },
+      {
+        "heading": "Standard release splits",
+        "headers": [
+          "Standard split",
+          "Released MAT frames"
+        ],
+        "rows": [
+          [
+            "Training",
+            "202,198"
+          ],
+          [
+            "Test",
+            "10,000"
+          ],
+          [
+            "Validation",
+            "2,773"
+          ],
+          [
+            "Total",
+            "214,971"
+          ]
+        ]
+      },
+      {
+        "heading": "Original camera calibration",
+        "headers": [
+          "Parameter",
+          "Value"
+        ],
+        "rows": [
+          [
+            "fx",
+            "240.30773969018747"
+          ],
+          [
+            "fy",
+            "240.07488537862218"
+          ],
+          [
+            "cx",
+            "178.29264757987775"
+          ],
+          [
+            "cy",
+            "117.9581118815394"
+          ]
+        ]
+      },
+      {
+        "heading": "Original distribution archives",
+        "headers": [
+          "Archive",
+          "Released MAT frames",
+          "Bytes",
+          "SHA-256"
+        ],
+        "rows": [
+          [
+            "TrainData.rar",
+            "202,198",
+            "12,977,627,177",
+            "40c1878124fba91bf76f1ff15d25d067ea416a828b5670623123dc87c3921ac0"
+          ],
+          [
+            "TestData.zip",
+            "10,000",
+            "642,222,352",
+            "b1bd373368b0d3dea7681228b26b65880e85c962dbc8650aa148022f3e691171"
+          ],
+          [
+            "ValidationData.zip",
+            "2,773",
+            "178,069,511",
+            "be935ed630ff734ab65eefb8da81bfc0d9ebd2844ed4bd3f99a6fcfdb59e6afd"
+          ],
+          [
+            "TrainData_DerotGT.zip",
+            "202,198",
+            "10,846,508,573",
+            "b84bfacbdd8df663e51fd5838a42cde8f0fb02148281449208736f5cfe081629"
+          ],
+          [
+            "ValidationData_DerotGT.zip",
+            "2,773",
+            "148,671,962",
+            "d141d67c7938c9bb19d17b71af67c2bebe035faefa39a0609e69fc84f12ac1cf"
+          ],
+          [
+            "TestData_Perturbed.zip",
+            "10,000",
+            "534,164,788",
+            "bf158e204c9b6ded1f7b2caa0193242d72d5960493a6e1105ba198bca496d7e6"
+          ],
+          [
+            "ValidationData_Perturbed.zip",
+            "2,773",
+            "148,312,479",
+            "c431b22f8ffc3a302fbcf60cab088ccd2b031abc6f2ada4a1a20ebe27db63e9f"
+          ]
+        ]
+      }
+    ],
+    "viewer": {
+      "url": "/HandNet/explorer/",
+      "title": "HandNet: twenty self-contained research examples",
+      "description": [
+        "The embedded viewer uses 20 stored examples from the released archives, including eight matched original/transformed pairs. It presents calibrated depth surfaces, infrared/part-label/heatmap layers and six magnetic sensor measurements.",
+        "It uses local precomputed assets and rendering code. No learned network, fingertip detector or new benchmark is executed. Ground-truth normalization changes only the displayed geometry; the sensor table retains recorded measurements.",
+        "This local display subset is separate from the 96-row Hugging Face research preview and the complete original archives."
+      ]
+    }
+  }
+]

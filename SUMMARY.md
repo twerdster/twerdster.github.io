@@ -1,5 +1,51 @@
 # Academic website: maintenance state
 
+## Copies of existing project content — 2026-11-27
+
+Aaron asked the three existing-project publications to show the exact top link
+text "original project page here" and reproduce their original content in the
+current Nerfies layout. RGBD-Fusion and Specular Depth Refinement now retain
+full original abstracts, historical author/Technion/MIT credits, original wide
+figures, videos, publications and citations. Abstract timing/accuracy claims
+remain attributed to the original CVPR papers. RGBD-Fusion also includes its
+original extended abstract and MATLAB evaluation-demo download; no MATLAB run
+or new benchmark is implied. Two dead Technion project URLs on the homepage
+now point to the live author pages.
+
+Rule of Thumb includes the existing HandNet project/dataset content: acquisition,
+counts, animation, local interactive examples, coordinate/calibration and
+normalization notes, downloads/previews, archive checksums, provenance and
+licenses. It retains the 20-local-example/eight-pair, 96-row-preview and complete
+archive distinctions. Data CC BY 4.0, viewer MIT and historical MATLAB terms
+remain separate. The original HandNet portal, viewer, datasets and mathematics
+are unchanged. Its existing strictly same-origin/frame-bound height handler is
+reused on the publication page. Advanced notes use native disclosures; static
+figures and links remain accessible without JavaScript.
+
+Reviewed source snapshots are data/research-pages/original-depth-pages.json
+and original-handnet-page.json. The generator uses them without network access.
+Two source figure files were copied unchanged into
+assets/publications/original-project-pages/, with source citation copies and
+attribution. The other 16 publication HTML files remain byte-identical; original
+homepage figures, paper files, source metadata, nonpublication sections and
+withdrawn demos remain unchanged. Nine code/source cards now include eight
+repository links and the newly verified MATLAB ZIP download.
+
+
+Source coverage passed for both original abstracts, author/affiliation credits,
+figures, citations and all source resources. HandNet's eight sections, four
+tables, two figures and all 21 resource links are present. Chrome checks passed
+in 12 page contexts (three pages at 390/1440 pixels, JavaScript on/off), two
+standalone viewer contexts and six citation copy/download cases. The embedded
+viewer loaded all 20 samples and eight pairs at both widths, retained six source
+measurement rows, resized correctly and rejected invalid origin/source/type or
+out-of-bounds height messages. Standalone orientation controls preserved numeric
+source tables. Native disclosures and static fallbacks work. There was no
+page overflow, runtime error, initial external request or large archive download.
+The other 16 publication HTML files remain byte-identical, all original HandNet
+files remain unchanged and source metadata is unchanged. These are page/viewer
+checks, not a new scientific or physical-device validation.
+
 ## Publication project pages — current scope, 2026-11-27
 
 Aaron requested individual Nerfies-template pages for the 19 publications.
@@ -33,8 +79,8 @@ docs/PUBLICATION_PAGES.md for workflow, source limits and attribution. Keep thes
 context files synchronized before every commit; retain publication-only scope.
 
 Verified registry scope: eight publication records, four public videos, one
-private historical video and eight code cards across seven repositories. Code
-sections appear on six publication pages; the Beam scanner card is explicitly
+private historical video and eight repository cards across seven repositories, plus the original RGBD-Fusion
+MATLAB demo download. Code sections appear on seven publication pages; the Beam scanner card is explicitly
 related student work with separate credits, not the poster implementation.
 
 Focused Chrome checks passed at 390/1440 pixels: four homepage contexts with
