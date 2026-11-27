@@ -92,6 +92,15 @@ The importer itself performs network downloads and is not needed to serve or
 publish the site; its separate workflow is in
 [ARCHIVE_RECOVERY_NOTES.md](ARCHIVE_RECOVERY_NOTES.md).
 
+## Publication project pages
+
+Each of the 19 publications has a [project page](research/index.html) using the
+Nerfies layout, with existing figures, verified descriptions, resource links and
+citations. Regenerate them with `python3 scripts/build-research-pages.py` and
+check the output with the same command plus `--check`. Python 3's standard
+library is sufficient. See the [publication page guide](docs/PUBLICATION_PAGES.md)
+for content sources, review steps and template attribution.
+
 ## Publication and licensing
 
 GitHub Pages publishes the repository root from `main`. A normal push triggers

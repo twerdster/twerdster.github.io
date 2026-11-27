@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Beltrami Flow Denoising in Patch-Space | Aaron Wetzler</title>
+<meta name="description" content="This image-denoising method treats neighboring pixel patches as coordinates of a higher-dimensional image surface. Beltrami flow smooths that surface using a metric derived from local patch variation.">
+<link rel="canonical" href="https://twerdster.github.io/research/publications/patch-space-beltrami/">
+<meta property="og:type" content="website"><meta property="og:title" content="Efficient Beltrami Flow Denoising in Patch-Space">
+<meta property="og:description" content="This image-denoising method treats neighboring pixel patches as coordinates of a higher-dimensional image surface. Beltrami flow smooths that surface using a metric derived from local patch variation."><meta property="og:image" content="https://twerdster.github.io/PatchBeltrami.png">
+<link rel="stylesheet" href="/assets/research/vendor/bulma.min.css">
+<link rel="stylesheet" href="/assets/research/vendor/nerfies.css">
+<link rel="stylesheet" href="/assets/research/project.css">
+<script src="/assets/research/project.js" defer></script>
+<meta name="citation_title" content="Efficient Beltrami Flow Denoising in Patch-Space"><meta name="citation_publication_date" content="2011"><meta name="citation_author" content="Aaron Wetzler"><meta name="citation_author" content="Ron Kimmel"><meta name="citation_pdf_url" content="https://twerdster.github.io/WetzlerKimmel-SSVM-2011.pdf"></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="project-nav"><a href="/">Aaron Wetzler</a><nav aria-label="Project navigation"><a href="/research/">Publications</a><button class="project-theme" type="button" hidden>Dark theme</button></nav></header>
+<main id="main"><section class="hero publication-header"><div class="hero-body"><div class="container is-max-desktop has-text-centered">
+<p class="project-kind"><a href="/research/#publications">Publications</a></p>
+<h1 class="title is-1 publication-title">Efficient Beltrami Flow Denoising in Patch-Space</h1><div class="is-size-5 publication-authors">Aaron Wetzler, Ron Kimmel</div>
+<p class="publication-venue">SSVM · 2011</p><div class="publication-links"><a class="button is-rounded is-dark" href="/WetzlerKimmel-SSVM-2011.pdf">paper</a><a class="button is-rounded is-dark" href="/SSVM-poster.pdf">poster</a><a class="button is-rounded is-dark" href="/WetzlerKimmel-SSVM-2011.bib">bibtex</a></div>
+</div></div></section><section class="hero teaser"><div class="container is-max-desktop"><figure class="project-figure"><div class="figure-panels"><img src="/PatchBeltrami.png" alt="Beltrami flow denoising result" decoding="async"></div><figcaption>Original patch-space Beltrami image-denoising result.</figcaption></figure></div></section><section class="section overview"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Overview</h2><p>This image-denoising method treats neighboring pixel patches as coordinates of a higher-dimensional image surface. Beltrami flow smooths that surface using a metric derived from local patch variation.</p><p class="source-note">The linked manuscript and BibTeX use the title “Efficient Beltrami Flow in Patch-Space.”</p></div></section><section class="section detail-section"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Efficient patch computations</h2><p>The paper develops the geometric formulation and its numerical implementation. It describes an integral-image computation that removes the per-pixel summation cost associated with enlarging the patch window, together with parameter choices and image-denoising examples.</p></div></section><section class="section resources-section" id="resources"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Resources</h2><ul class="resource-list"><li><a href="/WetzlerKimmel-SSVM-2011.pdf">paper</a></li><li><a href="/SSVM-poster.pdf">poster</a></li><li><a href="/WetzlerKimmel-SSVM-2011.bib">bibtex</a></li></ul></div></section><section class="section" id="citation"><div class="container is-max-desktop content reading-column"><div class="citation-heading"><h2 class="title is-3">BibTeX</h2><button class="copy-citation button is-small" type="button" hidden>Copy citation</button></div><pre class="citation"><code>@inproceedings{Wetzler11,
+  author    = {A. Wetzler and
+               R. Kimmel},
+  title     = {Efficient Beltrami Flow in Patch-Space},
+  booktitle = {SSVM},
+  year      = {2011},
+  pages     = {134-143},
+}</code></pre><p><a href="/WetzlerKimmel-SSVM-2011.bib" download>Download BibTeX</a> <span class="copy-status" role="status" aria-live="polite"></span></p></div></section></main><footer class="footer"><div class="container is-max-desktop"><p><a href="/research/">All publications</a> <span aria-hidden="true">·</span> <a href="/">Academic homepage</a></p>
+<p class="template-credit">Adapted from the <a href="https://github.com/ripl/nerfies-template/tree/website">RIPL Nerfies template</a> and <a href="https://nerfies.github.io/">Nerfies</a>. Adapted page layout: <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Papers, code, data and figures retain their respective terms. <a href="/assets/research/ATTRIBUTION.txt">Attribution</a>.</p></div></footer></body></html>

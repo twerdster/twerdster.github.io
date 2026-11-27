@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Stereo Matching with Dense CRF Priors | Aaron Wetzler</title>
+<meta name="description" content="This stereo method combines learned image-matching costs with a densely connected conditional random field. The CRF expresses interactions between disparity estimates at different pixels inside an end-to-end network.">
+<link rel="canonical" href="https://twerdster.github.io/research/publications/deep-stereo/">
+<meta property="og:type" content="website"><meta property="og:title" content="Deep Stereo Matching with Dense CRF Priors">
+<meta property="og:description" content="This stereo method combines learned image-matching costs with a densely connected conditional random field. The CRF expresses interactions between disparity estimates at different pixels inside an end-to-end network."><meta property="og:image" content="https://twerdster.github.io/assets/publications/deep-stereo-figure2-input-source.png">
+<link rel="stylesheet" href="/assets/research/vendor/bulma.min.css">
+<link rel="stylesheet" href="/assets/research/vendor/nerfies.css">
+<link rel="stylesheet" href="/assets/research/project.css">
+<script src="/assets/research/project.js" defer></script>
+<meta name="citation_title" content="Deep Stereo Matching with Dense CRF Priors"><meta name="citation_publication_date" content="2016"><meta name="citation_author" content="Ron Slossberg"><meta name="citation_author" content="Aaron Wetzler"><meta name="citation_author" content="Ron Kimmel"></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="project-nav"><a href="/">Aaron Wetzler</a><nav aria-label="Project navigation"><a href="/research/">Publications</a><button class="project-theme" type="button" hidden>Dark theme</button></nav></header>
+<main id="main"><section class="hero publication-header"><div class="hero-body"><div class="container is-max-desktop has-text-centered">
+<p class="project-kind"><a href="/research/#publications">Publications</a></p>
+<h1 class="title is-1 publication-title">Deep Stereo Matching with Dense CRF Priors</h1><div class="is-size-5 publication-authors">Ron Slossberg, Aaron Wetzler, Ron Kimmel</div>
+<p class="publication-venue">arXiv:1612.01725 · 2016</p><div class="publication-links"><a class="button is-rounded is-dark" href="https://arxiv.org/abs/1612.01725">paper</a><a class="button is-rounded is-dark" href="/SlossbergWetzlerKimmel-arXiv-2016.bib">bibtex</a></div>
+</div></div></section><section class="hero teaser"><div class="container is-max-desktop"><figure class="project-figure"><div class="figure-panels figure-panels-paired"><img src="/assets/publications/deep-stereo-figure2-input-source.png" alt="KITTI street input image" decoding="async"><img src="/assets/publications/deep-stereo-figure2-ours-disparity-source.png" alt="Corresponding disparity prediction from the authors&#x27; method" decoding="async"></div><figcaption>Original Figure 2 panels: KITTI input image and the corresponding disparity prediction reported by the authors. These are recorded paper results, not a live inference example.</figcaption></figure></div></section><section class="section overview"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Overview</h2><p>This stereo method combines learned image-matching costs with a densely connected conditional random field. The CRF expresses interactions between disparity estimates at different pixels inside an end-to-end network.</p></div></section><section class="section detail-section"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">From image pairs to disparity</h2><p>The input is a rectified stereo pair, and the output is a disparity estimate. The paper evaluates the joint matching and regularization approach on synthetic and real stereo data rather than relying only on a hand-designed cleanup pipeline.</p></div></section><section class="section resources-section" id="resources"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Resources</h2><ul class="resource-list"><li><a href="https://arxiv.org/abs/1612.01725">paper</a></li><li><a href="/SlossbergWetzlerKimmel-arXiv-2016.bib">bibtex</a></li></ul></div></section><section class="section" id="citation"><div class="container is-max-desktop content reading-column"><div class="citation-heading"><h2 class="title is-3">BibTeX</h2><button class="copy-citation button is-small" type="button" hidden>Copy citation</button></div><pre class="citation"><code>@misc{Slossberg2016DeepStereo,
+  author = {Slossberg, Ron and Wetzler, Aaron and Kimmel, Ron},
+  title = {Deep Stereo Matching with Dense {CRF} Priors},
+  year = {2016},
+  eprint = {1612.01725},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  doi = {10.48550/arXiv.1612.01725},
+  url = {https://arxiv.org/abs/1612.01725}
+}</code></pre><p><a href="/SlossbergWetzlerKimmel-arXiv-2016.bib" download>Download BibTeX</a> <span class="copy-status" role="status" aria-live="polite"></span></p></div></section></main><footer class="footer"><div class="container is-max-desktop"><p><a href="/research/">All publications</a> <span aria-hidden="true">·</span> <a href="/">Academic homepage</a></p>
+<p class="template-credit">Adapted from the <a href="https://github.com/ripl/nerfies-template/tree/website">RIPL Nerfies template</a> and <a href="https://nerfies.github.io/">Nerfies</a>. Adapted page layout: <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Papers, code, data and figures retain their respective terms. <a href="/assets/research/ATTRIBUTION.txt">Attribution</a>.</p></div></footer></body></html>

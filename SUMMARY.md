@@ -1,5 +1,51 @@
 # Academic website: maintenance state
 
+## Publication project pages — 2026-11-27
+
+Aaron requested the RIPL Nerfies template for publication pages and explicitly
+limited the scope to publications. All 19 publication records now have a static
+page under research/publications/ and an academic_page resource path. The
+research/ directory links the pages, with optional local search. Homepage
+publication titles link to the new pages; direct paper/code/data/video/citation
+resources remain. Theses, Code & Data, student projects, HandNet and withdrawn
+browser demos are outside this change and remain unchanged.
+
+The page content is based on existing metadata, local papers and primary-source
+records. Full author lists, short research overviews, factual figure captions,
+resource links and existing citations are included. The NeurIPS robot-free page
+uses the verified workshop record and approved full figure; no unavailable
+abstract or evaluation was invented. Original figures and paper bytes remain
+unchanged, including the paired Deep Stereo panels. Corrected two pre-existing
+citation errors against the papers: Near Field author order places Bruckstein
+before Kimmel; the perspective-stereo BibTeX title spells Differential correctly.
+The matching Near Field homepage credit line is corrected.
+
+Python 3 scripts/build-research-pages.py generates the 19 pages, directory,
+manifest, publication title links/academic_page paths, the marked llms.txt block
+and sitemap entries. --check verifies deterministic output without writing and
+flags unlisted page files for review. data/research-pages/publications.json is
+the verified prose source. Long workflow/source/attribution details are in
+docs/PUBLICATION_PAGES.md. Rendering needs no build or backend; regeneration is
+a maintainer command using only Python's standard library.
+
+Chrome website checks passed in 76 publication-page contexts (19 pages at
+390/1440-pixel widths, JavaScript enabled/disabled), four directory contexts
+and four homepage contexts. Thirty-two citation copy/download checks passed.
+Search, themes, homepage filters/collapsibles and citations remain usable.
+All images decoded; no overflow, page errors, failed local requests or external
+requests were observed. The paired stereo panels align at both widths.
+Static review resolved 346 local destinations and verified all 20 original
+figure files unchanged. Nonpublication content/metadata remain unchanged.
+Generation/checks and Markdown rendering pass. These are website checks only.
+
+The pinned template website revision is c5399bf2fb40135fbe80d7d0a337aa0eff264e3a.
+Bulma 0.9.1 and the unchanged Nerfies stylesheet are local; template attribution,
+CC BY-SA 4.0 layout terms, Bulma MIT and existing font notices are preserved.
+No template demo media, analytics, iframe, CDN or remote font runtime is added.
+Research-code execution, model accuracy and physical-device testing are not
+implied by these website pages.
+
+
 ## Hand tracking original-materials scope — 2026-11-20
 
 Removed Hand tracking’s separately authored browser-demo link and updated-demo
@@ -46,8 +92,8 @@ Current index: 26 student projects, 16 repositories with historical source or pi
 
 Read this file, then SKILL.md, AGENTS.md and README.md before changes. Production
 is https://twerdster.github.io/, published by GitHub Pages from the repository
-root on main. The source is static HTML/CSS/JavaScript; no application backend,
-content-generation build, full dataset download or model inference is required.
+root on main. The source is static HTML/CSS/JavaScript; no application backend, full dataset download or model inference is required.
+Publication pages are committed static output with optional Python regeneration.
 
 ## Student follow-ups and CutOut browser resources (2026-11-16)
 

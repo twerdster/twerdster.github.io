@@ -144,3 +144,29 @@ There are 23 updated browser demos among the 26 student projects. GrayOwl and He
 - Planar Marionettes (Puppify): https://twerdster.github.io/planar-marionettes/ (separately labeled updated application)
 - Snake3D: https://twerdster.github.io/snake3d/ (new project specific demonstration)
 - TermiNet: https://twerdster.github.io/terminet/ (historical playback and new policy lab)
+
+<!-- PUBLICATION-PAGES:START -->
+## Publication project pages
+
+19 publication pages use the Nerfies layout, with original figures, verified summaries, direct resources and citations. Directory: https://twerdster.github.io/research/
+
+- Democratizing Data-Efficient Robot Learning with Robot-Free Demonstrations: https://twerdster.github.io/research/publications/robot-free-demonstrations/
+- CoBe: Coded Beacons for Localization, Object Tracking, and SLAM Augmentation: https://twerdster.github.io/research/publications/cobe/
+- RGBD-Fusion: Depth Refinement for Diffuse and Specular Objects: https://twerdster.github.io/research/publications/rgbd-fusion-diffuse-specular/
+- Learning Invariant Representations of Planar Curves: https://twerdster.github.io/research/publications/planar-curves/
+- Deep Stereo Matching with Dense CRF Priors: https://twerdster.github.io/research/publications/deep-stereo/
+- Real-Time Depth Refinement for Specular Objects: https://twerdster.github.io/research/publications/specular-depth-refinement/
+- Rule of Thumb: Deep Derotation for Improved Fingertip Detection: https://twerdster.github.io/research/publications/rule-of-thumb/
+- Freehand Laser Scanning Using a Mobile Phone: https://twerdster.github.io/research/publications/freehand-laser-scanning/
+- RGBD-Fusion: Real-Time High Precision Depth Recovery: https://twerdster.github.io/research/publications/rgbd-fusion/
+- Improving 3D Facial Action Unit Detection with Intrinsic Normalization: https://twerdster.github.io/research/publications/intrinsic-face-normalization/
+- Near Field Photometric Stereo with Point Light Sources: https://twerdster.github.io/research/publications/near-field-photometric-stereo/
+- What Can You Do with a Beam and a Reflecting Prism?: https://twerdster.github.io/research/publications/beam-and-prism/
+- Close Range Photometric Stereo with Point Light Sources: https://twerdster.github.io/research/publications/close-range-photometric-stereo/
+- A Differential Approach to Photometric Stereo with Perspective Viewing: https://twerdster.github.io/research/publications/perspective-photometric-stereo/
+- Direct Shape Recovery from Photometric Stereo with Shadows: https://twerdster.github.io/research/publications/photometric-stereo-with-shadows/
+- The Laplace-Beltrami Operator: A Ubiquitous Tool for Image and Shape Processing: https://twerdster.github.io/research/publications/laplace-beltrami/
+- Curvature in Image and Shape Processing: https://twerdster.github.io/research/publications/image-shape-curvature/
+- Patch-Space Beltrami Denoising of 3D Point Clouds: https://twerdster.github.io/research/publications/point-cloud-beltrami/
+- Efficient Beltrami Flow Denoising in Patch-Space: https://twerdster.github.io/research/publications/patch-space-beltrami/
+<!-- PUBLICATION-PAGES:END -->

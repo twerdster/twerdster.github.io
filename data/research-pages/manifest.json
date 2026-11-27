@@ -1,0 +1,97 @@
+[
+  {
+    "title": "Democratizing Data-Efficient Robot Learning with Robot-Free Demonstrations",
+    "category": "publications",
+    "path": "research/publications/robot-free-demonstrations/"
+  },
+  {
+    "title": "CoBe: Coded Beacons for Localization, Object Tracking, and SLAM Augmentation",
+    "category": "publications",
+    "path": "research/publications/cobe/"
+  },
+  {
+    "title": "RGBD-Fusion: Depth Refinement for Diffuse and Specular Objects",
+    "category": "publications",
+    "path": "research/publications/rgbd-fusion-diffuse-specular/"
+  },
+  {
+    "title": "Learning Invariant Representations of Planar Curves",
+    "category": "publications",
+    "path": "research/publications/planar-curves/"
+  },
+  {
+    "title": "Deep Stereo Matching with Dense CRF Priors",
+    "category": "publications",
+    "path": "research/publications/deep-stereo/"
+  },
+  {
+    "title": "Real-Time Depth Refinement for Specular Objects",
+    "category": "publications",
+    "path": "research/publications/specular-depth-refinement/"
+  },
+  {
+    "title": "Rule of Thumb: Deep Derotation for Improved Fingertip Detection",
+    "category": "publications",
+    "path": "research/publications/rule-of-thumb/"
+  },
+  {
+    "title": "Freehand Laser Scanning Using a Mobile Phone",
+    "category": "publications",
+    "path": "research/publications/freehand-laser-scanning/"
+  },
+  {
+    "title": "RGBD-Fusion: Real-Time High Precision Depth Recovery",
+    "category": "publications",
+    "path": "research/publications/rgbd-fusion/"
+  },
+  {
+    "title": "Improving 3D Facial Action Unit Detection with Intrinsic Normalization",
+    "category": "publications",
+    "path": "research/publications/intrinsic-face-normalization/"
+  },
+  {
+    "title": "Near Field Photometric Stereo with Point Light Sources",
+    "category": "publications",
+    "path": "research/publications/near-field-photometric-stereo/"
+  },
+  {
+    "title": "What Can You Do with a Beam and a Reflecting Prism?",
+    "category": "publications",
+    "path": "research/publications/beam-and-prism/"
+  },
+  {
+    "title": "Close Range Photometric Stereo with Point Light Sources",
+    "category": "publications",
+    "path": "research/publications/close-range-photometric-stereo/"
+  },
+  {
+    "title": "A Differential Approach to Photometric Stereo with Perspective Viewing",
+    "category": "publications",
+    "path": "research/publications/perspective-photometric-stereo/"
+  },
+  {
+    "title": "Direct Shape Recovery from Photometric Stereo with Shadows",
+    "category": "publications",
+    "path": "research/publications/photometric-stereo-with-shadows/"
+  },
+  {
+    "title": "The Laplace-Beltrami Operator: A Ubiquitous Tool for Image and Shape Processing",
+    "category": "publications",
+    "path": "research/publications/laplace-beltrami/"
+  },
+  {
+    "title": "Curvature in Image and Shape Processing",
+    "category": "publications",
+    "path": "research/publications/image-shape-curvature/"
+  },
+  {
+    "title": "Patch-Space Beltrami Denoising of 3D Point Clouds",
+    "category": "publications",
+    "path": "research/publications/point-cloud-beltrami/"
+  },
+  {
+    "title": "Efficient Beltrami Flow Denoising in Patch-Space",
+    "category": "publications",
+    "path": "research/publications/patch-space-beltrami/"
+  }
+]

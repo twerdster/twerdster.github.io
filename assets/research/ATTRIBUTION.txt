@@ -1,0 +1,22 @@
+Publication project-page layout and styles
+
+Adapted from RIPL's Nerfies template, website branch:
+https://github.com/ripl/nerfies-template/tree/c5399bf2fb40135fbe80d7d0a337aa0eff264e3a
+Original Nerfies website by Keunhong Park and collaborators:
+https://github.com/nerfies/nerfies.github.io
+https://nerfies.github.io/
+Original website license: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes by Aaron Wetzler, 2026: publication content, static Python generation,
+local fonts, responsive layout, accessible navigation, optional citation copy,
+search and theme controls. Adapted layout and project styles retain CC BY-SA4.0.
+Papers, images, datasets, citations and linked software retain their own terms;
+this is not a blanket license for academic content or historical repositories.
+
+vendor/nerfies.css is the unchanged template static/css/index.css at the pinned
+revision above. vendor/bulma.min.css is the unchanged Bulma0.9.1 stylesheet
+from that template; its MIT license is in vendor/Bulma-LICENSE.txt.
+Local Inter and JetBrains Mono fonts retain their SIL OFL notices in ../fonts/.
+The template's demonstration videos/images, analytics, GoogleFonts, jQuery,
+FontAwesome and external widget dependencies are not included.
