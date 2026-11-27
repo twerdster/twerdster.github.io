@@ -128,3 +128,13 @@ Review generated files, links, source claims and staged changes; synchronize
 `SUMMARY.md` and `SKILL.md` before committing. Push through the existing GitHub
 Pages workflow and verify the deployment and actual public page URLs. No
 separate repository, application server or production build service is needed.
+
+## Updated RGBD-Fusion code
+
+The RGBD-Fusion media record also links the dedicated `twerdster/rgbd-fusion`
+repository. Label it an independent Python CPU reference, separate from the
+protected MATLAB solver and its paper benchmarks. Keep the original download
+and source attribution. The new reference also has a homepage Code & Data
+entry, synchronized in `data/site-content.json` and `llms.txt`. Do not label it
+as the Specular Depth Refinement implementation. Numerical validation belongs
+in the code repository; website checks validate links and presentation.

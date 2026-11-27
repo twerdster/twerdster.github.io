@@ -1,5 +1,27 @@
 # Academic website: maintenance state
 
+## Tested RGBD-Fusion reference repository — 2026-11-27
+
+A dedicated twerdster/rgbd-fusion repository now holds a new independent Python
+CPU reference, its synthetic demo, tests and numerical validation records. The
+publication media registry and generated RGBD-Fusion page link it beside the
+unchanged original MATLAB ZIP. The new solver is explicitly separate from the
+protected original, original benchmarks and the CVPR 2016 specular method.
+
+Code & Data now has 15 resources, including this reference; HTML, site-content
+metadata, llms and README counts are synchronized. HandNet's existing code link
+is labeled original and updated code. There are ten source cards: nine GitHub
+cards across eight distinct repositories and one original MATLAB download.
+
+The installed new reference passed 48 parametrized checks; bounded synthetic
+and photographic-input checks, convergence limits and exact scope live in its
+code repository. Original MATLAB was not executed. Website checks are separate:
+the generator check passed and eight Chrome contexts (390/1440 pixels, JavaScript
+on/off, homepage and RGBD page) retain 19 publication links, both code cards,
+loaded images and no overflow/runtime errors. No other publication page changed.
+Keep the existing original project content and all attribution.
+
+
 ## Copies of existing project content — 2026-11-27
 
 Aaron asked the three existing-project publications to show the exact top link

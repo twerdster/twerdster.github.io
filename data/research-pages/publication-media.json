@@ -85,6 +85,11 @@
         "label": "Original MATLAB evaluation demo",
         "description": "A Matlab demo of our method for evaluation and comparisons can be downloaded here:",
         "link_label": "Download MATLAB demo (ZIP)"
+      },
+      {
+        "url": "https://github.com/twerdster/rgbd-fusion",
+        "label": "Updated independent Python reference",
+        "description": "New CPU implementation for aligned diffuse RGB-D input, with a synthetic demo, numerical tests and point-cloud export. It is separate from the protected MATLAB solver and does not reproduce the original paper benchmarks."
       }
     ]
   },

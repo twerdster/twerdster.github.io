@@ -10,6 +10,7 @@ Homepage section order: About Me, Publications, Theses, Code & Data, Student Pro
 - Research, code, and data: `https://twerdster.github.io/#software`
 - Machine-readable index: `https://twerdster.github.io/data/site-content.json`
 - Tea source code: `https://github.com/twerdster/tea`
+- RGBD-Fusion independent Python CPU reference and synthetic demo: `https://github.com/twerdster/rgbd-fusion`
 - Beltrami Denoising (Python and iOS): `https://github.com/twerdster/beltrami-denoising`
 - Deep Patch-Beltrami (PyTorch and Core ML): `https://github.com/twerdster/deep-patch-beltrami`
 - Blender Neural Composer: `https://github.com/twerdster/blender-neural-composer`
@@ -71,7 +72,7 @@ The HandNet page also retains the paper, poster, presentation, supplementary arc
 
 The second recovery pass adds Mobile Point Fusion v2.3 (January 2015 snapshot), the original stereo_vision repository pinned at 69a76767b2ce74f7b580ddb7b81a43fbb1dd346b, three Face Depth MATLAB fragments and a related CutOut prototype. GrayOwl source code and updated geometry work were subsequently withdrawn and are no longer linked. New imports use source/original/. Raw mail, credentials and unreviewed archives stay private. Separately labeled updated/ components, where present, preserve the historical snapshots and document their own tests and scope.
 
-Code & Data links all 14 public software/data repositories, including the Beltrami implementations and Blender Neural Composer, with historical tools and forks identified as such. The student-project directory remains separate.
+Code & Data links all 15 public software/data repositories, including the Beltrami implementations and Blender Neural Composer, with historical tools and forks identified as such. The student-project directory remains separate.
 
 Android 3D Scanner credits students Arkadi Godlin and Alex Kligman and separately identifies lab engineer Alon Zvirin, correcting the historical spelling Alon Zivrin while retaining it in metadata.
 
@@ -170,3 +171,5 @@ There are 23 updated browser demos among the 26 student projects. GrayOwl and He
 - Patch-Space Beltrami Denoising of 3D Point Clouds: https://twerdster.github.io/research/publications/point-cloud-beltrami/
 - Efficient Beltrami Flow Denoising in Patch-Space: https://twerdster.github.io/research/publications/patch-space-beltrami/
 <!-- PUBLICATION-PAGES:END -->
+
+Research-code update (2026-11-27): RGBD-Fusion has a dedicated independent Python CPU reference at https://github.com/twerdster/rgbd-fusion, linked beside the original MATLAB archive on its publication project page and in Code & Data. It uses a different solver and is not an execution or benchmark reproduction of the protected MATLAB code. Tests and synthetic/operational scopes are documented in the code repository. Specular Depth Refinement has no verified released implementation in the reviewed sources. The separate HandNet repository preserves originals and hosts updated code; browser dataset viewing and numerical tracker validation are distinct.
