@@ -132,5 +132,39 @@
         "description": "Maintained Python implementation of classical patch-space Beltrami flow, paper-reproduction commands and a separate iOS port. The repository distinguishes procedural examples, fixed-parameter comparisons and clean-reference parameter selection."
       }
     ]
+  },
+  {
+    "source_ref": "Near Field Photometric Stereo with Point Light Sources",
+    "videos": [],
+    "code": [
+      {
+        "url": "https://github.com/twerdster/near-field-photometric-stereo",
+        "label": "Original source and updated Python translation",
+        "description": "Python translation of the recovered point-light wavefront solver, with generated examples, numerical checks and optional archived-input support. Original source and later changes are separated; the validation record documents remaining paper/source differences."
+      },
+      {
+        "url": "https://colab.research.google.com/github/twerdster/near-field-photometric-stereo/blob/main/notebooks/Photometric_Stereo.ipynb",
+        "label": "Run the Python notebook in Colab",
+        "link_label": "Open notebook in Colab",
+        "description": "CPU notebook with a generated example, selectable paper-size reconstruction, depth/error plots and result exports. The default run requires no private datasets. Optional archived inputs are supplied by the reader."
+      }
+    ]
+  },
+  {
+    "source_ref": "Close Range Photometric Stereo with Point Light Sources",
+    "videos": [],
+    "code": [
+      {
+        "url": "https://github.com/twerdster/near-field-photometric-stereo",
+        "label": "Original source and updated Python translation",
+        "description": "Python translation of the recovered point-light wavefront solver, with generated examples, numerical checks and optional archived-input support. Original source and later changes are separated; the validation record documents remaining paper/source differences."
+      },
+      {
+        "url": "https://colab.research.google.com/github/twerdster/near-field-photometric-stereo/blob/main/notebooks/Photometric_Stereo.ipynb",
+        "label": "Run the Python notebook in Colab",
+        "link_label": "Open notebook in Colab",
+        "description": "CPU notebook with a generated example, selectable paper-size reconstruction, depth/error plots and result exports. The default run requires no private datasets. Optional archived inputs are supplied by the reader."
+      }
+    ]
   }
 ]

@@ -1,5 +1,27 @@
 # Academic website: maintenance state
 
+## Photometric-stereo Python notebook — 2026-11-29
+
+Near Field (SIAM 2014) and Close Range (3DV 2014) now link the shared
+`twerdster/near-field-photometric-stereo` source and Colab notebook on their
+existing publication pages. The repository separates original research code,
+Python translations and independent baseline replacements; its validation
+records document archived-input parity and remaining paper/source differences.
+The default notebook generates its input. No private archive or capture is
+published with these website links.
+
+Code & Data has one new shared resource, bringing its content-index count to 16.
+HTML, JSON, README and llms are synchronized. Other 17 publication pages and all
+original figures/papers remain unchanged. The generator check and 12 focused
+Chrome contexts passed: homepage and both changed pages at 390/1440 pixels,
+JavaScript on/off, image decoding, 19 publication links, repository/Colab links,
+no overflow and no page errors. Grouped software cards are not repository counts.
+Website checks do not establish scientific accuracy or a managed Colab run.
+
+Keep publication-page source records in data/research-pages/publication-media.json.
+Rebuild with python3 scripts/build-research-pages.py and --check, preserve source
+attribution and keep these context files synchronized before committing.
+
 ## Tested RGBD-Fusion reference repository — 2026-11-27
 
 A dedicated twerdster/rgbd-fusion repository now holds a new independent Python

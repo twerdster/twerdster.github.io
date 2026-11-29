@@ -138,3 +138,13 @@ and source attribution. The new reference also has a homepage Code & Data
 entry, synchronized in `data/site-content.json` and `llms.txt`. Do not label it
 as the Specular Depth Refinement implementation. Numerical validation belongs
 in the code repository; website checks validate links and presentation.
+
+## Photometric-stereo Python notebook
+
+Near Field (SIAM 2014) and Close Range (3DV 2014) share the recovered-code
+translation at `twerdster/near-field-photometric-stereo`. Each media record
+links its original/updated source and CPU Colab notebook. The default generated
+example needs no private data. Keep original code, Python parity checks, optional
+archive experiments and unresolved paper/source differences distinct. The
+shared Code & Data card is one resource, not two repositories. Numerical evidence
+belongs in the code repository; website checks cover presentation and links.
