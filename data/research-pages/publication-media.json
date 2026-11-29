@@ -139,14 +139,14 @@
     "code": [
       {
         "url": "https://github.com/twerdster/near-field-photometric-stereo",
-        "label": "Original source and updated Python translation",
-        "description": "Python translation of the recovered point-light wavefront solver, with generated examples, numerical checks and optional archived-input support. Original source and later changes are separated; the validation record documents remaining paper/source differences."
+        "label": "Python code and examples",
+        "description": "Python code and examples for the SIAM 2014 and 3DV 2014 point-light photometric stereo papers."
       },
       {
         "url": "https://colab.research.google.com/github/twerdster/near-field-photometric-stereo/blob/main/notebooks/Photometric_Stereo.ipynb",
-        "label": "Run the Python notebook in Colab",
+        "label": "Run the notebook in Colab",
         "link_label": "Open notebook in Colab",
-        "description": "CPU notebook with a generated example, selectable paper-size reconstruction, depth/error plots and result exports. The default run requires no private datasets. Optional archived inputs are supplied by the reader."
+        "description": "Generate a synthetic surface, reconstruct its depth and inspect the error. Includes a 64 × 64 example, the 256 × 256 paper configuration and NPZ, JSON and PLY exports."
       }
     ]
   },
@@ -156,14 +156,14 @@
     "code": [
       {
         "url": "https://github.com/twerdster/near-field-photometric-stereo",
-        "label": "Original source and updated Python translation",
-        "description": "Python translation of the recovered point-light wavefront solver, with generated examples, numerical checks and optional archived-input support. Original source and later changes are separated; the validation record documents remaining paper/source differences."
+        "label": "Python code and examples",
+        "description": "Python code and examples for the SIAM 2014 and 3DV 2014 point-light photometric stereo papers."
       },
       {
         "url": "https://colab.research.google.com/github/twerdster/near-field-photometric-stereo/blob/main/notebooks/Photometric_Stereo.ipynb",
-        "label": "Run the Python notebook in Colab",
+        "label": "Run the notebook in Colab",
         "link_label": "Open notebook in Colab",
-        "description": "CPU notebook with a generated example, selectable paper-size reconstruction, depth/error plots and result exports. The default run requires no private datasets. Optional archived inputs are supplied by the reader."
+        "description": "Generate a synthetic surface, reconstruct its depth and inspect the error. Includes a 64 × 64 example, the 256 × 256 paper configuration and NPZ, JSON and PLY exports."
       }
     ]
   }

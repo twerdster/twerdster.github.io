@@ -1,5 +1,17 @@
 # Academic website: maintenance state
 
+## Photometric-stereo presentation — 2026-11-29
+
+Aaron requested that the photometric-stereo code read as supporting code and
+samples for the papers. The two publication-page cards, homepage Code & Data,
+JSON index and llms now describe the Python inputs, reconstruction, examples,
+plots and notebook directly. Preserve source attribution, notices and technical
+qualifications in the linked code documentation. Do not lead these resource
+cards with recovery, preservation or migration history. Actual Claude review
+recommended consistent paper names and concrete example sizes/exports; those
+wording changes were applied. URLs, layout, counts, scientific claims, paper
+text and original figures are unchanged.
+
 ## Photometric-stereo Python notebook — 2026-11-29
 
 Near Field (SIAM 2014) and Close Range (3DV 2014) now link the shared
