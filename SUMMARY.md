@@ -1,5 +1,23 @@
 # Academic website: maintenance state
 
+## Patch-space Beltrami paper notebook — 2026-11-29
+
+The SSVM 2011 publication now links the supporting Python code and
+`notebooks/Patch_Space_Beltrami.ipynb` in `twerdster/beltrami-denoising`.
+Descriptions focus on the filter, grayscale/RGB examples, an optional Table 3
+example and result exports. The existing Code & Data card adds Colab and keeps
+its iPhone app link; the content index remains at 16 software/data resources.
+The distinct 2012 point-cloud code record, paper citations and figures are
+unchanged. Keep detailed numerical qualifications in linked implementation
+and validation notes. Claude reviewed the draft and revision; the notebook card
+now names a generated sample explicitly. Publish these links after the notebook exists.
+
+The generator check and eight focused Chrome contexts passed: homepage and
+2011 publication page at 390/1440 pixels, JavaScript on/off, decoded images,
+repository/Colab links and no overflow or page errors. Other 18 publication
+pages, including the 2012 point-cloud page, remain byte-identical. README
+resource counts already match 16 and do not need changing.
+
 ## Photometric-stereo presentation — 2026-11-29
 
 Aaron requested that the photometric-stereo code read as supporting code and

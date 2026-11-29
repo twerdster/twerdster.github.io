@@ -12,6 +12,7 @@ Homepage section order: About Me, Publications, Theses, Code & Data, Student Pro
 - Tea source code: `https://github.com/twerdster/tea`
 - RGBD-Fusion independent Python CPU reference and synthetic demo: `https://github.com/twerdster/rgbd-fusion`
 - Beltrami Denoising (Python and iOS): `https://github.com/twerdster/beltrami-denoising`
+- Patch-space Beltrami paper notebook: `https://colab.research.google.com/github/twerdster/beltrami-denoising/blob/main/notebooks/Patch_Space_Beltrami.ipynb`
 - Deep Patch-Beltrami (PyTorch and Core ML): `https://github.com/twerdster/deep-patch-beltrami`
 - Blender Neural Composer: `https://github.com/twerdster/blender-neural-composer`
 - Winqi coded-beacon source and guide (Python, MATLAB): `https://github.com/twerdster/winqi`
@@ -175,3 +176,5 @@ There are 23 updated browser demos among the 26 student projects. GrayOwl and He
 Research-code update (2026-11-27): RGBD-Fusion has a dedicated independent Python CPU reference at https://github.com/twerdster/rgbd-fusion, linked beside the original MATLAB archive on its publication project page and in Code & Data. It uses a different solver and is not an execution or benchmark reproduction of the protected MATLAB code. Tests and synthetic/operational scopes are documented in the code repository. Specular Depth Refinement has no verified released implementation in the reviewed sources. The separate HandNet repository preserves originals and hosts updated code; browser dataset viewing and numerical tracker validation are distinct.
 
 Photometric-stereo code and examples: Near Field (SIAM 2014) and Close Range (3DV 2014) share https://github.com/twerdster/near-field-photometric-stereo. The repository provides Python code and examples for these papers. The Colab notebook generates a synthetic surface, reconstructs its depth and displays the error, with a 64 × 64 example, the 256 × 256 paper configuration and NPZ, JSON and PLY exports. Both publication pages and Code & Data link the code and notebook. Implementation and validation details are in the repository. Current Code & Data count: 16.
+
+Patch-space Beltrami paper code and examples: Efficient Beltrami Flow in Patch-Space (SSVM 2011) uses https://github.com/twerdster/beltrami-denoising. Its Python notebook adds noise to sample images, applies the filter, compares results and exports arrays and metrics, with an optional Table 3 example. The 2011 publication page and existing Code & Data entry link the Colab notebook. Point-cloud methods and the iPhone app remain available in the same repository; the separate 2012 publication keeps its own code description. No additional Code & Data resource was added.

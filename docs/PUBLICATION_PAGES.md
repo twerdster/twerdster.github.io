@@ -148,3 +148,15 @@ reconstructs surface depth, plots results and exports geometry. Keep the visible
 text focused on the papers and how to use the examples; implementation history
 and detailed validation belong in the linked repository guides. The shared
 Code & Data card is one resource.
+
+## Patch-space Beltrami paper notebook
+
+The SSVM 2011 publication links the supporting code and
+`notebooks/Patch_Space_Beltrami.ipynb` in `twerdster/beltrami-denoising`.
+Its examples generate noisy inputs, run the image filter, compare results and
+export arrays/metrics. A selected Table 3 example is available separately.
+The existing homepage Code & Data card also links the notebook and retains
+its iPhone app link. This remains one software resource. Preserve the distinct
+2012 point-cloud publication's code description; the image notebook belongs
+to the 2011 paper. Keep implementation and validation details in the linked
+code repository.

@@ -128,8 +128,14 @@
     "code": [
       {
         "url": "https://github.com/twerdster/beltrami-denoising",
-        "label": "Beltrami Denoising implementation",
-        "description": "Maintained Python implementation of classical patch-space Beltrami flow, paper-reproduction commands and a separate iOS port. The repository distinguishes procedural examples, fixed-parameter comparisons and clean-reference parameter selection."
+        "label": "Python code and examples",
+        "description": "Supporting code for patch-space Beltrami image denoising, including the paper’s grayscale and color experiments."
+      },
+      {
+        "url": "https://colab.research.google.com/github/twerdster/beltrami-denoising/blob/main/notebooks/Patch_Space_Beltrami.ipynb",
+        "label": "Run the notebook in Colab",
+        "link_label": "Open notebook in Colab",
+        "description": "Add noise to a generated image, run the filter and compare the result. Includes grayscale and RGB examples, an optional Table 3 example and result exports."
       }
     ]
   },
