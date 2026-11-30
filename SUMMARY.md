@@ -3,12 +3,18 @@
 ## Search discovery
 
 The homepage title and metadata identify this as Aaron Wetzler's academic
-homepage. The public Google Scholar profile links to the site, and the site
-lists Scholar among the profile's identity links. The sitemap covers public
+homepage. The public Google Scholar profile and the LinkedIn contact card link
+to the site. The site lists both profiles among its identity links. The sitemap covers public
 pages and PDFs linked from this site, including first-party student demos and
-paper and thesis PDFs. The same generator emits a text sitemap for Search
-Console when its XML sitemap fetch fails. A root text file verifies the host for IndexNow so
-participating search engines can receive submissions for current URLs.
+paper and thesis PDFs. The XML and text versions list the same URLs. A root
+text file verifies the host for IndexNow so participating search engines can
+receive submissions for current URLs.
+
+The two theses have individual HTML pages with the original abstracts,
+bibliographic metadata and links to their existing PDFs. The homepage links
+to each thesis page and PDF. The content index lists each page under
+`theses[].academic_page`, which includes it in both sitemaps. The 2005 thesis
+page states the stage at which the proposed recognition system stopped.
 
 ## Official project page for the robot-free demonstrations paper
 

@@ -44,8 +44,8 @@ Homepage section order: About Me, Publications, Theses, Code & Data, Student Pro
 - Student projects: `https://twerdster.github.io/#projects`
 - Student project GitHub directory: `https://github.com/twerdster/twerdster.github.io/blob/main/STUDENT_PROJECTS.md`
 - Theses: `https://twerdster.github.io/#theses`
-- PhD thesis, Topics in Computational Geometric Vision (2017): `https://twerdster.github.io/Wetzler-PhD-2017.pdf`
-- Undergraduate thesis (2005): `https://twerdster.github.io/Undergrad-2005.pdf`
+- PhD thesis, Topics in Computational Geometric Vision (2017): `https://twerdster.github.io/research/theses/topics-in-computational-geometric-vision/` ([PDF](https://twerdster.github.io/Wetzler-PhD-2017.pdf))
+- Undergraduate thesis, Low Cost 3D Laser Scanning Unit with Application to Face Recognition (2005): `https://twerdster.github.io/research/theses/low-cost-3d-laser-scanning/` ([PDF](https://twerdster.github.io/Undergrad-2005.pdf))
 - Research videos: `https://twerdster.github.io/#videos`
 - Google Scholar: `https://scholar.google.com/citations?user=oSGdRWoAAAAJ&hl=en`
 - Experience and education: `https://twerdster.github.io/#experience`

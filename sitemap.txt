@@ -51,6 +51,8 @@ https://twerdster.github.io/research/publications/rgbd-fusion-diffuse-specular/
 https://twerdster.github.io/research/publications/rgbd-fusion/
 https://twerdster.github.io/research/publications/rule-of-thumb/
 https://twerdster.github.io/research/publications/specular-depth-refinement/
+https://twerdster.github.io/research/theses/low-cost-3d-laser-scanning/
+https://twerdster.github.io/research/theses/topics-in-computational-geometric-vision/
 https://twerdster.github.io/robotrun-game/
 https://twerdster.github.io/smartphone-game/
 https://twerdster.github.io/snake3d/

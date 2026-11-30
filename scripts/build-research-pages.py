@@ -487,8 +487,16 @@ def sitemap_urls(source, records):
         url = canonical(demo.get('url'))
         if url and demo.get('available') is not False:
             urls.add(url)
+    theses = source.get('theses', [])
+    for thesis in theses:
+        page = thesis.get('academic_page')
+        if page:
+            url = canonical(page)
+            if not url or not local_exists(url, directory=True):
+                raise ValueError('Thesis landing page must be a local directory: ' + page)
+            urls.add(url)
     documents = [item.get('paper') for item in source.get('publications', [])]
-    documents += [item.get('file') for item in source.get('theses', [])]
+    documents += [thesis.get('file') for thesis in theses]
     for value in documents:
         url = canonical(value)
         if url and urlparse(url).path.lower().endswith('.pdf') and local_exists(url):

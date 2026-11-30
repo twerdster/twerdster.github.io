@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topics in Computational Geometric Vision | Aaron Wetzler</title>
+<meta name="description" content="Aaron Wetzler’s 2017 PhD thesis at the Technion, supervised by Ron Kimmel, on geometric reconstruction, Patch-Beltrami denoising and depth-based hand analysis.">
+<link rel="canonical" href="https://twerdster.github.io/research/theses/topics-in-computational-geometric-vision/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Topics in Computational Geometric Vision">
+<meta property="og:description" content="Aaron Wetzler’s 2017 PhD thesis at the Technion, supervised by Ron Kimmel, on geometric reconstruction, Patch-Beltrami denoising and depth-based hand analysis.">
+<meta property="og:url" content="https://twerdster.github.io/research/theses/topics-in-computational-geometric-vision/">
+<meta name="citation_title" content="Topics in Computational Geometric Vision">
+<meta name="citation_author" content="Aaron Wetzler">
+<meta name="citation_publication_date" content="2017">
+<meta name="citation_dissertation_institution" content="Technion - Israel Institute of Technology">
+<meta name="citation_pdf_url" content="https://twerdster.github.io/Wetzler-PhD-2017.pdf">
+<meta name="DC.type" content="Text">
+<meta name="DC.creator" content="Aaron Wetzler">
+<meta name="DC.title" content="Topics in Computational Geometric Vision">
+<meta name="DC.publisher" content="Technion - Israel Institute of Technology">
+<meta name="DC.date" content="2017">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Thesis", "name": "Topics in Computational Geometric Vision", "author": {"@type": "Person", "name": "Aaron Wetzler", "url": "https://twerdster.github.io/"}, "inSupportOf": "Doctor of Philosophy", "publisher": {"@type": "CollegeOrUniversity", "name": "Technion - Israel Institute of Technology"}, "datePublished": "2017", "url": "https://twerdster.github.io/research/theses/topics-in-computational-geometric-vision/", "encoding": {"@type": "MediaObject", "contentUrl": "https://twerdster.github.io/Wetzler-PhD-2017.pdf", "encodingFormat": "application/pdf"}, "description": "Aaron Wetzler’s 2017 PhD thesis at the Technion, supervised by Ron Kimmel, on geometric reconstruction, Patch-Beltrami denoising and depth-based hand analysis."}</script>
+<link rel="stylesheet" href="/assets/research/vendor/bulma.min.css">
+<link rel="stylesheet" href="/assets/research/vendor/nerfies.css">
+<link rel="stylesheet" href="/assets/research/project.css?v=e3098bf81431">
+<script src="/assets/research/project.js?v=a85426f4746b" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="project-nav"><a href="/">Aaron Wetzler</a><nav aria-label="Thesis navigation"><a href="/#theses">Theses</a><button class="project-theme" type="button" hidden>Dark theme</button></nav></header>
+<main id="main">
+<section class="hero publication-header"><div class="hero-body"><div class="container is-max-desktop has-text-centered">
+<p class="project-kind"><a href="/#theses">PhD thesis</a></p>
+<h1 class="title is-1 publication-title">Topics in Computational Geometric Vision</h1>
+<div class="is-size-5 publication-authors">Aaron Wetzler</div>
+<p class="publication-venue">Doctor of Philosophy<br>Technion - Israel Institute of Technology · August 2017</p>
+<p class="supervision">Supervisor: Prof. Ron Kimmel</p>
+<div class="publication-links"><a class="button is-rounded is-dark" href="/Wetzler-PhD-2017.pdf">Thesis PDF (151 pages)</a><a class="button is-rounded is-dark" href="#citation">Citation</a></div>
+</div></div></section>
+
+<section class="section overview" id="abstract"><div class="container is-max-desktop content reading-column">
+<h2 class="title is-3">Abstract</h2>
+<p class="source-note">Original thesis abstract, August 2017. Research and performance statements describe the work reported in the thesis. <a href="/Wetzler-PhD-2017.pdf#page=13">Read in the thesis PDF</a>.</p>
+<p>In this dissertation we explore various geometric elements along the computational vision pipeline. By combining geometric principles for shape analysis with modern sensing techniques, large-scale datasets and powerful computational architectures we show various new ways of enabling computers to better perceive, interpret and comprehend the geometry of the world around them. Specifically we explore the topics of reconstruction, filtering and semantic processing within the context of computational geometric vision. We start by briefly covering approaches for reconstructing geometry on mobile devices. We then develop a method of performing efficient photometric stereo which can model non-linear and near-source lighting setups while avoiding directly computing normal fields.</p><p>Another aspect of processing which we focus on is that of denoising. Image and shape data which is obtained through modern cameras is often noisy. We contribute a new patch based data denoising framework called the Patch-Beltrami filter for denoising grayscale and color images and extend it to depth fields and 3D meshes. We then modify the approach by reformulating the differential operators used as trainable kernels in a deep neural network and unrolling the update step through time. We demonstrate state of the art results and highlight the fact that other PDE based methods could take advantage of the same basic idea.</p><p>In the last part of this work we discuss the problem of localizing and identifying self similar geometric objects in a complex visual space. We specifically focus on identifying fingertips on articulating hands observed by depth cameras. We describe how we used high accuracy magnetic sensors to annotate large quantities of training data. To perform learning efficiently we turn to randomized trees and contribute a new approach for efficiently mapping the training of a random decision tree on billions of training samples with trillions of data points to a single multi-GPU computing node. Similarly for inference we describe a novel pipelined FPGA hardware implementation.</p>
+</div></section>
+<section class="section detail-section"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Thesis structure</h2><ul><li>Part I covers mobile reconstruction and close-range photometric stereo.</li><li>Part II develops the Patch-Beltrami framework for images and point clouds, followed by trainable differential operators.</li><li>Part III covers large-scale randomized decision-tree training, fingertip detection and the HandNet dataset.</li></ul><p>Supervised by Prof. Ron Kimmel in the Faculties of Computer Science and Electrical Engineering. The full document includes the research chapters, references and a Hebrew abstract.</p></div></section>
+<section class="section resources-section" id="resources"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Full text</h2><p><a href="/Wetzler-PhD-2017.pdf">Topics in Computational Geometric Vision — thesis PDF</a> (151 pages).</p></div></section>
+<section class="section" id="citation"><div class="container is-max-desktop content reading-column">
+<div class="citation-heading"><h2 class="title is-3">Citation</h2><button class="copy-citation button is-small" type="button" hidden>Copy citation</button></div>
+<p>Aaron Wetzler. <em>Topics in Computational Geometric Vision</em>. PhD thesis, Technion - Israel Institute of Technology, August 2017.</p>
+<pre class="citation"><code>@phdthesis{Wetzler2017GeometricVision,
+  author = {Aaron Wetzler},
+  title = {Topics in Computational Geometric Vision},
+  school = {Technion - Israel Institute of Technology},
+  year = {2017},
+  month = aug,
+  url = {https://twerdster.github.io/Wetzler-PhD-2017.pdf}
+}</code></pre><p><span class="copy-status" role="status" aria-live="polite"></span></p>
+</div></section>
+</main>
+<footer class="footer"><div class="container is-max-desktop"><p><a href="/#theses">Back to theses</a> <span aria-hidden="true">·</span> <a href="/">Academic homepage</a></p><p class="template-credit">Adapted from the <a href="https://github.com/ripl/nerfies-template/tree/website">RIPL Nerfies template</a> and <a href="https://nerfies.github.io/">Nerfies</a>. Adapted page layout: <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Theses and figures retain their respective terms. <a href="/assets/research/ATTRIBUTION.txt">Attribution</a>.</p></div></footer>
+</body>
+</html>

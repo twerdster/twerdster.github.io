@@ -13,6 +13,12 @@ and URL inspection. If the XML fetch fails, submit the generated
 IndexNow and Search Console submissions request crawling.
 Confirm actual inclusion separately in the engine's index.
 
+Keep thesis landing pages under `research/theses/`. Register each page in
+`theses[].academic_page` in the content index, link it from the homepage's
+Theses section and update the linked entry in `llms.txt`. Use the thesis
+title page and abstract for public metadata. Link the original PDFs at their
+stable root URLs and verify that the site generator includes both formats.
+
 ## Official project page for the robot-free demonstrations paper
 
 The 2026 NeurIPS workshop paper links to the official project page and GitHub
