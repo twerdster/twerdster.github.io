@@ -1,5 +1,12 @@
 # Academic website: maintenance state
 
+## Google Search Console ownership
+
+The root Google verification HTML file supports the HTTPS URL-prefix property
+for this site. Keep the file at its original public path and preserve its
+contents when deploying. The public sitemap is at `/sitemap.xml`. Use Search
+Console's URL Inspection report to check Google's index status for a page.
+
 ## Patch-space Beltrami paper notebook — 2026-11-29
 
 The SSVM 2011 publication now links the supporting Python code and
