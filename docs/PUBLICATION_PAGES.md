@@ -1,8 +1,9 @@
 # Publication project pages
 
-The 19 publications each have a static project page under
-`research/publications/`. Each is linked beside its paper/poster resources in
-the [homepage publication list](../index.html#publications). Publication titles
+The [homepage publication list](../index.html#publications) links project pages
+beside the paper and poster resources for all 19 publications. It links 18
+static project pages under `research/publications/` and the official project
+page and code for the robot-free demonstrations paper. Publication titles
 remain plain text. The original paper, code, data, video and citation URLs remain
 available. There is no separate publication directory; its old URL redirects to
 the homepage publication section for existing bookmarks.
@@ -34,20 +35,21 @@ python3 scripts/build-research-pages.py
 python3 scripts/build-research-pages.py --check
 ```
 
-The generator writes the 19 page files and manifest, a compatibility redirect
+The generator writes the 18 local page files and manifest, a compatibility redirect
 for the former directory, publication `academic_page` paths, homepage resource-row
 project links, the marked publication
 block in `llms.txt`, and sitemap entries. It preserves unrelated metadata and
 existing document/viewer sitemap entries. `--check` reports stale output without
 writing. Unlisted page files in `research/publications/` require review before
 generation; they are not silently deleted. Stable publication slugs are recorded
-in the generator; add an explicit mapping when shortening a new title's URL.
+in the generator. Add an explicit mapping when shortening a new title's URL.
+For a publication hosted elsewhere, set `project_page` and any `code` link in
+the content index and update its homepage resource row. The generator skips
+these entries when building local pages, the manifest and the sitemap.
 
 The generator does not download papers, create figures or run research code.
 Page summaries describe the cited work rather than asserting reproduction of
-its results. The robot-free demonstrations page uses the confirmed workshop
-record and supplied hardware figure; no unverified abstract or evaluation
-results were added. Some records have a formatted reference rather than a new,
+its results. Some records have a formatted reference rather than a new,
 inferred BibTeX entry. Existing BibTeX is embedded and downloadable where present.
 
 ## Local review

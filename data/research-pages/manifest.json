@@ -1,10 +1,5 @@
 [
   {
-    "title": "Democratizing Data-Efficient Robot Learning with Robot-Free Demonstrations",
-    "category": "publications",
-    "path": "research/publications/robot-free-demonstrations/"
-  },
-  {
     "title": "CoBe: Coded Beacons for Localization, Object Tracking, and SLAM Augmentation",
     "category": "publications",
     "path": "research/publications/cobe/"

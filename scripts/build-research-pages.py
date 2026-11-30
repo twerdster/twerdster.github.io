@@ -13,7 +13,6 @@ from urllib.parse import urlparse, parse_qs
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {"publications": ("publications", "Publications", "publications.json")}
 PUBLICATION_SLUGS = {
-    "Democratizing Data-Efficient Robot Learning with Robot-Free Demonstrations": "robot-free-demonstrations",
     "CoBe: Coded Beacons for Localization, Object Tracking, and SLAM Augmentation": "cobe",
     "RGBD-Fusion: Depth Refinement for Diffuse and Specular Objects": "rgbd-fusion-diffuse-specular",
     "Learning Invariant Representations of Planar Curves": "planar-curves",
@@ -354,10 +353,13 @@ def collect(source, cards):
         content_path = ROOT / 'data/research-pages' / filename
         content = json.loads(content_path.read_text())
         extras = {x['source_ref']: x for x in content}
-        expected = {x['title'] for x in source[group]}
+        expected = {x['title'] for x in source[group] if not x.get('project_page')}
         if set(extras) != expected or len(content) != len(expected):
             raise ValueError(f'{filename}: content records do not match {group}')
-        for i, item in enumerate(source[group]):
+        for item in source[group]:
+            if item.get('project_page'):
+                item.pop('academic_page', None)
+                continue
             title = item.get('title', item.get('name'))
             ref = title
             card = next((x for x in cards if x['title'] == title), {})

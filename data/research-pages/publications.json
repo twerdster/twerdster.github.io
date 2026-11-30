@@ -1,30 +1,5 @@
 [
   {
-    "source_ref": "Democratizing Data-Efficient Robot Learning with Robot-Free Demonstrations",
-    "overview": [
-      "This workshop paper addresses robot learning from demonstrations collected without a robot. The accompanying hardware illustration pairs a human-driven wearable glove with a servo-driven robot hand."
-    ],
-    "details": [
-      {
-        "heading": "Demonstration interface",
-        "paragraphs": [
-          "The supplied figure identifies corresponding joint angles, contact surfaces, axes and wrist-camera placement. It shows eight joint encoders on the glove and eight actuated joints on the robot hand."
-        ]
-      }
-    ],
-    "image_caption": "Author-supplied figure: wearable glove and matched robot hand, with the full diagram preserved.",
-    "evidence": [
-      {
-        "label": "Workshop paper listing",
-        "url": "https://www.robot-learning.ml/2026/papers/"
-      },
-      {
-        "label": "Paper",
-        "url": "https://openreview.net/pdf?id=czwjjI5kkm"
-      }
-    ]
-  },
-  {
     "source_ref": "CoBe: Coded Beacons for Localization, Object Tracking, and SLAM Augmentation",
     "overview": [
       "CoBe identifies optical beacons from their coded light signals without requiring synchronization between the beacons and camera. The coding protocol is designed around an explicit model of detection and decoding errors.",

@@ -1,5 +1,13 @@
 # Maintain the academic website
 
+## Official project page for the robot-free demonstrations paper
+
+The 2026 NeurIPS workshop paper links to the official project page and GitHub
+repository from its homepage publication row. The content index records these
+as `project_page` and `code`. The generator builds 18 local pages for the 19
+publications and leaves the external project's resource row in `index.html`.
+The former local copy is removed from the generated manifest and sitemap.
+
 ## Google Search Console ownership
 
 The root Google verification HTML file supports the HTTPS URL-prefix property
