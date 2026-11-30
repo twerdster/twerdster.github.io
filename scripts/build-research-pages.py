@@ -8,7 +8,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urljoin, urlparse, parse_qs, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {"publications": ("publications", "Publications", "publications.json")}
@@ -440,6 +440,62 @@ def directory_redirect():
 '''
 
 
+def sitemap_urls(source, records):
+    """List canonical public pages and papers from the maintained content index.
+
+    Project demos are published by sibling repositories, so their active URLs
+    come from the verified updated_browser_demo records. Local documents must
+    exist. Redirects, external hosts and query/embed variants are not submitted.
+    No generated or inherited lastmod dates are asserted without source dates.
+    """
+    origin = 'https://twerdster.github.io/'
+    excluded = {'/archive.html', '/research/', '/research/index.html'}
+
+    def canonical(value):
+        if not isinstance(value, str) or not value:
+            return None
+        parsed = urlparse(urljoin(origin, value))
+        if (parsed.scheme != 'https' or parsed.netloc != 'twerdster.github.io'
+                or parsed.query or parsed.fragment or parsed.path in excluded):
+            return None
+        path = parsed.path or '/'
+        if path.endswith('/index.html'):
+            path = path[:-len('index.html')]
+        return origin.rstrip('/') + path
+
+    def local_exists(url, directory=False):
+        path = ROOT / unquote(urlparse(url).path).lstrip('/')
+        if directory:
+            path = path / 'index.html'
+        try:
+            path.resolve().relative_to(ROOT)
+        except ValueError:
+            return False
+        return path.is_file()
+
+    urls = set()
+    for path in ('/', '/HandNet/', '/HandNet/explorer/'):
+        url = canonical(path)
+        if url and local_exists(url, directory=True):
+            urls.add(url)
+    for record in records:
+        url = canonical(record['path'])
+        if url:
+            urls.add(url)
+    for project in source.get('student_projects', []):
+        demo = project.get('updated_browser_demo', {})
+        url = canonical(demo.get('url'))
+        if url and demo.get('available') is not False:
+            urls.add(url)
+    documents = [item.get('paper') for item in source.get('publications', [])]
+    documents += [item.get('file') for item in source.get('theses', [])]
+    for value in documents:
+        url = canonical(value)
+        if url and urlparse(url).path.lower().endswith('.pdf') and local_exists(url):
+            urls.add(url)
+    return sorted(urls)
+
+
 def build(check=False):
     content_path = ROOT / 'data/site-content.json'
     source = json.loads(content_path.read_text())
@@ -461,12 +517,8 @@ def build(check=False):
     unlisted = set((ROOT / 'research/publications').glob('*/index.html')) - set(outputs)
     if unlisted:
         raise SystemExit('Unlisted publication pages need review before generation: ' + ', '.join(str(p.relative_to(ROOT)) for p in sorted(unlisted)))
-    # Keep existing document/viewer sitemap entries and their dates intact.
-    existing = (ROOT / 'sitemap.xml').read_text()
-    blocks = re.findall(r'<url>.*?</url>', existing, re.S)
-    blocks = [b for b in blocks if '<loc>https://twerdster.github.io/research/' not in b]
-    urls = ['https://twerdster.github.io/' + r['path'] for r in records]
-    outputs[ROOT / 'sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  ' + b + '\n' for b in blocks) + ''.join('  <url><loc>' + escape(u) + '</loc></url>\n' for u in urls) + '</urlset>\n'
+    urls = sitemap_urls(source, records)
+    outputs[ROOT / 'sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>' + escape(u) + '</loc></url>\n' for u in urls) + '</urlset>\n'
     changed = [str(p.relative_to(ROOT)) for p, text in outputs.items() if not p.exists() or p.read_text() != text]
     if check:
         if changed:

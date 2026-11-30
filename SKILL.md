@@ -1,5 +1,16 @@
 # Maintain the academic website
 
+## Search discovery
+
+Rebuild the sitemap with `python3 scripts/build-research-pages.py` after
+changing public research, thesis or demo links. Verify the deployed sitemap
+and the HTTP status and indexing directives of each changed URL. Preserve the
+root IndexNow verification file when publishing. For public URLs that change,
+send a batch of canonical URLs for this host to `https://api.indexnow.org/indexnow`
+with the root text file's key and URL. Use Search Console for Google's sitemap
+and URL inspection. IndexNow and Search Console submissions request crawling.
+Confirm actual inclusion separately in the engine's index.
+
 ## Official project page for the robot-free demonstrations paper
 
 The 2026 NeurIPS workshop paper links to the official project page and GitHub
