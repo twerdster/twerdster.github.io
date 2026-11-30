@@ -6,7 +6,8 @@ The homepage title and metadata identify this as Aaron Wetzler's academic
 homepage. The public Google Scholar profile links to the site, and the site
 lists Scholar among the profile's identity links. The sitemap covers public
 pages and PDFs linked from this site, including first-party student demos and
-paper and thesis PDFs. A root text file verifies the host for IndexNow so
+paper and thesis PDFs. The same generator emits a text sitemap for Search
+Console when its XML sitemap fetch fails. A root text file verifies the host for IndexNow so
 participating search engines can receive submissions for current URLs.
 
 ## Official project page for the robot-free demonstrations paper

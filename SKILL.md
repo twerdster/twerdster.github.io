@@ -8,7 +8,9 @@ and the HTTP status and indexing directives of each changed URL. Preserve the
 root IndexNow verification file when publishing. For public URLs that change,
 send a batch of canonical URLs for this host to `https://api.indexnow.org/indexnow`
 with the root text file's key and URL. Use Search Console for Google's sitemap
-and URL inspection. IndexNow and Search Console submissions request crawling.
+and URL inspection. If the XML fetch fails, submit the generated
+`/sitemap.txt` as a fallback. Both sitemap formats use the same URL list.
+IndexNow and Search Console submissions request crawling.
 Confirm actual inclusion separately in the engine's index.
 
 ## Official project page for the robot-free demonstrations paper

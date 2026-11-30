@@ -518,6 +518,7 @@ def build(check=False):
     if unlisted:
         raise SystemExit('Unlisted publication pages need review before generation: ' + ', '.join(str(p.relative_to(ROOT)) for p in sorted(unlisted)))
     urls = sitemap_urls(source, records)
+    outputs[ROOT / 'sitemap.txt'] = '\n'.join(urls) + '\n'
     outputs[ROOT / 'sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>' + escape(u) + '</loc></url>\n' for u in urls) + '</urlset>\n'
     changed = [str(p.relative_to(ROOT)) for p, text in outputs.items() if not p.exists() or p.read_text() != text]
     if check:
