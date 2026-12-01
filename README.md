@@ -10,8 +10,8 @@ Physical AI.
 ## What the site does
 
 The homepage lists 19 publications, 26 student projects, two theses, six
-research videos and nine patent groups. Code & Data links 16
-software/data repositories. These counts describe the content index, not
+research videos and nine patent groups. Code & Data lists 17
+software and data resources. These counts describe the content index, not
 runnable applications or benchmark coverage.
 
 The sections run from About Me to Publications, Theses, Code & Data, Student

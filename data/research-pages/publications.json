@@ -2,7 +2,6 @@
   {
     "source_ref": "CoBe: Coded Beacons for Localization, Object Tracking, and SLAM Augmentation",
     "overview": [
-      "CoBe identifies optical beacons from their coded light signals without requiring synchronization between the beacons and camera. The coding protocol is designed around an explicit model of detection and decoding errors.",
       "The paper describes a tracking and localization system built around these beacon identities, including standalone six-degree-of-freedom tracking and the use of identifiable landmarks in SLAM."
     ],
     "details": [
@@ -27,13 +26,12 @@
         "label": "Original CoBe application",
         "url": "https://github.com/baklawe/CoBe"
       }
-    ]
+    ],
+    "short_description": "CoBe identifies coded optical beacons without synchronizing the camera and beacon clocks. Its error-aware decoding protocol supplies identifiable landmarks for tracking, localization and SLAM."
   },
   {
     "source_ref": "RGBD-Fusion: Depth Refinement for Diffuse and Specular Objects",
-    "overview": [
-      "This chapter brings together methods that refine coarse RGB-D depth maps using image shading. It covers diffuse surfaces, infrared-based refinement for specular surfaces and a learned depth-refinement formulation."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Depth and image formation",
@@ -48,13 +46,12 @@
         "label": "Publisher chapter and abstract",
         "url": "https://link.springer.com/chapter/10.1007/978-3-030-51866-0_3"
       }
-    ]
+    ],
+    "short_description": "This chapter reviews depth refinement from RGB-D geometry and image shading. It covers diffuse surfaces, infrared-based refinement of specular surfaces and a learned depth-refinement formulation."
   },
   {
     "source_ref": "Learning Invariant Representations of Planar Curves",
-    "overview": [
-      "This work learns geometric descriptors of planar curves that are invariant to Euclidean or similarity transformations. A metric-learning formulation trains convolutional networks to estimate these curve functions."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Curve representation",
@@ -69,34 +66,36 @@
         "label": "Paper",
         "url": "https://arxiv.org/abs/1611.07807"
       }
-    ]
+    ],
+    "short_description": "Convolutional networks learn planar-curve descriptors that are invariant to Euclidean or similarity transformations. The method uses metric learning to compare curves across changes in pose, scale and sampling."
   },
   {
     "source_ref": "Deep Stereo Matching with Dense CRF Priors",
     "overview": [
-      "This stereo method combines learned image-matching costs with a densely connected conditional random field. The CRF expresses interactions between disparity estimates at different pixels inside an end-to-end network."
+      "Disparity is the horizontal shift between matching points in a rectified stereo pair. The paper starts with the fast MC-CNN patch matcher and builds a cost volume with one score for each candidate shift at each pixel.",
+      "Five mean-field updates refine the disparity distributions in a dense conditional random field (CRF). Gaussian weights depend on pixel position and color. A learned compatibility matrix controls how disparities at different pixels influence each other. The unrolled updates allow the matching network and CRF weights to be fine-tuned jointly."
     ],
     "details": [
       {
-        "heading": "From image pairs to disparity",
+        "heading": "Training and limitations",
         "paragraphs": [
-          "The input is a rectified stereo pair, and the output is a disparity estimate. The paper evaluates the joint matching and regularization approach on synthetic and real stereo data rather than relying only on a hand-designed cleanup pipeline."
+          "The paper reports a Torch and CUDA implementation. The authors tuned the Gaussian widths separately and evaluated the network with several combinations of semi-global matching (SGM) and MC-CNN postprocessing.",
+          "Figure 3 shows KITTI failures on near objects with large disparities. The authors suggest that the smaller real-image training set provided limited examples of these cases."
         ]
       }
     ],
-    "image_caption": "Original Figure 2 panels: KITTI input image and the corresponding disparity prediction reported by the authors. These are recorded paper results, not a live inference example.",
+    "image_caption": "Left-camera KITTI image and the authors’ predicted disparity, from the first example in Figure 2 of the paper.",
     "evidence": [
       {
         "label": "Paper",
         "url": "https://arxiv.org/abs/1612.01725"
       }
-    ]
+    ],
+    "short_description": "A stereo-matching network that fine-tunes a patch matcher and dense disparity regularization together to estimate horizontal shifts from rectified image pairs."
   },
   {
     "source_ref": "Real-Time Depth Refinement for Specular Objects",
-    "overview": [
-      "This work refines a coarse depth map using the infrared image and projector of an RGB-D scanner. Its image-formation model accounts for both diffuse appearance and specular reflections."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Specular-aware refinement",
@@ -119,13 +118,12 @@
       "Guy Rosman",
       "Alfred M. Bruckstein",
       "Ron Kimmel"
-    ]
+    ],
+    "short_description": "A coarse RGB-D depth map is refined using the scanner’s infrared image and projector. The image-formation model includes diffuse appearance and specular reflections while optimizing surface depth directly."
   },
   {
     "source_ref": "Rule of Thumb: Deep Derotation for Improved Fingertip Detection",
-    "overview": [
-      "DeROT reduces orientation variation before fingertip detection in depth images. A convolutional network estimates global hand orientation, and an in-plane derotation maps the hand toward a canonical view before applying the detector."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "HandNet and fingertip detection",
@@ -149,13 +147,12 @@
       "Aaron Wetzler",
       "Ron Slossberg",
       "Ron Kimmel"
-    ]
+    ],
+    "short_description": "DeROT estimates hand orientation from a depth image and rotates the hand toward a canonical view before fingertip detection. The paper evaluates this normalization with decision-tree and convolutional detectors using HandNet."
   },
   {
     "source_ref": "Freehand Laser Scanning Using a Mobile Phone",
-    "overview": [
-      "This mobile scanning system combines a phone camera with a line-laser attachment. It detects the projected line in camera frames and uses estimated camera pose to reconstruct a colored point cloud."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Scanning pipeline",
@@ -179,13 +176,12 @@
       "Ron Slossberg",
       "Aaron Wetzler",
       "Ron Kimmel"
-    ]
+    ],
+    "short_description": "A phone camera and line-laser attachment reconstruct a colored point cloud during freehand scanning. The pipeline combines laser-line detection, estimated camera pose, triangulation and color sampling from keyframes."
   },
   {
     "source_ref": "RGBD-Fusion: Real-Time High Precision Depth Recovery",
-    "overview": [
-      "RGBD-Fusion refines the geometry measured by a depth scanner using a registered intensity image. A shading model contributes surface detail while the measured depth constrains the reconstruction."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Direct depth recovery",
@@ -207,13 +203,12 @@
       "Aaron Wetzler",
       "Ron Kimmel",
       "Alfred M. Bruckstein"
-    ]
+    ],
+    "short_description": "RGBD-Fusion refines a depth scanner’s geometry using a registered intensity image. Image shading contributes surface detail while the measured depth constrains the reconstruction."
   },
   {
     "source_ref": "Improving 3D Facial Action Unit Detection with Intrinsic Normalization",
-    "overview": [
-      "This work normalizes functions defined on facial surfaces before facial action-unit classification. It represents the examples on Riemannian manifolds chosen to be nearly isometric, reducing variation caused by individual facial geometry."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Intrinsic normalization",
@@ -228,13 +223,12 @@
         "label": "Paper",
         "url": "https://www.bmva-archive.org.uk/bmvc/2015/diffcv/papers/paper005/paper005.pdf"
       }
-    ]
+    ],
+    "short_description": "Intrinsic normalization reduces variation in facial geometry before action-unit detection from depth scans. Functions on triangulated facial surfaces are transferred to nearly isometric representations while retaining expression information."
   },
   {
     "source_ref": "Near Field Photometric Stereo with Point Light Sources",
-    "overview": [
-      "This photometric-stereo model reconstructs surfaces when both the camera and point light sources are close to the object. It explicitly accounts for perspective viewing, spatially varying light direction and attenuation, and missing shadowed observations."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Near-field reconstruction",
@@ -255,13 +249,12 @@
       "Aaron Wetzler",
       "Alfred M. Bruckstein",
       "Ron Kimmel"
-    ]
+    ],
+    "short_description": "This photometric-stereo model reconstructs surfaces with a nearby camera and point lights. It accounts for perspective viewing, spatially varying illumination and attenuation, and missing shadowed observations."
   },
   {
     "source_ref": "What Can You Do with a Beam and a Reflecting Prism?",
-    "overview": [
-      "This demonstration uses the camera and projector built into a Samsung Galaxy Beam phone. A reflecting prism redirects the projection into the camera field of view."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Projected interaction and scanning",
@@ -282,13 +275,12 @@
       "Rom Herskovitz",
       "Nofar Carmeli",
       "Ron Kimmel"
-    ]
+    ],
+    "short_description": "A reflecting prism brings the Samsung Galaxy Beam’s built-in projector into its camera’s field of view. The demonstration uses this arrangement for hand-controlled projected Pong and coded-light 3D scanning."
   },
   {
     "source_ref": "Close Range Photometric Stereo with Point Light Sources",
-    "overview": [
-      "This paper reconstructs object shape from images captured under nearby point lights. Its model includes perspective viewing and light attenuation, which matter when the camera, lights and surface are at comparable distances."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Direct surface solution",
@@ -309,13 +301,12 @@
       "Roberto Mecca",
       "Ron Kimmel",
       "Alfred M. Bruckstein"
-    ]
+    ],
+    "short_description": "Surface shape is reconstructed from images captured under nearby point lights. The model includes perspective viewing and light attenuation, and solves directly for depth from the lighting equations."
   },
   {
     "source_ref": "A Differential Approach to Photometric Stereo with Perspective Viewing",
-    "overview": [
-      "This work formulates photometric stereo under perspective projection as a differential depth-recovery problem. Multiple illumination images constrain the surface directly, including cases with missing image regions."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Perspective photometric stereo",
@@ -336,13 +327,12 @@
       "Ariel Tankus",
       "Aaron Wetzler",
       "Alfred M. Bruckstein"
-    ]
+    ],
+    "short_description": "Photometric stereo is formulated as a differential depth-recovery problem under perspective projection. Images captured with different illumination constrain the surface directly, including cases with missing image regions."
   },
   {
     "source_ref": "Direct Shape Recovery from Photometric Stereo with Shadows",
-    "overview": [
-      "This photometric-stereo method recovers surface depth from multiple images of a fixed viewpoint under different lights. It uses a differential model that accommodates shadowed regions in the observations."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Depth without normal integration",
@@ -363,13 +353,12 @@
       "Aaron Wetzler",
       "Ron Kimmel",
       "Alfred M. Bruckstein"
-    ]
+    ],
+    "short_description": "Surface depth is recovered from a fixed viewpoint under different lights. A differential model handles shadowed observations and solves for depth directly, without a separate normal-integration stage."
   },
   {
     "source_ref": "The Laplace-Beltrami Operator: A Ubiquitous Tool for Image and Shape Processing",
-    "overview": [
-      "This paper connects several image- and shape-processing methods through the Laplace-Beltrami operator, the extension of the Laplacian to curved spaces. The chosen geometry determines how smoothing, distances and shape measurements are computed."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "A common geometric framework",
@@ -390,13 +379,12 @@
       "Yonathan Aflalo",
       "Anastasia Dubrovina",
       "Ron Kimmel"
-    ]
+    ],
+    "short_description": "The Laplace-Beltrami operator connects image denoising, surface geometry and active-contour segmentation. The paper explains how the embedding and metric determine the resulting image- and shape-processing operations."
   },
   {
     "source_ref": "Curvature in Image and Shape Processing",
-    "overview": [
-      "Applying a shape Laplacian to the coordinates of a manifold gives its mean-curvature vector. This article examines how changing the metric or coordinate interpretation turns that relation into image- and shape-processing tools."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Curvature and representation",
@@ -411,13 +399,12 @@
         "label": "Article and publisher abstract",
         "url": "https://www.numdam.org/articles/10.5802/acirm.62/"
       }
-    ]
+    ],
+    "short_description": "This article connects the shape Laplacian and mean curvature with image- and shape-processing methods. Examples cover scale-invariant geometry, curvature flow in image embeddings and active-contour segmentation."
   },
   {
     "source_ref": "Patch-Space Beltrami Denoising of 3D Point Clouds",
-    "overview": [
-      "This work extends patch-space Beltrami filtering from image grids to unstructured 3D point sets. It constructs neighborhoods and local coordinate frames so that the surrounding surface geometry contributes to each smoothing step."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Point-cloud denoising",
@@ -437,13 +424,12 @@
       "Aaron Wetzler",
       "Guy Rosman",
       "Ron Kimmel"
-    ]
+    ],
+    "short_description": "Patch-space Beltrami filtering is extended from image grids to unstructured 3D point sets. Local neighborhoods and coordinate frames let surrounding surface geometry guide iterative denoising."
   },
   {
     "source_ref": "Efficient Beltrami Flow Denoising in Patch-Space",
-    "overview": [
-      "This image-denoising method treats neighboring pixel patches as coordinates of a higher-dimensional image surface. Beltrami flow smooths that surface using a metric derived from local patch variation."
-    ],
+    "overview": [],
     "details": [
       {
         "heading": "Efficient patch computations",
@@ -463,6 +449,8 @@
       "Aaron Wetzler",
       "Ron Kimmel"
     ],
-    "title_note": "The linked manuscript and BibTeX use the title “Efficient Beltrami Flow in Patch-Space.”"
+    "title_note": "The linked manuscript and BibTeX use the title “Efficient Beltrami Flow in Patch-Space.”",
+    "short_description": "Beltrami flow denoises images using a metric built from neighboring pixel patches. Integral-image computations reduce the cost of enlarging the patch window in the numerical filter.",
+    "citation_title": "Efficient Beltrami Flow in Patch-Space"
   }
 ]

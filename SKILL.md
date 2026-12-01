@@ -1,5 +1,21 @@
 # Maintain the academic website
 
+## Publication descriptions and the Deep Stereo example
+
+Keep a factual short description in each local publication's
+`short_description` record. The generated header and search metadata use the
+same text. Check author names and order against the paper or its citation.
+Link Aaron's author entry to the homepage Person identifier.
+
+The Deep Stereo demo is declared in `publication-media.json`.
+Refresh `assets/publications/deep-stereo-demo/comparison.json` and
+`comparison.png` together from the matching Python example. The browser
+selects matching and CRF stages from that export. Verify the listed units,
+visible-pixel mask, error counts, controls, and static fallback. Keep the
+paper's dataset splits, pipelines, and Table 1 values in their separate
+evaluation record. Keep the code, notebook, and demo links synchronized in
+the homepage, content index, and `llms.txt`.
+
 ## Search discovery
 
 Rebuild the sitemap with `python3 scripts/build-research-pages.py` after

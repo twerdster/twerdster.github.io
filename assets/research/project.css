@@ -16,6 +16,8 @@ button,input{font:inherit}a:focus-visible,button:focus-visible,input:focus-visib
 .publication-title{font-family:Inter,system-ui,sans-serif!important;font-weight:700;letter-spacing:-.035em;line-height:1.14;max-width:1040px;margin:0 auto 1.5rem!important;text-wrap:balance;font-size:clamp(2.05rem,4.4vw,3.15rem)!important}
 .publication-authors{font-family:Inter,system-ui,sans-serif;font-size:1.05rem!important;max-width:900px;margin:0 auto .65rem;line-height:1.8;color:var(--link)}
 .publication-venue{color:var(--muted);font-size:.93rem;font-weight:450;width:auto;margin:0 auto 1.1rem}.supervision{font-size:.95rem;color:var(--muted)}
+.publication-description{max-inline-size:64ch;margin:0 auto 1.25rem;line-height:1.55}
+.publication-authors a{text-decoration:underline;text-underline-offset:.18em}
 .publication-links,.resource-links{display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem}
 .button.is-dark{background:var(--pill);color:var(--paper);border-color:transparent;font-size:.86rem;font-weight:500;padding:0 1.15rem;height:2.55rem;white-space:normal;line-height:1.2;text-align:center}
 .button.is-dark:hover{background:var(--ink);color:var(--paper);text-decoration:none}.button{font-family:inherit}

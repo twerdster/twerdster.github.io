@@ -1,0 +1,46 @@
+<section class="section detail-section" id="interactive-example" aria-labelledby="stereo-example-heading">
+  <div class="container reading-column content">
+    <h2 class="title is-3" id="stereo-example-heading">Synthetic stereo example</h2>
+    <div class="stereo-demo" id="deep-stereo-demo" data-comparison="/assets/publications/deep-stereo-demo/comparison.json">
+      <p class="stereo-demo-intro">Compare local stereo matching with iterative spatial or edge-aware filtering on a generated image pair. Python computed every displayed result. The controls select saved stages.</p>
+      <figure class="stereo-demo-fallback" data-stereo-fallback>
+        <img src="/assets/publications/deep-stereo-demo/comparison.png" alt="Computed comparison of a synthetic stereo pair, its known disparity and the new Python reference outputs" loading="lazy" decoding="async">
+        <figcaption>Python estimates for one generated pair with known disparity.</figcaption>
+      </figure>
+      <div data-stereo-live hidden>
+        <div class="stereo-demo-controls">
+          <label for="stereo-demo-mode">Filtering mode
+            <select id="stereo-demo-mode" data-stereo-mode>
+              <option value="bilateral">Edge-aware (bilateral)</option>
+              <option value="spatial">Spatial only</option>
+            </select>
+          </label>
+          <label for="stereo-demo-stage">Saved iteration <output for="stereo-demo-stage" data-stereo-iteration></output>
+            <input id="stereo-demo-stage" data-stereo-stage type="range" min="0" max="0" value="0" step="1" aria-describedby="stereo-stage-help">
+          </label>
+          <p id="stereo-stage-help">Iteration 0 is the local matching result.</p>
+        </div>
+        <div class="stereo-demo-pair">
+          <figure><canvas data-stereo-canvas="left" role="img" aria-label="Synthetic left input image"></canvas><figcaption>Left input</figcaption></figure>
+          <figure><canvas data-stereo-canvas="right" role="img" aria-label="Synthetic right input image"></canvas><figcaption>Right input</figcaption></figure>
+        </div>
+        <div class="stereo-demo-maps">
+          <figure><canvas data-stereo-canvas="truth" role="img" aria-label="Known synthetic disparity"></canvas><figcaption>Known disparity</figcaption></figure>
+          <figure><canvas data-stereo-canvas="local" role="img" aria-label="Local matching disparity before filtering"></canvas><figcaption>Local matching · iteration 0</figcaption></figure>
+          <figure><canvas data-stereo-canvas="filtered" role="img" aria-label="Disparity at the selected saved iteration"></canvas><figcaption data-stereo-result-caption>Selected result</figcaption></figure>
+        </div>
+        <div class="stereo-demo-scale" aria-label="Shared disparity color scale">
+          <span>0 px</span><span class="stereo-demo-gradient" aria-hidden="true"></span><span data-stereo-maximum></span>
+        </div>
+        <p class="stereo-demo-scale-note">All three maps use this fixed disparity scale. Dark pixels have no visible correspondence and are excluded from the error measurement.</p>
+        <div class="stereo-demo-metrics" aria-label="Measured disparity errors">
+          <div><span>Local matching MAE</span><strong data-stereo-local-mae></strong></div>
+          <div><span>Selected result MAE</span><strong data-stereo-result-mae></strong></div>
+          <div><span>Error over 1 px</span><strong data-stereo-bad></strong></div>
+        </div>
+        <p class="stereo-demo-status" role="status" aria-live="polite" aria-atomic="true" data-stereo-status></p>
+      </div>
+      <p class="stereo-demo-note">This example uses local matching costs and fixed disparity compatibility.</p>
+    </div>
+  </div>
+</section>

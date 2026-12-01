@@ -110,8 +110,12 @@ class Cards(HTMLParser):
             self.card = None
 
 
-def head(title, description, canonical, image=None):
+def head(title, description, canonical, image=None, structured_data=None):
     image_tag = f'<meta property="og:image" content="https://twerdster.github.io{escape(site_url(image), quote=True)}">' if image else ""
+    jsonld = ''
+    if structured_data:
+        serialized = json.dumps(structured_data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
+        jsonld = '<script type="application/ld+json">' + serialized + '</script>\n'
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -124,7 +128,7 @@ def head(title, description, canonical, image=None):
 <link rel="stylesheet" href="/assets/research/vendor/nerfies.css">
 <link rel="stylesheet" href="{asset_url('assets/research/project.css')}">
 <script src="{asset_url('assets/research/project.js')}" defer></script>
-</head><body>
+{jsonld}</head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="project-nav"><a href="/">Aaron Wetzler</a><nav aria-label="Project navigation"><a href="/#publications">Publications</a><button class="project-theme" type="button" hidden>Dark theme</button></nav></header>
 '''
@@ -166,6 +170,15 @@ def figure(images, caption):
 
 def media_sections(media):
     markup = ''
+    demo = media.get('demo')
+    if demo:
+        markup += (ROOT / demo['fragment']).read_text()
+    evaluation = media.get('evaluation')
+    if evaluation:
+        markup += '<section class="section" id="paper-results"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Paper validation results</h2>'
+        markup += ''.join('<p>' + escape(paragraph) + '</p>' for paragraph in evaluation['paragraphs'])
+        markup += ''.join(content_table(table, collapsed=table.get('collapsed', False)) for table in evaluation['tables'])
+        markup += '<p><a href="' + escape(evaluation['url'], quote=True) + '">Table 1 and original evaluation in the paper</a></p></div></section>'
     if media.get('videos'):
         markup += '<section class="section video-section" id="videos"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Video</h2>'
         for video in media['videos']:
@@ -247,18 +260,22 @@ def original_content(original):
 def render(record):
     source, extra, card = record["source"], record["extra"], record["card"]
     title, group, path = record["title"], record["group"], record["path"]
-    overview = extra.get("overview") or [source.get("description", title)]
+    overview = list(extra.get("overview", []))
+    description = record['short_description']
+    overview = [paragraph for paragraph in overview if paragraph.strip() != description.strip()]
     images = record["images"]
-    author_names = extra.get("authors") or source.get("authors")
-    authors = ', '.join(author_names) if author_names else card.get("authors", "")
-    author_line = f'<div class="is-size-5 publication-authors">{escape(authors)}</div>' if authors else ""
+    author_names = record['authors']
+    authors = ', '.join(author_names)
+    def author_markup(name):
+        return '<a href="/#aaron-wetzler" rel="author">' + escape(name) + '</a>' if name == 'Aaron Wetzler' else escape(name)
+    author_line = '<div class="is-size-5 publication-authors">' + ', '.join(author_markup(name) for name in author_names) + '</div>'
     original = record.get('original', {})
     if original.get('historical_affiliations'):
         credits = ' '.join(p for s in original.get('sections', []) if s['heading'] == 'Original authors and affiliations' for p in s.get('paragraphs', []))
         author_blocks = []
         for name in original['authors']:
             marker = re.search(re.escape(name) + r' \((\d+)\)', credits)
-            author_blocks.append('<span class="author-block">' + escape(name) + ('<sup>' + marker[1] + '</sup>' if marker else '') + '</span>')
+            author_blocks.append('<span class="author-block">' + author_markup(name) + ('<sup>' + marker[1] + '</sup>' if marker else '') + '</span>')
         author_line = '<div class="is-size-5 publication-authors">' + ', '.join(author_blocks) + '</div>'
         author_line += '<p class="original-affiliations">' + ' · '.join('<span><sup>' + escape(a['marker']) + '</sup> ' + escape(a['name']) + '</span>' for a in original['historical_affiliations']) + '</p><p class="source-note">' + escape(original.get('lab', '')) + '</p>'
     venue = source.get("venue") or source.get("institution") or card.get("venue", "")
@@ -268,9 +285,15 @@ def render(record):
     resources = record["resources"]
     media = record.get('media', {})
     inline_links = ([{'label': 'Video', 'url': '#videos'}] if media.get('videos') else []) + ([{'label': 'Code', 'url': '#code'}] if media.get('code') else [])
+    if media.get('demo'):
+        inline_links.insert(0, {'label': 'Interactive example', 'url': '#interactive-example'})
+    if media.get('evaluation'):
+        inline_links.append({'label': 'Paper results', 'url': '#paper-results'})
     if original.get('viewer'):
         inline_links += [{'label': 'Interactive examples', 'url': '#dataset-examples'}, {'label': 'Dataset downloads', 'url': '#dataset-downloads'}]
     inline_targets = {v['url'] for v in media.get('videos', [])} | {c['url'] for c in media.get('code', [])}
+    if media.get('demo'):
+        inline_targets.add('/' + path + '#interactive-example')
     hero_resources = [r for r in resources if r['url'] not in inline_targets]
     if original:
         seen_labels = set()
@@ -285,25 +308,51 @@ def render(record):
     main_links = hero_resources[:1] + inline_links + hero_resources[1:6-len(inline_links)]
     if len(hero_resources) + len(inline_links) > 6:
         main_links += [{"label": "All resources", "url": "#resources"}]
-    markup = head(title, overview[0], path, images[0]["src"] if images else None)
+    canonical = 'https://twerdster.github.io/' + path
+    article = {'@context': 'https://schema.org', '@type': 'ScholarlyArticle',
+               '@id': canonical + '#article', 'url': canonical,
+               'name': extra.get('citation_title', title), 'headline': title,
+               'description': description,
+               'author': [({'@type': 'Person', '@id': 'https://twerdster.github.io/#aaron-wetzler',
+                            'name': name, 'url': 'https://twerdster.github.io/#aaron-wetzler'}
+                           if name == 'Aaron Wetzler' else {'@type': 'Person', 'name': name})
+                          for name in author_names],
+               'mainEntityOfPage': {'@type': 'WebPage', '@id': canonical}}
+    if year:
+        article['datePublished'] = str(year)
+    if images:
+        article['image'] = [urljoin('https://twerdster.github.io/', site_url(image['src'])) for image in images]
+    identity_links = list(dict.fromkeys(source[field] for field in ('paper', 'arxiv', 'doi', 'openreview')
+                                       if source.get(field) and urlparse(source[field]).scheme in ('http', 'https')))
+    if identity_links:
+        article['sameAs'] = identity_links
+    paper = source.get('paper', '')
+    paper_url = urljoin('https://twerdster.github.io/', site_url(paper)) if paper else ''
+    if paper.lower().endswith('.pdf') or 'openreview.net/pdf?' in paper:
+        article['encoding'] = {'@type': 'MediaObject', 'encodingFormat': 'application/pdf', 'contentUrl': paper_url}
+    markup = head(title, description, path, images[0]["src"] if images else None, article)
+    demo = media.get('demo')
+    if demo:
+        assets = '<link rel="stylesheet" href="' + asset_url(demo['stylesheet']) + '">'
+        assets += '<script src="' + asset_url(demo['script']) + '" defer></script>'
+        markup = markup.replace('</head>', assets + '</head>')
     if original:
         extras = '<link rel="stylesheet" href="' + asset_url('assets/research/original-content.css') + '">'
         if original.get('viewer'):
             extras += '<script src="' + asset_url('HandNet/handnet-page.js') + '" defer></script>'
         markup = markup.replace('</head>', extras + '</head>')
-    scholarly = [('citation_title', title), ('citation_publication_date', str(year))] if year else [('citation_title', title)]
+    scholarly = [('citation_title', extra.get('citation_title', title)), ('citation_publication_date', str(year))] if year else [('citation_title', extra.get('citation_title', title))]
     scholarly += [('citation_author', name) for name in (author_names or [])]
-    paper = source.get('paper', '')
-    if paper.lower().endswith('.pdf') or 'openreview.net/pdf?' in paper:
-        scholarly.append(('citation_pdf_url', site_url(paper) if urlparse(paper).scheme else 'https://twerdster.github.io' + site_url(paper)))
+    if 'encoding' in article:
+        scholarly.append(('citation_pdf_url', paper_url))
     markup = markup.replace('</head>', ''.join(f'<meta name="{name}" content="{escape(value, quote=True)}">' for name, value in scholarly) + '</head>')
     markup += f'''<main id="main"><section class="hero publication-header"><div class="hero-body"><div class="container is-max-desktop has-text-centered">
 <p class="project-kind"><a href="/#publications">{escape(record['label'])}</a></p>{('\n<p class="source-note original-project-link"><a href="' + escape(original['original_url'], quote=True) + '">original project page here</a></p>') if original else ''}
 <h1 class="title is-1 publication-title">{escape(title)}</h1>{author_line}
-<p class="publication-venue">{escape(venue)}</p>{resource_links(main_links, 'publication-links')}
+<p class="publication-venue">{escape(venue)}</p><p class="publication-description">{escape(description)}</p>{resource_links(main_links, 'publication-links')}
 </div></div></section>'''
     markup += figure(images, extra.get("image_caption") or (images[0].get("caption") if images else "") or source.get("image_note") or source.get("image_figure") or 'Project figure from the existing academic archive.')
-    if not original.get('abstract'):
+    if not original.get('abstract') and (overview or extra.get('title_note')):
         markup += '<section class="section overview"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Overview</h2>'
         markup += ''.join('<p>' + escape(p) + '</p>' for p in overview)
         if extra.get("title_note"):
@@ -367,6 +416,14 @@ def collect(source, cards):
             path = f'research/{category}/{segment}/'
             extra = extras[ref]
             original = originals.get(title, {})
+            author_names = extra.get('authors') or item.get('authors') or original.get('authors')
+            if not isinstance(author_names, list) or not author_names or not all(isinstance(name, str) and name.strip() for name in author_names):
+                raise ValueError('Verified author names are missing: ' + title)
+            description = extra.get('short_description') or next(iter(extra.get('overview', [])), '')
+            if not isinstance(description, str) or not description.strip():
+                raise ValueError('Short publication description is missing: ' + title)
+            item['authors'] = list(author_names)
+            item['short_description'] = description.strip()
             images = card.get('images', [])
             if not images and item.get('image'):
                 images = [{'src': item['image'], 'alt': item.get('image_note') or item.get('image_figure') or title}]
@@ -392,7 +449,7 @@ def collect(source, cards):
             record_extra = dict(extra)
             if original.get('abstract') and images:
                 record_extra['image_caption'] = images[0]['caption']
-            records.append({'group': group, 'category': category, 'label': label, 'source': item, 'title': title, 'path': path, 'card': card, 'extra': record_extra, 'resources': resources, 'images': images, 'media': current_media, 'original': original})
+            records.append({'group': group, 'category': category, 'label': label, 'source': item, 'title': title, 'path': path, 'card': card, 'extra': record_extra, 'resources': resources, 'images': images, 'media': current_media, 'original': original, 'authors': list(author_names), 'short_description': description.strip()})
     paths = [r['path'] for r in records]
     if len(paths) != len(set(paths)):
         raise ValueError('Duplicate generated page path')
@@ -515,7 +572,12 @@ def build(check=False):
     outputs[content_path] = json.dumps(source, ensure_ascii=False, separators=(',', ':')) + '\n'
     outputs[ROOT / 'data/research-pages/manifest.json'] = json.dumps([{'title': r['title'], 'category': r['category'], 'path': r['path']} for r in records], ensure_ascii=False, indent=2) + '\n'
     start, end = '<!-- PUBLICATION-PAGES:START -->', '<!-- PUBLICATION-PAGES:END -->'
-    page_index = start + f'\n## Publication project pages\n\n{len(records)} publication pages use the Nerfies layout, with original figures, verified summaries, direct resources and citations. Project-page links appear beside paper and poster resources on https://twerdster.github.io/#publications\n\n' + ''.join('- ' + r['title'] + ': https://twerdster.github.io/' + r['path'] + '\n' for r in records) + end
+    publication_entries = [
+        f"- [{record['title']}](https://twerdster.github.io/{record['path']}) — "
+        f"{', '.join(record['authors'])}. {record['short_description']}"
+        for record in records
+    ]
+    page_index = start + '\n\n## Publication project pages\n\n' + '\n'.join(publication_entries) + '\n\n' + end
     llms = (ROOT / 'llms.txt').read_text()
     if start in llms and end in llms:
         llms = llms[:llms.index(start)] + page_index + llms[llms.index(end) + len(end):]

@@ -1,5 +1,20 @@
 # Academic website: maintenance state
 
+## Publication descriptions and the Deep Stereo example
+
+The 18 local publication pages show a short description beside the verified
+author line. The generator uses the same description in search metadata and
+ScholarlyArticle JSON-LD. Aaron's author link resolves to the Person identifier
+on the homepage. Other author names and their order are preserved.
+
+Deep Stereo links the Python example and notebook from its project page, the
+homepage publication row and Code & Data. The browser controls select saved
+matching and CRF stages for one synthetic pair with 1,410 valid pixels.
+The figure and comparison data come from the Python example at
+`twerdster/deep-stereo-crf`. The project page separately presents the paper's
+held-out validation results and Figure 2 panels. The example uses classical matching
+costs and fixed disparity compatibility.
+
 ## Search discovery
 
 The homepage title and metadata identify this as Aaron Wetzler's academic

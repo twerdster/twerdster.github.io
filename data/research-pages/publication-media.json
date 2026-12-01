@@ -24,6 +24,111 @@
     ]
   },
   {
+    "source_ref": "Deep Stereo Matching with Dense CRF Priors",
+    "demo": {
+      "fragment": "assets/publications/deep-stereo-demo/section.html",
+      "stylesheet": "assets/publications/deep-stereo-demo/demo.css",
+      "script": "assets/publications/deep-stereo-demo/demo.js"
+    },
+    "evaluation": {
+      "url": "https://arxiv.org/pdf/1612.01725v2#page=7",
+      "paragraphs": [
+        "The paper reports disparity error rates on 40 held-out KITTI 2015 pairs and 100 held-out FlyingThings3D pairs. Each column gives the percentage of evaluated pixels above the indicated error threshold.",
+        "With postprocessing, MC-CNN + CRF lowers both reported FlyingThings3D error rates compared with MC-CNN + SGM. On KITTI it lowers the 1-pixel error from 12.73% to 12.55%, while the 3-pixel error rises from 3.78% to 5.12%. These results come from the authors’ validation split."
+      ],
+      "tables": [
+        {
+          "heading": "With MC-CNN postprocessing",
+          "headers": [
+            "Pipeline",
+            "KITTI 3 px",
+            "KITTI 1 px",
+            "FlyingThings3D 3 px",
+            "FlyingThings3D 1 px"
+          ],
+          "rows": [
+            [
+              "MC-CNN + SGM",
+              "3.78%",
+              "12.73%",
+              "9.66%",
+              "11.96%"
+            ],
+            [
+              "MC-CNN + CRF",
+              "5.12%",
+              "12.55%",
+              "8.85%",
+              "10.98%"
+            ],
+            [
+              "MC-CNN + CRF + SGM",
+              "4.7%",
+              "11.74%",
+              "8.85%",
+              "11.02%"
+            ]
+          ],
+          "collapsed": false
+        },
+        {
+          "heading": "Without MC-CNN postprocessing",
+          "headers": [
+            "Pipeline",
+            "KITTI 3 px",
+            "KITTI 1 px",
+            "FlyingThings3D 3 px",
+            "FlyingThings3D 1 px"
+          ],
+          "rows": [
+            [
+              "MC-CNN + SGM",
+              "4.74%",
+              "14.45%",
+              "14.01%",
+              "15.88%"
+            ],
+            [
+              "MC-CNN + CRF",
+              "6.54%",
+              "15%",
+              "12.1%",
+              "13.88%"
+            ],
+            [
+              "MC-CNN + CRF + SGM",
+              "5.32%",
+              "13.03%",
+              "10.88%",
+              "12.64%"
+            ],
+            [
+              "DispNetCorr1D",
+              "9.97%",
+              "31.36%",
+              "9.12%",
+              "14.21%"
+            ]
+          ],
+          "collapsed": true
+        }
+      ]
+    },
+    "code": [
+      {
+        "url": "https://github.com/twerdster/deep-stereo-crf",
+        "label": "Python code and sample outputs",
+        "description": "A CPU example builds matching costs from a synthetic pair and runs dense CRF mean-field updates with fixed compatibility. It includes known disparities, reproducible error measurements and a notebook. The paper’s learned matcher and benchmark results are separate from this example."
+      },
+      {
+        "url": "https://colab.research.google.com/github/twerdster/deep-stereo-crf/blob/main/Dense_CRF_Stereo.ipynb",
+        "label": "Run the example in Colab",
+        "description": "Generate the stereo pair, compare the matching and CRF stages, and export the estimated disparities and error measurements.",
+        "link_label": "Open notebook"
+      }
+    ]
+  },
+  {
     "source_ref": "Real-Time Depth Refinement for Specular Objects",
     "videos": [
       {
