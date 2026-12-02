@@ -9,8 +9,9 @@ Link Aaron's author entry to the homepage Person identifier.
 
 The Deep Stereo demo is declared in `publication-media.json`.
 Refresh `assets/publications/deep-stereo-demo/comparison.json` and
-`comparison.png` together from the matching Python example. The browser
-selects matching and CRF stages from that export. Verify the listed units,
+`comparison.png` together from the default calibrated CLI run. Refresh the asset hash suffixes in the
+demo fragment with the new files. The browser selects matching and CRF
+stages from that export. Verify the listed units,
 visible-pixel mask, error counts, controls, and static fallback. Keep the
 paper's dataset splits, pipelines, and Table 1 values in their separate
 evaluation record. Keep the code, notebook, and demo links synchronized in

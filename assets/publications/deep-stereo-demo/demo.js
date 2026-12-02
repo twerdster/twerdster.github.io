@@ -15,6 +15,7 @@
     return palettes[a].map((v,c)=>Math.round(v+(palettes[a+1][c]-v)*f));
   }
   function verify(data){
+    if(data.preset!=='calibrated')throw Error('Unexpected CRF preset');
     const {width,height,maximum_disparity:maximum,visible_pixels:visible}=data;
     if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width*height>1e6||!Number.isFinite(maximum)||maximum<=0)throw Error('Invalid dimensions');
     const n=width*height;
@@ -30,13 +31,18 @@
         previous=stage.iteration;
         if(!Array.isArray(stage.disparity)||stage.disparity.length!==n||!stage.disparity.every(v=>Number.isInteger(v)&&v>=0&&v<=maximum))throw Error('Invalid disparity');
         const m=stage.metrics;
-        if(!m||!Number.isFinite(m.mean_absolute_error_pixels)||m.mean_absolute_error_pixels<0||!Number.isInteger(m.bad_1_pixels)||m.bad_1_pixels<0||m.bad_1_pixels>visible||!Number.isFinite(m.bad_1_percent)||m.bad_1_percent<0||m.bad_1_percent>100)throw Error('Invalid metrics');
-        let error=0,bad=0;
+        if(!m||!Number.isFinite(m.mean_absolute_error_pixels)||m.mean_absolute_error_pixels<0)throw Error('Invalid MAE');
+        let error=0,bad1=0,bad3=0;
         for(let i=0;i<n;i++)if(data.truth[i]>=0){
           const difference=Math.abs(stage.disparity[i]-data.truth[i]);
-          error+=difference;if(difference>1)bad++;
+          error+=difference;
+          if(difference>1)bad1++;
+          if(difference>3)bad3++;
         }
-        if(Math.abs(error/visible-m.mean_absolute_error_pixels)>1e-9||bad!==m.bad_1_pixels||Math.abs(100*bad/visible-m.bad_1_percent)>1e-9)throw Error('Metrics do not match disparity arrays');
+        const validRate=(count,percent,expected)=>count===expected&&Number.isFinite(percent)&&Math.abs(100*count/visible-percent)<=1e-9;
+        if(Math.abs(error/visible-m.mean_absolute_error_pixels)>1e-9||
+           !validRate(m.bad_1_pixels,m.bad_1_percent,bad1)||
+           !validRate(m.bad_3_pixels,m.bad_3_percent,bad3))throw Error('Metrics do not match disparity arrays');
       }
     }
     return data;
@@ -76,6 +82,7 @@
         element('[data-stereo-local-mae]').textContent=px(local.metrics.mean_absolute_error_pixels);
         element('[data-stereo-result-mae]').textContent=px(m.mean_absolute_error_pixels);
         element('[data-stereo-bad]').textContent=`${m.bad_1_percent.toFixed(2)}%`;
+        element('[data-stereo-bad3]').textContent=`${m.bad_3_percent.toFixed(2)}%`;
         element('[data-stereo-status]').textContent=`${name} filtering, saved iteration ${stage.iteration}. ${m.bad_1_pixels.toLocaleString()} of ${data.visible_pixels.toLocaleString()} visible pixels have error over 1 px. MAE is the mean absolute disparity error.`;
       }
       slider.max=String(data.stages[mode.value].length-1);

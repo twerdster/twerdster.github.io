@@ -15,6 +15,14 @@ The figure and comparison data come from the Python example at
 held-out validation results and Figure 2 panels. The example uses classical matching
 costs and fixed disparity compatibility.
 
+The browser example now uses the synthetic calibrated appearance kernel.
+Its unchanged 3 × 3 matching costs and five mean-field updates produce
+0.857 px MAE on the same example, compared with 1.328 px under the original
+preset. The calibrated export includes the preset name and both pixel-error
+thresholds. Calibration and held-out results live in the code repository.
+The paper describes an iterative update, without giving the demo's
+iteration count.
+
 ## Search discovery
 
 The homepage title and metadata identify this as Aaron Wetzler's academic

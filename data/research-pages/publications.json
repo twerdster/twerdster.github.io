@@ -73,7 +73,7 @@
     "source_ref": "Deep Stereo Matching with Dense CRF Priors",
     "overview": [
       "Disparity is the horizontal shift between matching points in a rectified stereo pair. The paper starts with the fast MC-CNN patch matcher and builds a cost volume with one score for each candidate shift at each pixel.",
-      "Five mean-field updates refine the disparity distributions in a dense conditional random field (CRF). Gaussian weights depend on pixel position and color. A learned compatibility matrix controls how disparities at different pixels influence each other. The unrolled updates allow the matching network and CRF weights to be fine-tuned jointly."
+      "Iterative mean-field updates refine the disparity distributions in a dense conditional random field (CRF). Gaussian weights depend on pixel position and color. A learned compatibility matrix controls how disparities at different pixels influence each other. The unrolled updates allow the matching network and CRF weights to be fine-tuned jointly."
     ],
     "details": [
       {
