@@ -1,5 +1,33 @@
 # Academic website: maintenance state
 
+## WinQI camera replay resources — 2026-12-04
+
+The CoBe project page now links a new Blender room reconstruction, a 30 fps
+RGB detector/tracker replay and a separate 120 fps coded replay with 2 ms
+exposure. The existing WinQI Code & Data row links their source, guide/results
+and project-page videos. Historical papers, author order, original CoBe car
+figure, earlier WinQI video and upstream CoBe application remain available.
+No content-category count changed; README setup and counts were checked.
+
+The reported runs use generated 324 × 324 camera images. The decorative replay
+has a median of 20 detected blobs per frame per view and 6,232 of 6,996 projected
+visible beacon observations matched within a 4 px scoring gate. These are
+frame-wise observations and temporary tracks. The coded replay identifies
+19 of 21 modeled emitter IDs across both views. Of 8,674 output labels, 8,651
+are corroborated and 23 remain unmatched/unverified. The coded sequence is
+rendered at 120 fps with 40 symbols per second and shown at 30 fps for
+quarter-speed playback. Recorded Mac RGB-to-ID compute p99 reaches 0.69 ms, excluding media
+decoding, process transfer and camera I/O. These simulations do not establish
+physical-camera, 3D-pose or SLAM performance.
+
+The generator supports an optional local video poster. The room poster was
+copied unchanged from the WinQI media and uses contain fitting, preserving its
+full composition and Dani Epstein attribution. Video bytes are requested only
+after Play. Static watch links work without JavaScript. Shared styles and
+runtime scripts are unchanged. Rebuilding changed only the CoBe publication
+HTML. The other 17 publication pages remain unchanged. The public WinQI source, guide, and media match commit 139eac4. All three
+linked videos played through to the end in desktop Chrome.
+
 ## Publication descriptions and the Deep Stereo example
 
 The 18 local publication pages show a short description beside the verified

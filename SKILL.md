@@ -1,5 +1,24 @@
 # Maintain the academic website
 
+## WinQI generated-camera replays
+
+Keep the CoBe page and existing WinQI Code & Data entry synchronized with
+`data/research-pages/publication-media.json`, `publications.json` and the content
+index. The new reconstruction and camera replay links point to the WinQI repo's
+`updated/reconstruction`, `updated/camera_replay` and `docs/CAMERA_REPLAY.md`.
+Retain the earlier decoder sample, original papers and upstream CoBe application.
+
+Distinguish the decorative 30 fps RGB track labels from the separate 120 fps,
+2 ms, 40-symbol/s coded-ID replay. Report observation counts and confirmed IDs
+for their actual frame/view scope; unmatched labels remain unverified. Keep
+compute-only timing exclusions and generated-image/physical-system limits.
+The Blender room and poses are newly inferred, not geometry estimated from RGB.
+The coded video plays at quarter speed. The optional room poster is a local,
+unchanged copy with contain fitting so its credit remains visible. Keep video
+requests deferred until Play and direct watch links usable without JavaScript.
+Verify public source/guide/media paths after the WinQI repo is published and
+before pushing website links. Rebuild and check the existing publication pages.
+
 ## Publication descriptions and the Deep Stereo example
 
 Keep a factual short description in each local publication's

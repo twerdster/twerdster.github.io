@@ -110,6 +110,27 @@ Hadar Reuveny and Amit Bekerman retain credit for the original project; Aaron We
 
 [Freehand Laser Scanning](https://github.com/twerdster/freehand-laser-scanning) accompanies the BMVC 2015 paper by Ron Slossberg, Aaron Wetzler and Ron Kimmel. It publishes recovered MATLAB experiments and the modified MIT-licensed iOS sample. The separately licensed PointCloud SDK is excluded. Existing third-party notices remain scoped to their files. Publication copies remove application-key/signing/private path material; the repository records original/published hashes and transformations without raw mail, private storage paths or credentials. Static source/parser and integrity checks do not establish a successful historical iOS build, device capture or reconstruction accuracy. Freehand Voxel Carving is a separate student project and is unchanged.
 
+## WinQI reconstruction and camera replay links, 2026-12-04
+
+The [CoBe project page](../research/publications/cobe/) now includes new WinQI
+simulation videos and links to the [camera replay source](https://github.com/twerdster/winqi/tree/main/updated/camera_replay),
+[Blender reconstruction scripts](https://github.com/twerdster/winqi/tree/main/updated/reconstruction)
+and [replay guide/results](https://github.com/twerdster/winqi/blob/main/docs/CAMERA_REPLAY.md).
+The room is newly authored Blender geometry with inferred motion and camera
+poses. Its unchanged poster is copied from
+[the WinQI media](https://raw.githubusercontent.com/twerdster/winqi/main/media/reconstruction/winqi-room-poster.jpg)
+and retains the credit to Dani Epstein's 2016 animation. The historical CoBe
+car figure, research citations and earlier decoder animation are unchanged.
+
+The new replay processes generated RGB images through detection and image-space
+tracking. The coded variant also performs cyclic identification. Its numerical
+counts use projected geometry for scoring after processing. Decorative-track
+labels, confirmed code IDs and unmatched outputs have separate meanings.
+The recorded processing percentiles exclude media decode/transport and camera
+I/O. These are simulation results, not physical-camera, 3D-pose, SLAM or original
+CoBe application validation. The linked guide defines the input settings and
+results. Only the new room poster was added to this site.
+
 ## CoBe publication code link, 2026-11-14
 
 The CoBe publication links [WinQI research and updated code](https://github.com/twerdster/winqi). This repository separates recovered MATLAB coded-beacon research and saved tables from a new Python binary-observation decoder. Its source manifest preserves historical hashes and scoped third-party notices. The separately published [CoBe application](https://github.com/baklawe/CoBe) remains linked upstream; the new repository is not a wholesale copy or a validated reproduction of that camera/tracking/localization application.
