@@ -175,10 +175,12 @@ def media_sections(media):
         markup += (ROOT / demo['fragment']).read_text()
     evaluation = media.get('evaluation')
     if evaluation:
-        markup += '<section class="section" id="paper-results"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Paper validation results</h2>'
+        heading = evaluation.get('heading', 'Paper validation results')
+        markup += '<section class="section" id="paper-results"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">' + escape(heading) + '</h2>'
         markup += ''.join('<p>' + escape(paragraph) + '</p>' for paragraph in evaluation['paragraphs'])
         markup += ''.join(content_table(table, collapsed=table.get('collapsed', False)) for table in evaluation['tables'])
-        markup += '<p><a href="' + escape(evaluation['url'], quote=True) + '">Table 1 and original evaluation in the paper</a></p></div></section>'
+        link_label = evaluation.get('link_label', 'Table 1 and original evaluation in the paper')
+        markup += '<p><a href="' + escape(evaluation['url'], quote=True) + '">' + escape(link_label) + '</a></p></div></section>'
     if media.get('videos'):
         markup += '<section class="section video-section" id="videos"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Video</h2>'
         for video in media['videos']:

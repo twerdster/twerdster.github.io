@@ -1,0 +1,59 @@
+<section class="section detail-section" id="interactive-example" aria-labelledby="planar-example-heading">
+  <div class="container reading-column content">
+    <h2 class="title is-3" id="planar-example-heading">Curve signature explorer</h2>
+    <div class="planar-demo" id="planar-curve-demo">
+      <p class="planar-intro">The browser runs the trained model on generated contours. Each contour starts with 500 equally spaced samples.</p>
+      <figure class="planar-fallback" data-planar-fallback>
+        <picture>
+          <source media="(max-width: 560px)" srcset="/assets/publications/planar-curves-demo/preview-mobile.png">
+          <img src="/assets/publications/planar-curves-demo/preview.png" alt="A clean and a perturbed lobed contour with their standardized signatures overlaid. The RMS difference is 0.104." loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Generated lobed contour rotated 35° with Gaussian noise σ = 0.10 in normalized coordinate units.</figcaption>
+      </figure>
+      <p class="planar-status" role="status" data-planar-status hidden></p>
+      <div data-planar-live hidden>
+        <form class="planar-controls" data-planar-controls>
+          <label class="planar-control">
+            <span>Contour</span>
+            <select name="shape" data-planar-shape>
+              <option value="lobed" selected>Lobed</option>
+              <option value="rounded">Rounded square</option>
+              <option value="asymmetric">Asymmetric</option>
+            </select>
+          </label>
+          <label class="planar-control">
+            <span>Rotation <span data-planar-angle-value>35°</span></span>
+            <input type="range" name="rotation" min="-180" max="180" value="35" step="1" data-planar-angle>
+          </label>
+          <label class="planar-control">
+            <span>Gaussian noise σ <span data-planar-noise-value>0.10</span></span>
+            <input type="range" name="noise" min="0" max="0.30" value="0.10" step="0.01" data-planar-noise>
+          </label>
+          <div class="planar-secondary-controls">
+            <label><input type="checkbox" name="reflection" data-planar-reflect> Reflect contour</label>
+            <button type="reset">Reset</button>
+          </div>
+        </form>
+        <div class="planar-views">
+          <figure class="planar-panel">
+            <figcaption class="planar-key planar-clean-key">Clean contour</figcaption>
+            <canvas class="planar-contour" data-planar-clean role="img" aria-label="Clean sampled contour with its first point marked"></canvas>
+          </figure>
+          <figure class="planar-panel">
+            <figcaption class="planar-key planar-perturbed-key">Perturbed contour</figcaption>
+            <canvas class="planar-contour" data-planar-perturbed role="img" aria-label="Perturbed version of the same contour with corresponding first point marked"></canvas>
+          </figure>
+        </div>
+        <figure class="planar-panel planar-signature">
+          <figcaption class="planar-signature-caption">
+            <strong>Learned signature</strong>
+            <span class="planar-metric">RMS difference <output data-planar-rms></output></span>
+          </figcaption>
+          <canvas class="planar-plot" data-planar-signature role="img" aria-label="Comparison of the two standardized signatures across corresponding sample positions"></canvas>
+          <div class="planar-axis-label">Contour sample index</div>
+        </figure>
+        <p class="planar-note">Each signature is standardized before comparison. A smaller RMS difference means the two signatures are closer at corresponding samples. Noise is measured in normalized coordinate units.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,5 +1,23 @@
 # Academic website: maintenance state
 
+## Planar Curves paper demo
+
+The existing ICLR 2017 publication page has an in-browser learned contour
+signature example, a Python source and weights download, and a Figure 7–style
+noise comparison. The browser uses generated closed contours. The recorded
+experiment uses a duplicate-aware 700/350/350 MPEG-7 split and fresh weights
+trained for 40 epochs. The table compares standardized signature changes at
+corresponding points across 350 held-out silhouettes. At σ = 0.10 the medians
+are 0.079 for the learned model, 0.941 for integral area, and 1.421 for curvature.
+
+The browser fragment, code, compact weight export, fallback images, source ZIP,
+and machine-readable results are under assets/publications/planar-curves-demo/.
+Publication media records register the demo and results table. Keep the
+homepage publication links and data index in sync. Preserve the original
+authors, paper links, BibTeX and paper figure. Project and category counts stay
+the same. The browser output matched the PyTorch checkpoint within 3.1e-7
+on nine generated test inputs.
+
 ## CoBe project page and WinQI replay links
 
 The CoBe project page covers the 2020 paper, the upstream CoBe implementation,

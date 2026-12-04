@@ -1,5 +1,15 @@
 # Maintain the academic website
 
+## Planar Curves paper demo
+
+Keep the source ZIP, model weights and static previews tied to
+the trained checkpoint under assets/publications/planar-curves-demo/.
+Use generated shapes for the browser demo. The page’s replication table is
+from the 350 held-out silhouettes in evaluation.json. Rebuild with
+python3 scripts/build-research-pages.py. Preserve the original paper figure,
+Cite/BibTeX and metadata. Verify the live demo, download, no-script fallback,
+and layout on mobile and desktop.
+
 ## CoBe project page and WinQI replay links
 
 Use the CoBe publication page for the 2020 paper, the upstream CoBe application,

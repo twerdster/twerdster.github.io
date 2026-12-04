@@ -65,6 +65,13 @@
         "paragraphs": [
           "The paper examines noise, sampling changes, occlusion and partial curves, and introduces a multiscale representation learned through similarity comparisons. Its conference version is ICLR 2017; the initial preprint appeared in 2016."
         ]
+      },
+      {
+        "heading": "Reimplementation",
+        "paragraphs": [
+          "A shared-weight convolutional network generates a signature along each sampled curve. The browser example runs the trained model on generated contours and compares the signatures at corresponding positions.",
+          "The linked PyTorch implementation follows the filter layout in Figure 3. It was trained on the MPEG-7 silhouettes with a new split and fresh weights. The browser controls illustrate the method and the table below reports the independent held-out evaluation."
+        ]
       }
     ],
     "image_caption": "Original paper figure: planar shape contours used in the curve-representation experiments.",

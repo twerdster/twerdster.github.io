@@ -10,6 +10,68 @@
     ]
   },
   {
+    "source_ref": "Learning Invariant Representations of Planar Curves",
+    "demo": {
+      "fragment": "assets/publications/planar-curves-demo/section.html",
+      "stylesheet": "assets/publications/planar-curves-demo/demo.css",
+      "script": "assets/publications/planar-curves-demo/demo.js"
+    },
+    "evaluation": {
+      "heading": "Noise experiment replication",
+      "url": "https://arxiv.org/pdf/1611.07807v2#page=7",
+      "link_label": "Figure 7 in the original paper",
+      "paragraphs": [
+        "The PyTorch reimplementation trained fresh weights for 40 epochs. This comparison uses 350 held-out MPEG-7 silhouettes from a new split that keeps duplicate contours together. Each test curve is rotated and then perturbed with Gaussian noise.",
+        "The table reports median RMS differences between standardized signatures at corresponding sample points. Lower values indicate better agreement. The integral-area baseline uses radius 0.35 in normalized coordinate units. At zero noise the perturbation is rotation alone."
+      ],
+      "tables": [
+        {
+          "heading": "Median signature difference",
+          "headers": [
+            "Noise σ",
+            "Learned signature",
+            "Integral area",
+            "Curvature magnitude"
+          ],
+          "rows": [
+            [
+              "0.00",
+              "0.040",
+              "0.014",
+              "0.000"
+            ],
+            [
+              "0.03",
+              "0.044",
+              "0.422",
+              "1.413"
+            ],
+            [
+              "0.10",
+              "0.079",
+              "0.941",
+              "1.421"
+            ],
+            [
+              "0.30",
+              "0.222",
+              "1.230",
+              "1.419"
+            ]
+          ]
+        }
+      ]
+    },
+    "code": [
+      {
+        "url": "/assets/publications/planar-curves-demo/planar-curves-source.zip",
+        "label": "Python code and trained weights",
+        "description": "PyTorch model, training and evaluation scripts, geometric baselines, and the verified MPEG-7 split. The archive includes commands to reproduce the comparison.",
+        "link_label": "Download ZIP"
+      }
+    ]
+  },
+  {
     "source_ref": "Deep Stereo Matching with Dense CRF Priors",
     "demo": {
       "fragment": "assets/publications/deep-stereo-demo/section.html",

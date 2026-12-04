@@ -110,6 +110,19 @@ Hadar Reuveny and Amit Bekerman retain credit for the original project; Aaron We
 
 [Freehand Laser Scanning](https://github.com/twerdster/freehand-laser-scanning) accompanies the BMVC 2015 paper by Ron Slossberg, Aaron Wetzler and Ron Kimmel. It publishes recovered MATLAB experiments and the modified MIT-licensed iOS sample. The separately licensed PointCloud SDK is excluded. Existing third-party notices remain scoped to their files. Publication copies remove application-key/signing/private path material; the repository records original/published hashes and transformations without raw mail, private storage paths or credentials. Static source/parser and integrity checks do not establish a successful historical iOS build, device capture or reconstruction accuracy. Freehand Voxel Carving is a separate student project and is unchanged.
 
+## Planar Curves supporting code and replay
+
+The [Planar Curves publication page](../research/publications/planar-curves/)
+retains the original paper figure and links a new implementation of the model
+shown in Figure 3. The browser model uses the exported weights from the
+40-epoch PyTorch run. The interactive inputs are generated contours.
+
+The recorded noise comparison uses 350 held-out MPEG-7 silhouettes and
+compares standardized profiles at corresponding samples after a rotation and
+Gaussian perturbation. The independent split keeps exact prepared duplicates
+in one partition. The download includes the implementation, weights,
+source dataset link and split manifest. [ICLR paper](https://arxiv.org/abs/1611.07807v2)
+
 ## CoBe experiments and WinQI replay links, 2026-12-04
 
 The [CoBe project page](../research/publications/cobe/) covers the 2020 paper
