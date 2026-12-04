@@ -1,32 +1,18 @@
 # Academic website: maintenance state
 
-## WinQI camera replay resources — 2026-12-04
+## CoBe project page and WinQI replay links
 
-The CoBe project page now links a new Blender room reconstruction, a 30 fps
-RGB detector/tracker replay and a separate 120 fps coded replay with 2 ms
-exposure. The existing WinQI Code & Data row links their source, guide/results
-and project-page videos. Historical papers, author order, original CoBe car
-figure, earlier WinQI video and upstream CoBe application remain available.
-No content-category count changed; README setup and counts were checked.
+The CoBe project page covers the 2020 paper, the upstream CoBe implementation,
+the cyclic code tables, and the companion real-world experiments. Its homepage
+publication link points to the upstream application. The original car figure and
+author order are preserved. The source records are in
+data/research-pages/publications.json, publication-media.json, and
+data/site-content.json.
 
-The reported runs use generated 324 × 324 camera images. The decorative replay
-has a median of 20 detected blobs per frame per view and 6,232 of 6,996 projected
-visible beacon observations matched within a 4 px scoring gate. These are
-frame-wise observations and temporary tracks. The coded replay identifies
-19 of 21 modeled emitter IDs across both views. Of 8,674 output labels, 8,651
-are corroborated and 23 remain unmatched/unverified. The coded sequence is
-rendered at 120 fps with 40 symbols per second and shown at 30 fps for
-quarter-speed playback. Recorded Mac RGB-to-ID compute p99 reaches 0.69 ms, excluding media
-decoding, process transfer and camera I/O. These simulations do not establish
-physical-camera, 3D-pose or SLAM performance.
-
-The generator supports an optional local video poster. The room poster was
-copied unchanged from the WinQI media and uses contain fitting, preserving its
-full composition and Dani Epstein attribution. Video bytes are requested only
-after Play. Static watch links work without JavaScript. Shared styles and
-runtime scripts are unchanged. Rebuilding changed only the CoBe publication
-HTML. The other 17 publication pages remain unchanged. The public WinQI source, guide, and media match commit 139eac4. All three
-linked videos played through to the end in desktop Chrome.
+The WinQI Code & Data entry links the WinQI repository, its replay guide,
+Blender source, and the 120 fps replay directly. The guide also covers the
+30 fps tracking replay and the room reconstruction. Both projects have
+their own resources and associated experimental scope.
 
 ## Publication descriptions and the Deep Stereo example
 
@@ -866,7 +852,7 @@ Chrome checks at 390/1440 pixels with JavaScript enabled and disabled passed: al
 
 ## CoBe / WinQI code resource (2026-11-14)
 
-The CoBe publication's code link targets `https://github.com/twerdster/winqi`, which separates archived WinQI coded-beacon research from an updated Python binary-observation decoder. The original CoBe camera/tracking implementation stays linked upstream at `baklawe/CoBe`. Test/media scope is recorded in the linked repository; no camera, intensity/background rejection, pose, SLAM, or historical-app validation follows from the code resource.
+The November 14 CoBe publication code link targeted `https://github.com/twerdster/winqi`, which separates archived WinQI coded-beacon research from an updated Python binary-observation decoder. The original CoBe camera/tracking implementation stays linked upstream at `baklawe/CoBe`. Test/media scope is recorded in the linked repository; no camera, intensity/background rejection, pose, SLAM, or historical-app validation follows from the code resource.
 
 This update changes only the CoBe publication link and its corresponding JSON, llms.txt and provenance/context records. There is no additional Code & Data entry: counts remain 19 publications, 23 student projects and 13 software/data repositories. Figures, other records, layout/runtime scripts, HandNet and scientific results are unchanged. The reviewed WinQI commit is `a4d9dc109848ad5437613ed4b8409fbbd301c694`; its public tree and MP4 hash match the local publication. All fifteen tests, historical-source integrity, new-media integrity and CLI checks passed in GitHub Actions on Python 3.10 and 3.14 (run 43634930223). The 12-second procedural video and generated Blender scene have separate source/model limits in the linked repository.
 

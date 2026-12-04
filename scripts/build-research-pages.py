@@ -180,7 +180,7 @@ def media_sections(media):
         markup += ''.join(content_table(table, collapsed=table.get('collapsed', False)) for table in evaluation['tables'])
         markup += '<p><a href="' + escape(evaluation['url'], quote=True) + '">Table 1 and original evaluation in the paper</a></p></div></section>'
     if media.get('videos'):
-        markup += '<section class="section video-section" id="videos"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">' + ('Videos' if len(media['videos']) > 1 else 'Video') + '</h2>'
+        markup += '<section class="section video-section" id="videos"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Video</h2>'
         for video in media['videos']:
             if video.get('available') is False:
                 markup += '<article class="video-unavailable"><h3>' + escape(video['title']) + '</h3><p>' + escape(video['caption']) + '</p><a href="' + escape(video['url'], quote=True) + '">Original video link</a></article>'
@@ -197,16 +197,7 @@ def media_sections(media):
             elif not parsed.path.lower().endswith(('.mp4', '.webm')):
                 raise ValueError('Expected a YouTube URL or direct video file')
             title = video['title']
-            poster_markup = ''
-            button_style = title_style = ''
-            if video.get('poster'):
-                poster = video['poster']
-                if urlparse(poster).scheme or not (ROOT / poster).is_file():
-                    raise ValueError('Video posters must be existing local files')
-                poster_markup = '<img class="video-poster" src="' + escape(site_url(poster), quote=True) + '" alt="' + escape(video.get('poster_alt', title), quote=True) + '" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.8">'
-                button_style = ' style="position:relative;z-index:1"'
-                title_style = ' style="position:relative;z-index:1;background:rgba(0,0,0,.75);padding:.25rem .5rem;border-radius:4px"'
-            markup += '<figure class="inline-video"><div class="video-player" data-video-id="' + escape(video_id, quote=True) + '" data-video-url="' + escape(url, quote=True) + '" data-video-title="' + escape(title, quote=True) + '">' + poster_markup + '<button class="load-video" type="button" hidden' + button_style + '><span class="play-symbol" aria-hidden="true">▶</span><span>Play video</span></button><p class="video-name"' + title_style + '>' + escape(title) + '</p></div><figcaption>' + escape(video.get('caption', '')) + ' <a href="' + escape(video['url'], quote=True) + '">Watch video' + (' on YouTube' if video_id else '') + '</a>.</figcaption></figure>'
+            markup += '<figure class="inline-video"><div class="video-player" data-video-id="' + escape(video_id, quote=True) + '" data-video-url="' + escape(url, quote=True) + '" data-video-title="' + escape(title, quote=True) + '"><button class="load-video" type="button" hidden><span class="play-symbol" aria-hidden="true">▶</span><span>Play video</span></button><p class="video-name">' + escape(title) + '</p></div><figcaption>' + escape(video.get('caption', '')) + ' <a href="' + escape(video['url'], quote=True) + '">Watch video' + (' on YouTube' if video_id else '') + '</a>.</figcaption></figure>'
         markup += '</div></section>'
     if media.get('code'):
         markup += '<section class="section code-section" id="code"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Code</h2>'

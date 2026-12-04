@@ -1,64 +1,11 @@
 [
   {
     "source_ref": "CoBe: Coded Beacons for Localization, Object Tracking, and SLAM Augmentation",
-    "videos": [
-      {
-        "url": "https://raw.githubusercontent.com/twerdster/winqi/main/media/reconstruction/winqi-room-reconstruction.mp4",
-        "embed_url": "https://raw.githubusercontent.com/twerdster/winqi/main/media/reconstruction/winqi-room-reconstruction.mp4",
-        "title": "WinQI room reconstruction",
-        "caption": "New Blender scene based on Dani Epstein’s 2016 WinQI animation, with inferred geometry, motion and camera poses. The head-mounted and hand-held views contain generated RGB images.",
-        "available": true,
-        "poster": "assets/publications/winqi-room-poster.jpg",
-        "poster_alt": "New Blender room reconstruction with head-mounted and hand-held camera views"
-      },
-      {
-        "url": "https://raw.githubusercontent.com/twerdster/winqi/main/media/reconstruction/winqi-tracking-30fps.mp4",
-        "embed_url": "https://raw.githubusercontent.com/twerdster/winqi/main/media/reconstruction/winqi-tracking-30fps.mp4",
-        "title": "30 fps RGB detection and tracking",
-        "caption": "Recorded detector and tracker output on generated camera images. The lights use shared decorative flashes. Labels identify temporary image tracks.",
-        "available": true
-      },
-      {
-        "url": "https://raw.githubusercontent.com/twerdster/winqi/main/media/reconstruction/winqi-coded-120fps.mp4",
-        "embed_url": "https://raw.githubusercontent.com/twerdster/winqi/main/media/reconstruction/winqi-coded-120fps.mp4",
-        "title": "120 fps coded tracking with 2 ms exposure",
-        "caption": "Cyclic-decoder output from rendered 120 fps images with 2 ms exposure and 40 symbols per second. Playback is 30 fps, showing the rendered sequence at quarter speed. Across both views, 19 of 21 modeled emitter IDs are identified.",
-        "available": true
-      },
-      {
-        "url": "https://github.com/twerdster/winqi/blob/main/media/winqi-demo.mp4",
-        "title": "Updated Winqi beacon-decoding demonstration",
-        "caption": "New explanatory animation following Dani Epstein’s 2016 Winqi presentation. Binary observations and tracks are synthetic; displayed IDs are computed by the updated decoder. This does not reproduce the CoBe paper’s camera, pose or SLAM experiments.",
-        "available": true,
-        "embed_url": "https://raw.githubusercontent.com/twerdster/winqi/4b5d5e18d63c5f22438db0c5dc1485b7066456ca/media/winqi-demo.mp4"
-      }
-    ],
     "code": [
       {
-        "url": "https://github.com/twerdster/winqi",
-        "label": "WinQI research and decoder",
-        "description": "Historical MATLAB code-generation experiments and the updated Python binary-stream decoder. Camera-frame processing is provided by the separate replay below."
-      },
-      {
-        "url": "https://github.com/twerdster/winqi/tree/main/updated/camera_replay",
-        "label": "Camera replay source",
-        "description": "C++ blob detection and image-space tracking, with Python cyclic decoding for the coded replay. Inputs are generated RGB camera frames."
-      },
-      {
-        "url": "https://github.com/twerdster/winqi/tree/main/updated/reconstruction",
-        "label": "Blender reconstruction and simulation source",
-        "description": "New room geometry, animated emitters, fisheye camera views, code preparation and exposure-validation scripts."
-      },
-      {
-        "url": "https://github.com/twerdster/winqi/blob/main/docs/CAMERA_REPLAY.md",
-        "label": "Replay guide and results",
-        "description": "Commands, scoring counts, processing-time scope and limitations for the 30 fps RGB and 120 fps coded replays.",
-        "link_label": "Read guide and results"
-      },
-      {
         "url": "https://github.com/baklawe/CoBe",
-        "label": "Original CoBe application",
-        "description": "The published CoBe camera and localization implementation, retained upstream with its original credits and terms. It is separate from the new WinQI simulations."
+        "label": "CoBe implementation",
+        "description": "Published Python camera tracking and mapping code, ATtiny85 beacon firmware, and cyclic code tables."
       }
     ]
   },

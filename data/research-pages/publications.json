@@ -6,37 +6,32 @@
     ],
     "details": [
       {
-        "heading": "Research and available code",
+        "heading": "System and data",
         "paragraphs": [
-          "The Winqi repository preserves the earlier MATLAB research and a separate updated decoder. New Blender scripts reconstruct a room and generate camera views; a C++ blob detector and image tracker process those frames, with cyclic decoding in the coded replay. The upstream CoBe application remains linked separately."
+          "CoBe uses coded infrared LEDs as identifiable landmarks. The published implementation includes beacon firmware, detection and tracking code, mapping and localization tools, and an archive of cyclic code tables."
         ]
       },
       {
-        "heading": "Updated WinQI simulations",
+        "heading": "Real-world experiments",
         "paragraphs": [
-          "The 30 fps RGB replay detects a median of 20 blobs per frame in each camera view. After processing, scoring matches 6,232 of 6,996 projected visible beacon observations to detected blobs within a 4 px gate. The lights use shared decorative flashes. The labels identify temporary image tracks.",
-          "The coded replay uses rendered 120 fps images with a centered 2 ms exposure and 40 symbols per second. Across the two views it identifies 19 of 21 modeled emitters. Of 8,674 output labels, 8,651 match the expected emitter. The 23 unmatched labels remain unverified.",
-          "RGB-to-identification compute reaches a p99 of 0.69 ms in the recorded Mac run. This excludes media decoding, process transfer and camera I/O. These runs measure 2D detection, association, and ID recovery on generated 324 × 324 images. These simulation runs do not validate physical-camera, 3D-pose or SLAM performance."
+          "The companion video shows position accuracy on a two-axis rail system (0:10) and orientation accuracy on a rotating servo (0:41). Both tests used the same camera and pose solver for the CoBe and chessboard comparison.",
+          "The video also shows fast maneuvers (1:09), tracking recovery after occlusion (1:54), and camera localization on a two-story staircase using 16 beacons (2:26)."
         ]
       }
     ],
-    "image_caption": "Original paper figure: a vehicle fitted with coded optical beacons; the source photograph is preserved.",
+    "image_caption": "CoBe paper, Figure 2. A vehicle equipped with coded optical beacons.",
     "evidence": [
       {
         "label": "CoBe paper, version 3",
         "url": "https://arxiv.org/abs/1708.05625v3"
       },
       {
-        "label": "Winqi research and decoder",
-        "url": "https://github.com/twerdster/winqi"
+        "label": "CoBe experiment video",
+        "url": "https://drive.google.com/file/d/1yD-4W4hqaIUhafevhDh9sYz2IfJK64dn/view"
       },
       {
-        "label": "Original CoBe application",
-        "url": "https://github.com/baklawe/CoBe"
-      },
-      {
-        "label": "Camera replay and results",
-        "url": "https://github.com/twerdster/winqi/blob/main/docs/CAMERA_REPLAY.md"
+        "label": "CoBe cyclic code tables",
+        "url": "https://github.com/baklawe/CoBe/blob/576d6f9ba833ec16c46e0645141b9a0e92e4dc55/CodeCyclic.zip"
       }
     ],
     "short_description": "CoBe identifies coded optical beacons without synchronizing the camera and beacon clocks. Its error-aware decoding protocol supplies identifiable landmarks for tracking, localization and SLAM."

@@ -1,23 +1,16 @@
 # Maintain the academic website
 
-## WinQI generated-camera replays
+## CoBe project page and WinQI replay links
 
-Keep the CoBe page and existing WinQI Code & Data entry synchronized with
-`data/research-pages/publication-media.json`, `publications.json` and the content
-index. The new reconstruction and camera replay links point to the WinQI repo's
-`updated/reconstruction`, `updated/camera_replay` and `docs/CAMERA_REPLAY.md`.
-Retain the earlier decoder sample, original papers and upstream CoBe application.
+Use the CoBe publication page for the 2020 paper, the upstream CoBe application,
+published CoBe code tables, and experiments documented by the paper and companion
+video. Preserve the original Figure 2 and author order. Keep the publication card,
+publication records, and content index consistent. Build with
+python3 scripts/build-research-pages.py and verify the live CoBe links.
 
-Distinguish the decorative 30 fps RGB track labels from the separate 120 fps,
-2 ms, 40-symbol/s coded-ID replay. Report observation counts and confirmed IDs
-for their actual frame/view scope; unmatched labels remain unverified. Keep
-compute-only timing exclusions and generated-image/physical-system limits.
-The Blender room and poses are newly inferred, not geometry estimated from RGB.
-The coded video plays at quarter speed. The optional room poster is a local,
-unchanged copy with contain fitting so its credit remains visible. Keep video
-requests deferred until Play and direct watch links usable without JavaScript.
-Verify public source/guide/media paths after the WinQI repo is published and
-before pushing website links. Rebuild and check the existing publication pages.
+Link the WinQI reconstruction, RGB tracking and coded replay from the WinQI
+Code & Data entry and the WinQI repository. The WinQI guide records the
+synthetic 30 fps and 120 fps/2 ms conditions, scoring results, and code.
 
 ## Publication descriptions and the Deep Stereo example
 
@@ -466,7 +459,7 @@ new source paths are published before publishing website links.
 
 ## CoBe / WinQI resource scope
 
-The CoBe publication's `code` resource targets `twerdster/winqi`: archived WinQI MATLAB research and a separate updated binary-observation decoder. Keep its original research, new code and procedural demonstrations distinct from the upstream `baklawe/CoBe` camera/tracking application. Link validation/media records for their actual tested scope; do not infer camera, association, background rejection, pose, SLAM or historical Android execution. Aaron subsequently requested a separate Winqi Code & Data entry. Preserve that entry and its source, sample video, generated Blender scene, original Winqi v1 and later CoBe v3 paper links in synchronized HTML/JSON/llms records; the current software/data repository count is fourteen. Winqi and CoBe are versions of the same arXiv record, with separate authorship by version. Preserve the original CoBe car figure. Verify the reviewed public source tree, sample media and actual CI results before publishing the website link; a passing binary-model test suite or rendered replay does not validate the upstream camera/localization application.
+The CoBe publication code resource targets baklawe/CoBe. WinQI has a separate Code & Data entry with its source and synthetic replays. Preserve the CoBe car figure, 2020 authorship, and original experiments. WinQI v1 and CoBe v3 are versions of the same arXiv record with their respective author lists.
 
 ## Award records and additional archival projects
 
