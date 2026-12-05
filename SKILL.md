@@ -1,5 +1,15 @@
 # Maintain the academic website
 
+## Specular depth refinement
+
+Keep the viewer maps, static previews, results tables, notebook and source
+ZIP tied to the same measured run. The solver consumes aligned synthetic
+depth, infrared and calibration. Use reference depth and the shiny mask
+only when scoring. Report the bilateral control with the two matched fits
+and keep the Cycles transfer case separate from the three controlled scenes.
+Run python3 scripts/build-research-pages.py and verify the desktop and
+mobile viewer, static fallback, notebook download and source ZIP.
+
 ## Planar Curves paper demo
 
 Keep the source ZIP, model weights and static previews tied to

@@ -116,6 +116,12 @@
         "paragraphs": [
           "The method estimates detailed geometry directly in the depth map, avoiding a separate normal-estimation and integration stage. The linked paper describes its optimization, quantitative comparisons and visual examples; the displayed figure is a historical result."
         ]
+      },
+      {
+        "heading": "Supporting implementation",
+        "paragraphs": [
+          "The linked NumPy and SciPy implementation fits a diffuse and specular lighting model to registered infrared and depth inputs. It optimizes depth directly along camera rays and uses a CPU solver. The interactive view compares saved estimates on new synthetic scenes."
+        ]
       }
     ],
     "image_caption": "Original publication figure showing depth refinement of a specular object.",

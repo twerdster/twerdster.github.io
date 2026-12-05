@@ -1,5 +1,20 @@
 # Academic website: maintenance state
 
+## Specular depth refinement
+
+The CVPR 2016 page has a synthetic 3D depth comparison and a CPU Python
+implementation with a Colab notebook. Three Blender relief meshes supply
+reference depth, aligned analytical projector illumination and simulated
+1.5 mm quantization. On the held-out ring and ribbed scenes, the matched
+specular model reduces median absolute error in shiny pixels from
+0.192 to 0.146 mm and from 0.299 to 0.231 mm, respectively. Bilateral
+filtering has lower shiny-region median error in both cases.
+
+The section under assets/publications/specular-depth-demo/ visualizes the
+recorded results. Its ZIP also includes the Blender scene generator,
+separate Cycles and stronger-highlight cases, and alternate diffuse
+weights. The original project link, paper, video and figure are preserved.
+
 ## Planar Curves paper demo
 
 The existing ICLR 2017 publication page has an in-browser learned contour

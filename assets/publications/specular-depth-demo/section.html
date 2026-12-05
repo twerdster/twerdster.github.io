@@ -1,0 +1,66 @@
+<section class="section detail-section" id="interactive-example" aria-labelledby="specular-example-heading">
+  <div class="container reading-column content">
+    <h2 class="title is-3" id="specular-example-heading">Explore the depth reconstructions</h2>
+    <div class="specular-depth-demo" id="specular-depth-demo">
+      <p class="specular-intro">Compare the simulated sensor depth with the refinements on the same Blender scene. Both views rotate together. The browser displays the saved depth estimates.</p>
+      <figure class="specular-fallback" data-specular-fallback>
+        <picture>
+          <source media="(max-width: 560px)" srcset="/assets/publications/specular-depth-demo/preview-mobile.png">
+          <img src="/assets/publications/specular-depth-demo/preview.png" alt="Simulated IR with shiny pixels outlined, plus absolute depth error maps for the raw, diffuse-only and specular-aware estimates." loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Wave relief. The outline on the infrared image marks the shiny pixels used in the results table.</figcaption>
+      </figure>
+      <p class="specular-status" role="status" data-specular-status hidden></p>
+      <div data-specular-live hidden>
+        <div class="specular-controls">
+          <label data-specular-scene-control hidden>
+            <span>Scene</span>
+            <select data-specular-scene></select>
+          </label>
+          <label>
+            <span>Refinement</span>
+            <select data-specular-method>
+              <option value="specular">Specular-aware</option>
+              <option value="diffuse">Diffuse-only</option>
+            </select>
+          </label>
+          <label>
+            <span>View</span>
+            <select data-specular-mode>
+              <option value="geometry">3D surface</option>
+              <option value="error">Depth error</option>
+            </select>
+          </label>
+          <div class="specular-navigation">
+            <button type="button" data-specular-zoom-out aria-label="Zoom out">−</button>
+            <button type="button" data-specular-zoom-in aria-label="Zoom in">+</button>
+            <button type="button" data-specular-reset>Reset view</button>
+          </div>
+        </div>
+        <p class="specular-help" id="specular-view-help">Drag either view to rotate, or focus a view and use the arrow keys.</p>
+        <div class="specular-views">
+          <figure class="specular-panel">
+            <figcaption>Input depth</figcaption>
+            <canvas data-specular-raw tabindex="0" role="img" aria-label="Input depth surface" aria-describedby="specular-view-help"></canvas>
+            <dl class="specular-metrics">
+              <div><dt>All pixels</dt><dd data-specular-raw-all></dd></div>
+              <div><dt>Specular region</dt><dd data-specular-raw-region></dd></div>
+            </dl>
+          </figure>
+          <figure class="specular-panel">
+            <figcaption data-specular-refined-label>Specular-aware</figcaption>
+            <canvas data-specular-refined tabindex="0" role="img" aria-label="Refined depth surface" aria-describedby="specular-view-help"></canvas>
+            <dl class="specular-metrics">
+              <div><dt>All pixels</dt><dd data-specular-refined-all></dd></div>
+              <div><dt>Specular region</dt><dd data-specular-refined-region></dd></div>
+            </dl>
+          </figure>
+        </div>
+        <div class="specular-legend" data-specular-legend hidden>
+          <span>0 mm</span><span class="specular-gradient" aria-hidden="true"></span><span data-specular-limit></span>
+        </div>
+        <p class="specular-note">The figures below each view show median absolute depth error against the Blender reference. Both views use the same pixels and depth scale.</p>
+      </div>
+    </div>
+  </div>
+</section>

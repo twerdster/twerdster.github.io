@@ -110,6 +110,18 @@ Hadar Reuveny and Amit Bekerman retain credit for the original project; Aaron We
 
 [Freehand Laser Scanning](https://github.com/twerdster/freehand-laser-scanning) accompanies the BMVC 2015 paper by Ron Slossberg, Aaron Wetzler and Ron Kimmel. It publishes recovered MATLAB experiments and the modified MIT-licensed iOS sample. The separately licensed PointCloud SDK is excluded. Existing third-party notices remain scoped to their files. Publication copies remove application-key/signing/private path material; the repository records original/published hashes and transformations without raw mail, private storage paths or credentials. Static source/parser and integrity checks do not establish a successful historical iOS build, device capture or reconstruction accuracy. Freehand Voxel Carving is a separate student project and is unchanged.
 
+## Specular depth refinement supporting code
+
+The [specular depth refinement publication page](../research/publications/specular-depth-refinement/)
+links the original resources and a new NumPy/SciPy example. The experiment
+uses procedural Blender meshes with optical-axis depth, point-projector
+illumination and 1.5 mm quantization. Common weights were selected on the
+wave scene and then used on the ring and ribbed scenes. The results include
+an initial bilateral-filter control and a matched diffuse-only fit.
+Separate records show an alternate diffuse preset, a Cycles appearance
+check and a stronger synthetic highlight. None of the original paper's
+scene data or code is needed for these new fixtures.
+
 ## Planar Curves supporting code and replay
 
 The [Planar Curves publication page](../research/publications/planar-curves/)
