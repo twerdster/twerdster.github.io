@@ -120,7 +120,7 @@
       {
         "heading": "Supporting implementation",
         "paragraphs": [
-          "The linked NumPy and SciPy implementation fits a diffuse and specular lighting model to registered infrared and depth inputs. It optimizes depth directly along camera rays and uses a CPU solver. The interactive view compares saved estimates on new synthetic scenes."
+          "The NumPy/SciPy implementation fits a diffuse and specular lighting model and refines calibrated depth along camera rays. The 3D viewer compares recorded estimates on new infrared renders of the Stanford Armadillo and Dragon used in the paper's experiments."
         ]
       }
     ],
@@ -129,6 +129,10 @@
       {
         "label": "Paper",
         "url": "OrelHershkowitzWetzlerRosmanBrucksteinKimmel-CVPR-2016.pdf"
+      },
+      {
+        "label": "Original figures and TeX",
+        "url": "https://arxiv.org/src/1511.08886v2"
       }
     ],
     "authors": [

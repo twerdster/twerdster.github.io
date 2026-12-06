@@ -3,7 +3,7 @@
   if (!root) return;
   const dataURL = new URL("comparison.json", document.currentScript.src);
   const element = name => root.querySelector(`[data-specular-${name}]`);
-  const methods = {raw: "Input depth", diffuse: "Diffuse-only", specular: "Specular-aware"};
+  const methods = {raw: "Input depth", diffuse: "Diffuse-only", specular: "Specular-aware", bilateral: "Bilateral"};
   const states = [...Object.keys(methods), "reference"];
   const defaultView = {yaw: -.35, pitch: .28, zoom: 1};
   const vertexShader = `

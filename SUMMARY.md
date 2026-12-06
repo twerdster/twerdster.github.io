@@ -2,8 +2,17 @@
 
 ## Specular depth refinement
 
-The CVPR 2016 page has a synthetic 3D depth comparison and a CPU Python
-implementation with a Colab notebook. Three Blender relief meshes supply
+The CVPR 2016 page starts its 3D viewer with a fresh Cycles render of the
+Stanford Armadillo. A second case uses the Stanford Dragon. Both meshes
+come from the paper's benchmark collection. At the original CPU settings,
+specular-aware shiny-region median errors are 0.253 and 0.222 mm versus
+0.228 and 0.206 mm for the matched diffuse model, respectively. Bilateral
+filtering gives 0.203 and 0.194 mm. Both depth fits reach their iteration
+limit. The longer-budget results are recorded separately. The original
+paper's figure source provides IR and rendered illustrations, while
+its metric depth and calibration remain unavailable.
+
+Three procedural Blender relief meshes supply earlier control cases with
 reference depth, aligned analytical projector illumination and simulated
 1.5 mm quantization. On the held-out ring and ribbed scenes, the matched
 specular model reduces median absolute error in shiny pixels from
@@ -11,7 +20,7 @@ specular model reduces median absolute error in shiny pixels from
 filtering has lower shiny-region median error in both cases.
 
 The section under assets/publications/specular-depth-demo/ visualizes the
-recorded results. Its ZIP also includes the Blender scene generator,
+recorded results. Its ZIP includes both scene generators, scan fixtures,
 separate Cycles and stronger-highlight cases, and alternate diffuse
 weights. The original project link, paper, video and figure are preserved.
 

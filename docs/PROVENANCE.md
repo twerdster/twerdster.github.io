@@ -113,9 +113,13 @@ Hadar Reuveny and Amit Bekerman retain credit for the original project; Aaron We
 ## Specular depth refinement supporting code
 
 The [specular depth refinement publication page](../research/publications/specular-depth-refinement/)
-links the original resources and a new NumPy/SciPy example. The experiment
-uses procedural Blender meshes with optical-axis depth, point-projector
-illumination and 1.5 mm quantization. Common weights were selected on the
+links the original resources and a NumPy/SciPy example. The Armadillo and
+Dragon comparison uses the [Stanford Computer Graphics Laboratory meshes](https://graphics.stanford.edu/data/3Dscanrep/)
+with new Cycles illumination, projection and reference depth. The paper's
+source archive provides the original figures in publication form.
+
+The earlier control uses procedural Blender meshes with optical-axis depth,
+analytical point-projector illumination and 1.5 mm quantization. Common weights were selected on the
 wave scene and then used on the ring and ribbed scenes. The results include
 an initial bilateral-filter control and a matched diffuse-only fit.
 Separate records show an alternate diffuse preset, a Cycles appearance

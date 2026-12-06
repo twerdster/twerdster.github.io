@@ -2,13 +2,13 @@
   <div class="container reading-column content">
     <h2 class="title is-3" id="specular-example-heading">Explore the depth reconstructions</h2>
     <div class="specular-depth-demo" id="specular-depth-demo">
-      <p class="specular-intro">Compare the simulated sensor depth with the refinements on the same Blender scene. Both views rotate together. The browser displays the saved depth estimates.</p>
+      <p class="specular-intro">Rotate the input and refined surfaces together. The viewer starts with a new Cycles render of Stanford’s Armadillo scan. You can also select Dragon and the procedural control scenes.</p>
       <figure class="specular-fallback" data-specular-fallback>
         <picture>
           <source media="(max-width: 560px)" srcset="/assets/publications/specular-depth-demo/preview-mobile.png">
-          <img src="/assets/publications/specular-depth-demo/preview.png" alt="Simulated IR with shiny pixels outlined, plus absolute depth error maps for the raw, diffuse-only and specular-aware estimates." loading="lazy" decoding="async">
+          <img src="/assets/publications/specular-depth-demo/preview.png" alt="The new Armadillo infrared render and absolute depth error for the raw, bilateral, diffuse-only and specular-aware estimates." loading="lazy" decoding="async">
         </picture>
-        <figcaption>Wave relief. The outline on the infrared image marks the shiny pixels used in the results table.</figcaption>
+        <figcaption>Armadillo scan from Stanford University Computer Graphics Laboratory. The outline marks the shiny pixels used in the table.</figcaption>
       </figure>
       <p class="specular-status" role="status" data-specular-status hidden></p>
       <div data-specular-live hidden>
@@ -22,6 +22,7 @@
             <select data-specular-method>
               <option value="specular">Specular-aware</option>
               <option value="diffuse">Diffuse-only</option>
+              <option value="bilateral">Bilateral</option>
             </select>
           </label>
           <label>
@@ -59,7 +60,7 @@
         <div class="specular-legend" data-specular-legend hidden>
           <span>0 mm</span><span class="specular-gradient" aria-hidden="true"></span><span data-specular-limit></span>
         </div>
-        <p class="specular-note">The figures below each view show median absolute depth error against the Blender reference. Both views use the same pixels and depth scale.</p>
+        <p class="specular-note">The values under each view show median absolute depth error on the full input grid. The 3D views sample every other pixel in the scan scenes and use the same depth scale.</p>
       </div>
     </div>
   </div>

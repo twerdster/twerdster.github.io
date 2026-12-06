@@ -3,7 +3,11 @@
 ## Specular depth refinement
 
 Keep the viewer maps, static previews, results tables, notebook and source
-ZIP tied to the same measured run. The solver consumes aligned synthetic
+ZIP tied to the same measured run. Attribute the Armadillo and Dragon
+to Stanford University Computer Graphics Laboratory. Identify these
+new Cycles renders and the original paper's recovered figure assets.
+Keep the fixed weight comparison and longer-iteration sensitivity
+separate, and record each optimizer's termination. The solver consumes aligned synthetic
 depth, infrared and calibration. Use reference depth and the shiny mask
 only when scoring. Report the bilateral control with the two matched fits
 and keep the Cycles transfer case separate from the three controlled scenes.
