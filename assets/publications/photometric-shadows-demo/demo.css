@@ -1,0 +1,144 @@
+.beethoven-demo {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.beethoven-demo [hidden] { display: none !important; }
+.beethoven-photo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem 1rem;
+  margin-bottom: .65rem;
+}
+.content .beethoven-photo-header h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: .94rem;
+  font-weight: 650;
+}
+.beethoven-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: .82rem;
+  line-height: 1.3;
+  min-height: 2.2rem;
+}
+.beethoven-toggle input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--link);
+}
+.beethoven-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+}
+.content .beethoven-demo figure { margin: 0; min-width: 0; }
+.beethoven-photos > figure {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--soft);
+}
+.beethoven-photo {
+  position: relative;
+  overflow: hidden;
+  background: #101115;
+}
+.beethoven-photo img, .beethoven-surface img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.beethoven-occlusion {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1.5px solid #ff9a69;
+  background: repeating-linear-gradient(
+    135deg,
+    #ff92543b 0 2px,
+    transparent 2px 6px
+  );
+  box-shadow: 0 0 0 1px #1a1010a6;
+  pointer-events: none;
+}
+.content .beethoven-photos figcaption {
+  width: 100%;
+  margin: 0;
+  padding: .34rem .58rem;
+  color: var(--ink);
+  text-align: left;
+  font-size: .78rem;
+  font-style: normal;
+  font-weight: 550;
+}
+.beethoven-demo .beethoven-mask-note,
+.beethoven-demo .beethoven-status,
+.beethoven-demo #beethoven-view-help {
+  margin: 0;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.beethoven-demo .beethoven-mask-note,
+.beethoven-demo .beethoven-status { margin-top: .55rem; }
+.beethoven-surface {
+  overflow: hidden;
+  margin-top: .85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+}
+.beethoven-surface canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.65;
+  background: radial-gradient(ellipse at 50% 36%, #e5e9ed, #ccd5dd 82%);
+  touch-action: none;
+  cursor: grab;
+}
+:root[data-theme="dark"] .beethoven-surface canvas {
+  background: radial-gradient(ellipse at 50% 36%, #29343f, #151c26 82%);
+}
+.beethoven-surface canvas:active { cursor: grabbing; }
+.beethoven-surface canvas:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -4px;
+}
+.beethoven-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .7rem;
+  padding: .48rem .64rem;
+  border-top: 1px solid var(--line);
+}
+.beethoven-navigation { display: flex; gap: .3rem; }
+.beethoven-navigation button {
+  min-width: 2.5rem;
+  min-height: 2.35rem;
+  padding: .27rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .8rem;
+  cursor: pointer;
+}
+.beethoven-navigation button:hover { border-color: var(--link); }
+@media (max-width: 560px) {
+  .beethoven-demo { padding: .65rem; }
+  .beethoven-photos { gap: .35rem; }
+  .content .beethoven-photos figcaption { padding: .28rem .4rem; }
+  .beethoven-occlusion { border-width: 1px; }
+  .beethoven-surface canvas { aspect-ratio: 1.12; }
+  .beethoven-controls { align-items: flex-start; gap: .45rem; }
+}

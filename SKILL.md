@@ -1,5 +1,15 @@
 # Maintain the academic website
 
+## Beethoven photometric stereo
+
+Keep the three input PNGs, Figure 5 mask rectangles, measured grid,
+fallback image and run.json synchronized under
+assets/publications/photometric-shadows-demo/. Compare the masks in the
+top-down photo coordinate system. The browser displays measured solver
+output in normalized coordinates. Use Figure 6 as the visual comparison.
+Rebuild the publication page and verify the mask toggle, rotation,
+keyboard controls and no-script preview.
+
 ## Planar Curves paper demo
 
 Keep the source ZIP, model weights and static previews tied to

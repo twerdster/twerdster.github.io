@@ -110,6 +110,17 @@ Hadar Reuveny and Amit Bekerman retain credit for the original project; Aaron We
 
 [Freehand Laser Scanning](https://github.com/twerdster/freehand-laser-scanning) accompanies the BMVC 2015 paper by Ron Slossberg, Aaron Wetzler and Ron Kimmel. It publishes recovered MATLAB experiments and the modified MIT-licensed iOS sample. The separately licensed PointCloud SDK is excluded. Existing third-party notices remain scoped to their files. Publication copies remove application-key/signing/private path material; the repository records original/published hashes and transformations without raw mail, private storage paths or credentials. Static source/parser and integrity checks do not establish a successful historical iOS build, device capture or reconstruction accuracy. Freehand Voxel Carving is a separate student project and is unchanged.
 
+## Beethoven photometric stereo
+
+The [3DV 2013 publication page](../research/publications/photometric-stereo-with-shadows/)
+shows the three input crops and added occlusions from the published
+Figure 5 raster panels. The retained image samples agree with the
+archived photographs under the same grayscale display mapping. The reconstructed
+grid is from a new run of the archived upwind solver. A native build
+and a replay of the archived MEX agreed on the depths and solver states.
+Figure 6 supplies the visual reference. The reported coverage and
+stopping change describe this run in normalized coordinates.
+
 ## Planar Curves supporting code and replay
 
 The [Planar Curves publication page](../research/publications/planar-curves/)

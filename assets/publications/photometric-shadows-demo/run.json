@@ -1,0 +1,79 @@
+{
+  "experiment": "Beethoven, 3DV 2013 Figures 5 and 6",
+  "method": "Weighted three-image photometric stereo, upwind solver",
+  "units": "arbitrary solver units",
+  "input_size": [
+    256,
+    256
+  ],
+  "directional_lights_xyz": [
+    [
+      0.24879715208172706,
+      -0.07853353024943938,
+      0.965366490894822
+    ],
+    [
+      -0.016803156630011036,
+      0.19798129167641132,
+      0.9800617644176346
+    ],
+    [
+      -0.2595253117267583,
+      -0.09801660882437918,
+      0.960749372608537
+    ]
+  ],
+  "seed_row_column_matlab": [
+    127,
+    132
+  ],
+  "seed_depth": 0.0,
+  "grid_spacing": 0.023529411764705882,
+  "rectangles_xyxy_half_open": [
+    [
+      76,
+      180,
+      128,
+      206
+    ],
+    [
+      101,
+      77,
+      127,
+      129
+    ],
+    [
+      140,
+      179,
+      166,
+      231
+    ]
+  ],
+  "mask_fractional_colon_conversion": "round",
+  "eligible_input_grid_points": 29955,
+  "finite_reconstructed_grid_points": 29932,
+  "coverage_percent": 99.9232181605742,
+  "mesh_triangle_count": 58511,
+  "stopping_tolerance": 1e-07,
+  "sweeps": [
+    {
+      "sweep": 1,
+      "max_change": 1.8075871165913144,
+      "compared_pixels": 28603,
+      "finite_visited_pixels": 29932
+    },
+    {
+      "sweep": 2,
+      "max_change": 1.9984014443252818e-15,
+      "compared_pixels": 29955,
+      "finite_visited_pixels": 29932
+    }
+  ],
+  "figure_5_checks": {
+    "matching_display_samples": 85809,
+    "matching_mask_samples": 110799,
+    "shared_display_gray_levels": 252
+  },
+  "historical_binary_check": "The revived C++ run matches the archived MEX on finite depth values, missing values, visited cells, and sweep arrivals.",
+  "reference": "The paper supplies a rendered view of the bust. No geometric ground truth was recovered for this capture."
+}

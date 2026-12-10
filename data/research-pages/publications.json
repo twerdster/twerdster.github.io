@@ -353,6 +353,12 @@
         "paragraphs": [
           "The proposed solver works directly with the surface-depth equations rather than reconstructing and integrating a gradient field. The paper develops the model and numerical scheme and evaluates reconstructions from noisy image data."
         ]
+      },
+      {
+        "heading": "Beethoven example",
+        "paragraphs": [
+          "Three photographs show the bust from one viewpoint under different lights. The interactive example pairs the inputs and their occlusions with a new reconstruction from the archived upwind solver."
+        ]
       }
     ],
     "image_caption": "Original reconstruction figure accompanying the photometric-stereo-with-shadows paper.",
@@ -360,6 +366,10 @@
       {
         "label": "Paper",
         "url": "MeccaWetzlerKimmelBruckstein-3DV-2013.pdf"
+      },
+      {
+        "label": "Beethoven replay measurements",
+        "url": "/assets/publications/photometric-shadows-demo/run.json"
       }
     ],
     "authors": [

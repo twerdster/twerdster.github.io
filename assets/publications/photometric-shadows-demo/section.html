@@ -1,0 +1,55 @@
+<section class="section detail-section" id="interactive-example" aria-labelledby="beethoven-example-heading">
+  <div class="container reading-column content">
+    <h2 class="title is-3" id="beethoven-example-heading">Beethoven reconstruction</h2>
+    <div class="beethoven-demo" id="beethoven-demo">
+      <div class="beethoven-photo-header">
+        <h3>Figure 5 inputs</h3>
+        <label class="beethoven-toggle" data-beethoven-mask-control hidden>
+          <input type="checkbox" data-beethoven-toggle>
+          Outline added occlusions
+        </label>
+      </div>
+      <div class="beethoven-photos" data-beethoven-photos>
+        <figure>
+          <div class="beethoven-photo">
+            <img src="/assets/publications/photometric-shadows-demo/input-1.png" width="256" height="256" loading="lazy" alt="Beethoven bust under light 1">
+            <span class="beethoven-occlusion" aria-hidden="true" hidden></span>
+          </div>
+          <figcaption>Light 1</figcaption>
+        </figure>
+        <figure>
+          <div class="beethoven-photo">
+            <img src="/assets/publications/photometric-shadows-demo/input-2.png" width="256" height="256" loading="lazy" alt="Beethoven bust under light 2">
+            <span class="beethoven-occlusion" aria-hidden="true" hidden></span>
+          </div>
+          <figcaption>Light 2</figcaption>
+        </figure>
+        <figure>
+          <div class="beethoven-photo">
+            <img src="/assets/publications/photometric-shadows-demo/input-3.png" width="256" height="256" loading="lazy" alt="Beethoven bust under light 3">
+            <span class="beethoven-occlusion" aria-hidden="true" hidden></span>
+          </div>
+          <figcaption>Light 3</figcaption>
+        </figure>
+      </div>
+      <p class="beethoven-mask-note" data-beethoven-mask-note hidden>The rectangles mark areas the experiment deliberately excluded from each input.</p>
+      <div class="beethoven-surface">
+        <figure data-beethoven-fallback>
+          <img src="/assets/publications/photometric-shadows-demo/preview.png" loading="lazy" alt="Surface reconstructed from the three Beethoven photographs">
+        </figure>
+        <div data-beethoven-live hidden>
+          <canvas tabindex="0" role="img" aria-label="Rotatable Beethoven depth surface" aria-describedby="beethoven-view-help"></canvas>
+          <div class="beethoven-controls">
+            <p id="beethoven-view-help">Drag to rotate, or focus the surface and use the arrow keys.</p>
+            <div class="beethoven-navigation">
+              <button type="button" data-beethoven-zoom-out aria-label="Zoom out">−</button>
+              <button type="button" data-beethoven-zoom-in aria-label="Zoom in">+</button>
+              <button type="button" data-beethoven-reset>Reset view</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="beethoven-status" role="status" data-beethoven-status hidden></p>
+    </div>
+  </div>
+</section>

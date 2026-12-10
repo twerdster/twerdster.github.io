@@ -325,5 +325,45 @@
         "description": "Generate a synthetic surface, reconstruct its depth and inspect the error. Includes a 64 × 64 example, the 256 × 256 paper configuration and NPZ, JSON and PLY exports."
       }
     ]
+  },
+  {
+    "source_ref": "Direct Shape Recovery from Photometric Stereo with Shadows",
+    "demo": {
+      "fragment": "assets/publications/photometric-shadows-demo/section.html",
+      "stylesheet": "assets/publications/photometric-shadows-demo/demo.css",
+      "script": "assets/publications/photometric-shadows-demo/demo.js"
+    },
+    "evaluation": {
+      "heading": "Beethoven experiment replay",
+      "url": "/MeccaWetzlerKimmelBruckstein-3DV-2013.pdf#page=7",
+      "link_label": "Figures 5 and 6 in the paper",
+      "paragraphs": [
+        "The replay uses the three 256 × 256 archived photographs, their recorded directional lights, and the upwind C++ solver called by the archived MATLAB driver. Its observation masks match the three published input panels. A single known depth establishes the height offset.",
+        "The reconstructed face, hair and jacket folds visually agree with the surface in Figure 6. The archive provides a rendered comparison image for this scene. Geometric ground truth is unavailable, so the measurements below describe solver coverage and stopping."
+      ],
+      "tables": [
+        {
+          "heading": "Replay measurements",
+          "headers": [
+            "Measurement",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Eligible and reconstructed grid points",
+              "29,932 of 29,955 (99.92%)"
+            ],
+            [
+              "Sweeps to the archived stopping threshold",
+              "2"
+            ],
+            [
+              "Maximum comparable-point change on final sweep",
+              "2e-15 in normalized depth units"
+            ]
+          ]
+        }
+      ]
+    }
   }
 ]
