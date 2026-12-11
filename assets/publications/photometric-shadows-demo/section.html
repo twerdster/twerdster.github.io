@@ -1,10 +1,11 @@
-<section class="section detail-section" id="interactive-example" aria-labelledby="beethoven-example-heading">
+<section class="section detail-section photometric-examples" id="interactive-example" aria-labelledby="photometric-examples-heading">
   <div class="container reading-column content">
-    <h2 class="title is-3" id="beethoven-example-heading">Beethoven reconstruction</h2>
-    <p>Three 256 × 256 photographs show the bust from one viewpoint under different light directions. The experiment adds a black rectangle in a different place in each photograph to test reconstruction with missing observations. Rotate the precomputed depth surface to inspect the side of the bust seen by the camera.</p>
+    <h2 class="title is-3" id="photometric-examples-heading">Examples</h2>
+    <h3>Beethoven bust</h3>
+    <p>Three 256 × 256 photographs show the bust from one viewpoint under different light directions. The experiment adds a black rectangle in a different place in each photograph to test reconstruction with missing observations. The viewer lets you rotate the saved upwind depth surface computed from these inputs.</p>
     <div class="beethoven-demo" id="beethoven-demo">
       <div class="beethoven-photo-header">
-        <h3>Input photographs from Figure 5</h3>
+        <h4>Input photographs from Figure 5 (top row)</h4>
         <label class="beethoven-toggle" data-beethoven-mask-control hidden>
           <input type="checkbox" data-beethoven-toggle>
           Outline added occlusions
@@ -51,6 +52,30 @@
         </div>
       </div>
       <p class="beethoven-status" role="status" data-beethoven-status hidden></p>
+    </div>
+
+    <div class="photometric-example">
+      <h3>Synthetic surface</h3>
+      <p>A known surface provides a reference for comparing the two numerical schemes. The synthetic inputs include striped albedo, black patches that simulate shadows, and Gaussian noise.</p>
+      <figure>
+        <img src="/assets/publications/photometric-shadows-demo/figure-4-synthetic.png" width="1419" height="439" loading="lazy" alt="Reference surface at left, upwind reconstruction in the middle, semi-Lagrangian reconstruction at right">
+        <figcaption>Reference surface and reconstructions from 2000 × 2000 inputs with 5% Gaussian noise. <a href="/MeccaWetzlerKimmelBruckstein-3DV-2013.pdf#page=7">Figure 4 and Table 1</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="photometric-example">
+      <h3>Coin relief</h3>
+      <p>The coin images have shadows at different points along the boundary of the raised figure. The paper’s reconstruction shows the relief and the flat region around it.</p>
+      <div class="photometric-figure-pair">
+        <figure>
+          <img src="/assets/publications/photometric-shadows-demo/figure-5-coin-inputs.png" width="714" height="263" loading="lazy" alt="Three coin relief inputs under different lighting, each with shadows in different regions">
+          <figcaption>Input images under three lights. <a href="/MeccaWetzlerKimmelBruckstein-3DV-2013.pdf#page=7">Figure 5 (bottom row)</a></figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/publications/photometric-shadows-demo/figure-7-coin.png" width="700" height="492" loading="lazy" alt="Rendered reconstruction of the coin showing the relief and the surrounding flat surface">
+          <figcaption>Reconstructed coin surface. <a href="/MeccaWetzlerKimmelBruckstein-3DV-2013.pdf#page=8">Figure 7</a></figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>

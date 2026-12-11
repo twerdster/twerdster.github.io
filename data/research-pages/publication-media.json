@@ -329,18 +329,19 @@
   {
     "source_ref": "Direct Shape Recovery from Photometric Stereo with Shadows",
     "demo": {
+      "nav_label": "Examples",
       "fragment": "assets/publications/photometric-shadows-demo/section.html",
       "stylesheet": "assets/publications/photometric-shadows-demo/demo.css",
       "script": "assets/publications/photometric-shadows-demo/demo.js"
     },
     "evaluation": {
-      "heading": "Beethoven experiment results",
-      "nav_label": "Beethoven results",
+      "heading": "Beethoven solver measurements",
+      "collapsed": true,
       "url": "/MeccaWetzlerKimmelBruckstein-3DV-2013.pdf#page=7",
       "link_label": "Figures 5 and 6 in the paper",
       "paragraphs": [
         "One point is fixed at zero to set the height offset. For these inputs, the native C++ solver matches the finite depth values from the original MATLAB MEX binary bit for bit. The two runs also agree on which grid points were missing or visited.",
-        "Figure 6 shows the paper’s rendered reconstruction for visual comparison. The table reports grid coverage and stopping behavior. This example has no reference depth for measuring reconstruction error."
+        "A grid point is eligible when at least two input images supply usable measurements there. The table reports grid coverage and stopping behavior. This example has no reference depth for measuring reconstruction error."
       ],
       "tables": [
         {

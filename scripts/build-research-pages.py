@@ -163,9 +163,9 @@ def figure(images, caption):
     if not images:
         return ""
     panel_class = 'figure-panels figure-panels-paired' if len(images) > 1 else 'figure-panels'
-    return '<section class="hero teaser"><div class="container is-max-desktop"><figure class="project-figure"><div class="' + panel_class + '">' + ''.join(
+    return '<figure class="project-figure"><div class="' + panel_class + '">' + ''.join(
         f'<img src="{escape(site_url(x["src"]), quote=True)}" alt="{escape(x.get("alt", caption), quote=True)}" decoding="async">'
-        for x in images) + '</div><figcaption>' + escape(caption) + '</figcaption></figure></div></section>'
+        for x in images) + '</div><figcaption>' + escape(caption) + '</figcaption></figure>'
 
 
 def media_sections(media):
@@ -176,11 +176,17 @@ def media_sections(media):
     evaluation = media.get('evaluation')
     if evaluation:
         heading = evaluation.get('heading', 'Paper validation results')
-        markup += '<section class="section" id="paper-results"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">' + escape(heading) + '</h2>'
+        collapsed = evaluation.get('collapsed', False)
+        markup += '<section class="section" id="paper-results"><div class="container is-max-desktop content reading-column">'
+        if collapsed:
+            markup += '<details class="paper-evaluation"><summary>' + escape(heading) + '</summary>'
+        else:
+            markup += '<h2 class="title is-3">' + escape(heading) + '</h2>'
         markup += ''.join('<p>' + escape(paragraph) + '</p>' for paragraph in evaluation['paragraphs'])
         markup += ''.join(content_table(table, collapsed=table.get('collapsed', False)) for table in evaluation['tables'])
         link_label = evaluation.get('link_label', 'Table 1 and original evaluation in the paper')
-        markup += '<p><a href="' + escape(evaluation['url'], quote=True) + '">' + escape(link_label) + '</a></p></div></section>'
+        markup += '<p><a href="' + escape(evaluation['url'], quote=True) + '">' + escape(link_label) + '</a></p>'
+        markup += ('</details>' if collapsed else '') + '</div></section>'
     if media.get('videos'):
         markup += '<section class="section video-section" id="videos"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Video</h2>'
         for video in media['videos']:
@@ -263,6 +269,7 @@ def render(record):
     source, extra, card = record["source"], record["extra"], record["card"]
     title, group, path = record["title"], record["group"], record["path"]
     overview = list(extra.get("overview", []))
+    abstract = extra.get('abstract', [])
     description = record['short_description']
     overview = [paragraph for paragraph in overview if paragraph.strip() != description.strip()]
     images = record["images"]
@@ -288,8 +295,9 @@ def render(record):
     media = record.get('media', {})
     inline_links = ([{'label': 'Video', 'url': '#videos'}] if media.get('videos') else []) + ([{'label': 'Code', 'url': '#code'}] if media.get('code') else [])
     if media.get('demo'):
-        inline_links.insert(0, {'label': 'Interactive example', 'url': '#interactive-example'})
-    if evaluation := media.get('evaluation'):
+        inline_links.insert(0, {'label': media['demo'].get('nav_label', 'Interactive example'), 'url': '#interactive-example'})
+    evaluation = media.get('evaluation')
+    if evaluation and not evaluation.get('collapsed'):
         inline_links.append({'label': evaluation.get('nav_label', 'Paper results'), 'url': '#paper-results'})
     if original.get('viewer'):
         inline_links += [{'label': 'Interactive examples', 'url': '#dataset-examples'}, {'label': 'Dataset downloads', 'url': '#dataset-downloads'}]
@@ -297,6 +305,12 @@ def render(record):
     if media.get('demo'):
         inline_targets.add('/' + path + '#interactive-example')
     hero_resources = [r for r in resources if r['url'] not in inline_targets]
+    if 'primary_links' in extra:
+        hero_urls = {r['label'].casefold(): r['url'] for r in hero_resources}
+        hero_resources = [
+            {'label': label, 'url': hero_urls[label.casefold()]}
+            for label in extra['primary_links']
+        ]
     if original:
         seen_labels = set()
         selected = []
@@ -322,6 +336,8 @@ def render(record):
                'mainEntityOfPage': {'@type': 'WebPage', '@id': canonical}}
     if year:
         article['datePublished'] = str(year)
+    if abstract:
+        article['abstract'] = ' '.join(abstract)
     if images:
         article['image'] = [urljoin('https://twerdster.github.io/', site_url(image['src'])) for image in images]
     identity_links = list(dict.fromkeys(source[field] for field in ('paper', 'arxiv', 'doi', 'openreview')
@@ -348,12 +364,20 @@ def render(record):
     if 'encoding' in article:
         scholarly.append(('citation_pdf_url', paper_url))
     markup = markup.replace('</head>', ''.join(f'<meta name="{name}" content="{escape(value, quote=True)}">' for name, value in scholarly) + '</head>')
+    header_description = '' if abstract else '<p class="publication-description">' + escape(description) + '</p>'
+    header_label = '' if abstract else f'<p class="project-kind"><a href="/#publications">{escape(record["label"])}</a></p>'
     markup += f'''<main id="main"><section class="hero publication-header"><div class="hero-body"><div class="container is-max-desktop has-text-centered">
-<p class="project-kind"><a href="/#publications">{escape(record['label'])}</a></p>{('\n<p class="source-note original-project-link"><a href="' + escape(original['original_url'], quote=True) + '">original project page here</a></p>') if original else ''}
+{header_label}{('\n<p class="source-note original-project-link"><a href="' + escape(original['original_url'], quote=True) + '">original project page here</a></p>') if original else ''}
 <h1 class="title is-1 publication-title">{escape(title)}</h1>{author_line}
-<p class="publication-venue">{escape(venue)}</p><p class="publication-description">{escape(description)}</p>{resource_links(main_links, 'publication-links')}
+<p class="publication-venue">{escape(venue)}</p>{header_description}{resource_links(main_links, 'publication-links')}
 </div></div></section>'''
-    markup += figure(images, extra.get("image_caption") or (images[0].get("caption") if images else "") or source.get("image_note") or source.get("image_figure") or 'Project figure from the existing academic archive.')
+    figure_markup = figure(images, extra.get("image_caption") or (images[0].get("caption") if images else "") or source.get("image_note") or source.get("image_figure") or 'Project figure from the existing academic archive.')
+    if abstract:
+        markup += '<section class="section" id="abstract" aria-labelledby="abstract-heading"><div class="container reading-column content publication-abstract"><div><h2 id="abstract-heading" class="title is-3">Abstract</h2>'
+        markup += ''.join('<p>' + escape(p) + '</p>' for p in abstract)
+        markup += '</div>' + figure_markup + '</div></section>'
+    elif figure_markup:
+        markup += '<section class="hero teaser"><div class="container is-max-desktop">' + figure_markup + '</div></section>'
     if not original.get('abstract') and (overview or extra.get('title_note')):
         markup += '<section class="section overview"><div class="container is-max-desktop content reading-column"><h2 class="title is-3">Overview</h2>'
         markup += ''.join('<p>' + escape(p) + '</p>' for p in overview)

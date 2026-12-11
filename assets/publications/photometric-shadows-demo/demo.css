@@ -1,3 +1,48 @@
+.publication-abstract {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .46fr);
+  align-items: center;
+  gap: 2rem;
+}
+.content.publication-abstract .project-figure { margin: 0; }
+.publication-abstract .figure-panels { padding: .75rem; }
+.publication-abstract .figure-panels img { max-height: 255px; }
+.publication-abstract figcaption { margin-top: .55rem; text-align: left; }
+.photometric-examples .content h3 {
+  margin-bottom: .6rem;
+  font-size: 1.22rem;
+}
+.photometric-example { margin-top: 2.3rem; }
+.photometric-examples .content .photometric-example figure { margin: 0; }
+.photometric-example figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.photometric-example figure figcaption {
+  margin-top: .55rem;
+  text-align: left;
+  font-style: normal;
+}
+.photometric-figure-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: start;
+  gap: 1rem;
+}
+#paper-results { padding-top: 0; }
+.paper-evaluation {
+  padding: .9rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.paper-evaluation summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.paper-evaluation[open] summary { margin-bottom: .9rem; }
 .beethoven-demo {
   padding: 1rem;
   border: 1px solid var(--line);
@@ -13,7 +58,7 @@
   gap: .45rem 1rem;
   margin-bottom: .65rem;
 }
-.content .beethoven-photo-header h3 {
+.content .beethoven-photo-header h4 {
   margin: 0;
   color: var(--ink);
   font-size: .94rem;
@@ -135,6 +180,9 @@
 }
 .beethoven-navigation button:hover { border-color: var(--link); }
 @media (max-width: 560px) {
+  .publication-abstract, .photometric-figure-pair { grid-template-columns: 1fr; }
+  .publication-abstract { gap: .75rem; }
+  .publication-abstract .figure-panels img { max-height: 215px; }
   .beethoven-demo { padding: .65rem; }
   .beethoven-photos { gap: .35rem; }
   .content .beethoven-photos figcaption { padding: .28rem .4rem; }

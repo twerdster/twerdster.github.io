@@ -346,16 +346,24 @@
   },
   {
     "source_ref": "Direct Shape Recovery from Photometric Stereo with Shadows",
-    "overview": [],
+    "abstract": [
+      "Photometric stereo recovers the shape of a surface from images taken at one viewpoint under different lighting. This method solves directly for surface depth using a weighted differential equation. The weights account for missing measurements in shadowed or masked regions, and the formulation allows reflectance to vary across the surface. The paper compares upwind and semi-Lagrangian schemes on a synthetic surface and presents reconstructions of a Beethoven bust and a coin."
+    ],
     "details": [
       {
         "heading": "Reconstruction method",
         "paragraphs": [
-          "The model assumes orthographic viewing and Lambertian (diffuse) reflectance. It combines intensity measurements in pairs to eliminate surface albedo, the fraction of light reflected by the surface. If either measurement is shadowed or masked at a pixel, the formulation excludes that pair there. An upwind finite-difference scheme solves the resulting first-order equation for depth."
+          "The model assumes orthographic viewing, Lambertian (diffuse) reflectance, and known directional lights. Combining the intensity equations for two images cancels the local albedo, the fraction of light reflected by the surface. A pair contributes at a pixel when both measurements are usable.",
+          "An upwind finite-difference scheme solves the resulting first-order equation for depth by propagating outward from a reference point. The paper also describes a semi-Lagrangian scheme that follows the same propagation directions."
         ]
       }
     ],
-    "image_caption": "Synthetic reference surface shown at left in Figure 4 of the paper.",
+    "image": {
+      "src": "/assets/publications/photometric-shadows-demo/figure-6-beethoven.png",
+      "alt": "Rendered depth surface of the Beethoven bust from the paper"
+    },
+    "image_caption": "Beethoven bust reconstructed from three images with added occlusions (Figure 6).",
+    "primary_links": ["Paper", "Poster", "BibTeX"],
     "evidence": [
       {
         "label": "Paper",

@@ -8,10 +8,11 @@ assets/publications/photometric-shadows-demo/. Compare the masks in the
 top-down photo coordinate system. The browser displays a saved height
 field in normalized view coordinates. Report the stopping measurement
 in the solver's arbitrary depth units and keep it separate from accuracy.
-Use Figure 6 as the visual comparison and label the Figure 4 header
-image as the synthetic reference surface.
-Rebuild the publication page and verify the mask toggle, rotation,
-keyboard controls and no-script preview.
+Use Figure 6 beside the abstract and keep the Figure 4 synthetic comparison
+and Figures 5 and 7 coin example credited to the paper. The expandable
+measurements refer to the Beethoven run. Rebuild the publication page and
+verify the abstract, paper figure links, measurement disclosure, mask toggle,
+rotation, keyboard controls and no-script preview.
 
 ## Planar Curves paper demo
 

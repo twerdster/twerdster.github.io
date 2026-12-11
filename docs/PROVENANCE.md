@@ -113,7 +113,10 @@ Hadar Reuveny and Amit Bekerman retain credit for the original project; Aaron We
 ## Beethoven photometric stereo
 
 The [3DV 2013 publication page](../research/publications/photometric-stereo-with-shadows/)
-shows the three input crops and added occlusions from the published
+uses direct crops of Figures 4–7 from pages 7 and 8 of the paper. The synthetic
+comparison and coin relief are published results. Figure 6 next to the abstract
+is the published Beethoven reconstruction. The viewer shows the three
+Beethoven input crops and added occlusions from the published
 Figure 5 raster panels. The retained image samples agree with the
 archived photographs under the same grayscale display mapping. The reconstructed
 grid is from a new run of the archived upwind solver. A native build
