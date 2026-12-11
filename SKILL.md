@@ -5,8 +5,11 @@
 Keep the three input PNGs, Figure 5 mask rectangles, measured grid,
 fallback image and run.json synchronized under
 assets/publications/photometric-shadows-demo/. Compare the masks in the
-top-down photo coordinate system. The browser displays measured solver
-output in normalized coordinates. Use Figure 6 as the visual comparison.
+top-down photo coordinate system. The browser displays a saved height
+field in normalized view coordinates. Report the stopping measurement
+in the solver's arbitrary depth units and keep it separate from accuracy.
+Use Figure 6 as the visual comparison and label the Figure 4 header
+image as the synthetic reference surface.
 Rebuild the publication page and verify the mask toggle, rotation,
 keyboard controls and no-script preview.
 

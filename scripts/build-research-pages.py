@@ -289,8 +289,8 @@ def render(record):
     inline_links = ([{'label': 'Video', 'url': '#videos'}] if media.get('videos') else []) + ([{'label': 'Code', 'url': '#code'}] if media.get('code') else [])
     if media.get('demo'):
         inline_links.insert(0, {'label': 'Interactive example', 'url': '#interactive-example'})
-    if media.get('evaluation'):
-        inline_links.append({'label': 'Paper results', 'url': '#paper-results'})
+    if evaluation := media.get('evaluation'):
+        inline_links.append({'label': evaluation.get('nav_label', 'Paper results'), 'url': '#paper-results'})
     if original.get('viewer'):
         inline_links += [{'label': 'Interactive examples', 'url': '#dataset-examples'}, {'label': 'Dataset downloads', 'url': '#dataset-downloads'}]
     inline_targets = {v['url'] for v in media.get('videos', [])} | {c['url'] for c in media.get('code', [])}

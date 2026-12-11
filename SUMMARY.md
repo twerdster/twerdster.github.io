@@ -2,14 +2,14 @@
 
 ## Beethoven photometric stereo
 
-The 3DV 2013 Shadows page shows the three Beethoven inputs, a toggle for
-their artificial occlusions, and a rotatable surface from the recovered
-upwind solver. The observation masks match the three input panels in
-Figure 5. The native build and the archived MATLAB MEX binary agree on
-the reconstructed depth and solver states. Both stopped after two
-sweeps and reconstructed 29,932 of 29,955 eligible points. The published
-Figure 6 is the visual reference for this scene. No reference depth
-was available.
+The 3DV 2013 Shadows page explains the direct depth model and its treatment
+of missing lighting observations. Figure 4 supplies the synthetic reference
+surface in the header. The Beethoven example shows the three Figure 5
+inputs, outlines their added occlusions, and displays the saved depth
+surface. The native build and the original MATLAB MEX binary agree on the
+reconstructed depth and solver states. Both stopped after two sweeps and
+reconstructed 29,932 of 29,955 eligible points. Figure 6 is the visual
+comparison for this example. No reference depth was available.
 
 The viewer, Figure 5 input crops, fallback render, and measured
 run record are under assets/publications/photometric-shadows-demo/.

@@ -118,8 +118,9 @@ Figure 5 raster panels. The retained image samples agree with the
 archived photographs under the same grayscale display mapping. The reconstructed
 grid is from a new run of the archived upwind solver. A native build
 and a replay of the archived MEX agreed on the depths and solver states.
-Figure 6 supplies the visual reference. The reported coverage and
-stopping change describe this run in normalized coordinates.
+Figure 6 supplies the visual reference. The table reports reconstructed
+coverage over eligible grid points and the final change in arbitrary
+solver depth units. The browser normalizes coordinates for display.
 
 ## Planar Curves supporting code and replay
 

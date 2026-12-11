@@ -334,32 +334,33 @@
       "script": "assets/publications/photometric-shadows-demo/demo.js"
     },
     "evaluation": {
-      "heading": "Beethoven experiment replay",
+      "heading": "Beethoven experiment results",
+      "nav_label": "Beethoven results",
       "url": "/MeccaWetzlerKimmelBruckstein-3DV-2013.pdf#page=7",
       "link_label": "Figures 5 and 6 in the paper",
       "paragraphs": [
-        "The replay uses the three 256 × 256 archived photographs, their recorded directional lights, and the upwind C++ solver called by the archived MATLAB driver. Its observation masks match the three published input panels. A single known depth establishes the height offset.",
-        "The reconstructed face, hair and jacket folds visually agree with the surface in Figure 6. The archive provides a rendered comparison image for this scene. Geometric ground truth is unavailable, so the measurements below describe solver coverage and stopping."
+        "One point is fixed at zero to set the height offset. For these inputs, the native C++ solver matches the finite depth values from the original MATLAB MEX binary bit for bit. The two runs also agree on which grid points were missing or visited.",
+        "Figure 6 shows the paper’s rendered reconstruction for visual comparison. The table reports grid coverage and stopping behavior. This example has no reference depth for measuring reconstruction error."
       ],
       "tables": [
         {
-          "heading": "Replay measurements",
+          "heading": "Solver measurements",
           "headers": [
             "Measurement",
             "Result"
           ],
           "rows": [
             [
-              "Eligible and reconstructed grid points",
+              "Grid points reconstructed",
               "29,932 of 29,955 (99.92%)"
             ],
             [
-              "Sweeps to the archived stopping threshold",
+              "Sweeps until the largest depth change fell below 10⁻⁷",
               "2"
             ],
             [
-              "Maximum comparable-point change on final sweep",
-              "2e-15 in normalized depth units"
+              "Largest depth change on the final sweep",
+              "About 2 × 10⁻¹⁵ (arbitrary depth units)"
             ]
           ]
         }

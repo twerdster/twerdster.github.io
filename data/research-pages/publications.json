@@ -349,26 +349,20 @@
     "overview": [],
     "details": [
       {
-        "heading": "Depth without normal integration",
+        "heading": "Reconstruction method",
         "paragraphs": [
-          "The proposed solver works directly with the surface-depth equations rather than reconstructing and integrating a gradient field. The paper develops the model and numerical scheme and evaluates reconstructions from noisy image data."
-        ]
-      },
-      {
-        "heading": "Beethoven example",
-        "paragraphs": [
-          "Three photographs show the bust from one viewpoint under different lights. The interactive example pairs the inputs and their occlusions with a new reconstruction from the archived upwind solver."
+          "The model assumes orthographic viewing and Lambertian (diffuse) reflectance. It combines intensity measurements in pairs to eliminate surface albedo, the fraction of light reflected by the surface. If either measurement is shadowed or masked at a pixel, the formulation excludes that pair there. An upwind finite-difference scheme solves the resulting first-order equation for depth."
         ]
       }
     ],
-    "image_caption": "Original reconstruction figure accompanying the photometric-stereo-with-shadows paper.",
+    "image_caption": "Synthetic reference surface shown at left in Figure 4 of the paper.",
     "evidence": [
       {
         "label": "Paper",
         "url": "MeccaWetzlerKimmelBruckstein-3DV-2013.pdf"
       },
       {
-        "label": "Beethoven replay measurements",
+        "label": "Beethoven run record (JSON)",
         "url": "/assets/publications/photometric-shadows-demo/run.json"
       }
     ],
@@ -378,7 +372,7 @@
       "Ron Kimmel",
       "Alfred M. Bruckstein"
     ],
-    "short_description": "Surface depth is recovered from a fixed viewpoint under different lights. A differential model handles shadowed observations and solves for depth directly, without a separate normal-integration stage."
+    "short_description": "This photometric stereo method recovers surface depth directly from images taken at one viewpoint under known light directions. It uses the remaining light measurements where individual images are shadowed."
   },
   {
     "source_ref": "The Laplace-Beltrami Operator: A Ubiquitous Tool for Image and Shape Processing",

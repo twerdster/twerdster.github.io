@@ -1,9 +1,10 @@
 <section class="section detail-section" id="interactive-example" aria-labelledby="beethoven-example-heading">
   <div class="container reading-column content">
     <h2 class="title is-3" id="beethoven-example-heading">Beethoven reconstruction</h2>
+    <p>Three 256 × 256 photographs show the bust from one viewpoint under different light directions. The experiment adds a black rectangle in a different place in each photograph to test reconstruction with missing observations. Rotate the precomputed depth surface to inspect the side of the bust seen by the camera.</p>
     <div class="beethoven-demo" id="beethoven-demo">
       <div class="beethoven-photo-header">
-        <h3>Figure 5 inputs</h3>
+        <h3>Input photographs from Figure 5</h3>
         <label class="beethoven-toggle" data-beethoven-mask-control hidden>
           <input type="checkbox" data-beethoven-toggle>
           Outline added occlusions
@@ -32,7 +33,7 @@
           <figcaption>Light 3</figcaption>
         </figure>
       </div>
-      <p class="beethoven-mask-note" data-beethoven-mask-note hidden>The rectangles mark areas the experiment deliberately excluded from each input.</p>
+      <p class="beethoven-mask-note" data-beethoven-mask-note hidden>Each outline marks a region excluded from that photograph in the reconstruction.</p>
       <div class="beethoven-surface">
         <figure data-beethoven-fallback>
           <img src="/assets/publications/photometric-shadows-demo/preview.png" loading="lazy" alt="Surface reconstructed from the three Beethoven photographs">
